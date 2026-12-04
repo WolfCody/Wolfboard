@@ -1,0 +1,1722 @@
+diff -ruN -x reference -x '*.wav' -x patches a/app/src/main/assets/ime/theme/org.florisboard.themes/extension.json b/app/src/main/assets/ime/theme/org.florisboard.themes/extension.json
+--- a/app/src/main/assets/ime/theme/org.florisboard.themes/extension.json	2025-11-28 11:27:10.000000000 +0000
++++ b/app/src/main/assets/ime/theme/org.florisboard.themes/extension.json	2026-12-04 12:11:44.359392808 +0000
+@@ -10,6 +10,31 @@
+   },
+   "themes": [
+     {
++      "id": "wolf_red",
++      "label": "Wolf Red (capsules)",
++      "authors": [ "WolfBoard" ],
++      "isNight": true
++    },
++    {
++      "id": "wolf_red_day",
++      "label": "Wolf Red (capsules, day slot)",
++      "authors": [ "WolfBoard" ],
++      "isNight": false,
++      "stylesheet": "stylesheets/wolf_red.json"
++    },
++    {
++      "id": "wolf_red_classic",
++      "label": "Black & Red (key caps, original)",
++      "authors": [ "WolfBoard" ],
++      "isNight": true
++    },
++    {
++      "id": "wolf_red_borderless",
++      "label": "Black & Red (borderless, original)",
++      "authors": [ "WolfBoard" ],
++      "isNight": true
++    },
++    {
+       "id": "floris_day",
+       "label": "Floris Day",
+       "authors": [ "patrickgold" ],
+diff -ruN -x reference -x '*.wav' -x patches a/app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red.json b/app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red.json
+--- a/app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red.json	1970-01-01 00:00:00.000000000 +0000
++++ b/app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red.json	2026-12-04 12:11:44.359222663 +0000
+@@ -0,0 +1,500 @@
++{
++  "$schema": "https://schemas.florisboard.org/snygg/v2/stylesheet",
++  "@defines": {
++    "--primary": "#e50914",
++    "--primary-variant": "#b0060f",
++    "--secondary": "#ff4b55",
++    "--secondary-variant": "#7a0a10",
++    "--background": "#000000",
++    "--background-variant": "#121212",
++    "--surface": "#181818",
++    "--surface-variant": "#3a0d11",
++    "--popup-surface": "#262626",
++    "--focused-popup-surface": "#e50914",
++    "--drag-marker": "rgb(255,0,0)",
++    "--spacer-color": "rgba(255, 255, 255, 0.25)",
++    "--one-hand-background": "#121214",
++    "--one-hand-foreground": "#b4b4ba",
++    "--incognito-icon-color": "#ffffff11",
++    "--on-primary": "#ffffff",
++    "--on-background-disabled": "#ffffff48",
++    "--on-background": "#ffffff",
++    "--on-surface": "#ffffff",
++    "--on-surface-variant": "#a6a6ab",
++    "--shape": "rounded-corner(8dp, 8dp, 8dp, 8dp)",
++    "--shape-variant": "rounded-corner(12dp, 12dp, 12dp, 12dp)",
++    "--shape-chip": "rounded-corner(50%, 50%, 50%, 50%)",
++    "--one-hand-button": "#222226",
++    "--key-fill": "#1f1f24",
++    "--key-fill-fn": "#2a2a30",
++    "--key-border": "#3b3b43",
++    "--key-hint": "#d2d2d8"
++  },
++  "window": {
++    "background": "var(--background)",
++    "foreground": "var(--on-background)"
++  },
++  "key": {
++    "background": "var(--key-fill)",
++    "foreground": "var(--on-surface)",
++    "font-size": "22sp",
++    "shape": "rounded-corner(14dp, 14dp, 14dp, 14dp)",
++    "border-color": "var(--key-border)",
++    "border-width": "1dp",
++    "text-max-lines": "1"
++  },
++  "key:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--on-surface)",
++    "border-color": "var(--primary)",
++    "border-width": "2dp"
++  },
++  "key[code=10]": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)",
++    "border-color": "var(--primary)",
++    "shape": "rounded-corner(50%, 50%, 50%, 50%)"
++  },
++  "key[code=10]:pressed": {
++    "background": "var(--primary-variant)",
++    "foreground": "var(--on-primary)",
++    "border-color": "var(--secondary)"
++  },
++  "key[code=-7]": {
++    "background": "var(--key-fill-fn)",
++    "foreground": "var(--primary)"
++  },
++  "key[code=-7]:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--primary)"
++  },
++  "key[code=32]": {
++    "background": "var(--key-fill)",
++    "foreground": "var(--on-surface-variant)",
++    "font-size": "12sp",
++    "text-overflow": "ellipsis",
++    "shape": "rounded-corner(50%, 50%, 50%, 50%)"
++  },
++  "key[code=32]:pressed": {
++    "background": "var(--surface-variant)"
++  },
++  "key[code=-201,-202,-203]": {
++    "font-size": "18sp",
++    "background": "var(--key-fill-fn)"
++  },
++  "key[code=-204,-205]": {
++    "font-size": "12sp",
++    "background": "var(--key-fill-fn)"
++  },
++  "key[code=-205]": {
++    "text-max-lines": "2"
++  },
++  "key[code=-11][shiftstate=`caps_lock`]": {
++    "foreground": "var(--secondary)",
++    "border-color": "var(--secondary)"
++  },
++  "key-hint": {
++    "background": "transparent",
++    "foreground": "var(--key-hint)",
++    "font-family": "sans-serif",
++    "font-size": "13sp",
++    "font-weight": "bold",
++    "padding": "0dp 3dp 5dp 0dp",
++    "text-max-lines": "1"
++  },
++  "key-popup-box": {
++    "background": "var(--popup-surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "26sp",
++    "shape": "rounded-corner(16dp, 16dp, 16dp, 16dp)",
++    "border-color": "var(--primary)",
++    "border-width": "1dp",
++    "shadow-elevation": "6dp"
++  },
++  "key-popup-element:focus": {
++    "background": "var(--focused-popup-surface)",
++    "foreground": "var(--on-primary)",
++    "shape": "var(--shape)"
++  },
++  "key-popup-element[code=-255]": {
++    "font-size": "18sp",
++    "text-max-lines": "1"
++  },
++  "key-popup-extended-indicator": {
++    "font-size": "16sp"
++  },
++  "smartbar": {
++    "font-size": "18sp"
++  },
++  "smartbar-shared-actions-toggle": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)",
++    "margin": "6dp",
++    "shape": "circle()",
++    "shadow-elevation": "2dp"
++  },
++  "smartbar-extended-actions-toggle": {
++    "background": "transparent",
++    "foreground": "var(--on-surface-variant)",
++    "margin": "6dp",
++    "shape": "circle()"
++  },
++  "smartbar-action-key": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "shape": "var(--shape)"
++  },
++  "smartbar-action-key:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--on-surface)"
++  },
++  "smartbar-action-key:disabled": {
++    "foreground": "var(--on-background-disabled)"
++  },
++  "smartbar-actions-overflow": {
++    "margin": "4dp"
++  },
++  "smartbar-actions-overflow-customize-button": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)",
++    "font-size": "14sp",
++    "margin": "0dp 8dp 0dp 0dp",
++    "shape": "rounded-corner(24dp, 24dp, 24dp, 24dp)"
++  },
++  "smartbar-action-tile": {
++    "background": "var(--background-variant)",
++    "foreground": "var(--on-background)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "padding": "4dp",
++    "shape": "rounded-corner(20%, 20%, 20%, 20%)",
++    "text-align": "center",
++    "text-max-lines": "2",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-action-tile:disabled": {
++    "foreground": "var(--on-background-disabled)"
++  },
++  "smartbar-action-tile-icon": {
++    "font-size": "24sp",
++    "margin": "0dp 0dp 0dp 8dp"
++  },
++  "smartbar-actions-editor": {
++    "background": "var(--background)",
++    "foreground": "var(--on-background)",
++    "shape": "rounded-corner(24dp, 24dp, 0dp, 0dp)"
++  },
++  "smartbar-actions-editor-header": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "16sp",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-actions-editor-header-button": {
++    "margin": "4dp",
++    "shape": "circle()"
++  },
++  "smartbar-actions-editor-subheader": {
++    "foreground": "var(--secondary)",
++    "font-size": "16sp",
++    "font-weight": "bold",
++    "padding": "12dp 16dp 12dp 8dp",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-actions-editor-tile-grid": {
++    "margin": "4dp 0dp"
++  },
++  "smartbar-actions-editor-tile": {
++    "margin": "4dp",
++    "padding": "8dp",
++    "text-align": "center",
++    "text-max-lines": "2",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-actions-editor-tile[code=-999]": {
++    "foreground": "var(--on-background-disabled)"
++  },
++  "smartbar-actions-editor-tile[code=-991]": {
++    "foreground": "var(--drag-marker)"
++  },
++  "smartbar-candidate-word": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "padding": "8dp 0dp",
++    "shape": "rectangle()",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-candidate-word:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--on-surface)"
++  },
++  "smartbar-candidate-word-secondary-text": {
++    "font-size": "8sp",
++    "margin": "0dp 2dp 0dp 0dp"
++  },
++  "smartbar-candidate-clip": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "padding": "8dp 0dp",
++    "shape": "rounded-corner(8%, 8%, 8%, 8%)",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-candidate-clip:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--on-surface)"
++  },
++  "smartbar-candidate-clip-icon": {
++    "margin": "0dp 0dp 4dp 0dp"
++  },
++  "smartbar-candidate-spacer": {
++    "foreground": "var(--spacer-color)"
++  },
++  "clipboard-header": {
++    "foreground": "var(--on-background)",
++    "font-size": "16sp"
++  },
++  "clipboard-header-button": {
++    "margin": "4dp",
++    "shape": "circle()"
++  },
++  "clipboard-header-button:disabled": {
++    "foreground": "var(--on-background-disabled)"
++  },
++  "clipboard-header-text": {
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "clipboard-subheader": {
++    "font-size": "14sp",
++    "margin": "6dp 10dp 6dp 6dp"
++  },
++  "clipboard-content": {
++    "padding": "10dp 0dp"
++  },
++  "clipboard-filter-row": {
++    "background": "var(--background-variant)",
++    "foreground": "var(--on-background)",
++    "padding": "0dp 0dp 4dp 0dp",
++    "shape": "var(--shape-variant)"
++  },
++  "clipboard-filter-chip": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "margin": "4dp 4dp 0dp 4dp",
++    "padding": "8dp 4dp",
++    "shape": "var(--shape-chip)"
++  },
++  "clipboard-filter-chip[state=`active`]": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)"
++  },
++  "clipboard-filter-chip-text": {
++    "margin": "4dp 0dp 0dp 0dp"
++  },
++  "clipboard-grid": {
++    "shape": "var(--shape-variant)"
++  },
++  "clipboard-item": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "shape": "var(--shape-variant)",
++    "shadow-elevation": "2dp",
++    "text-max-lines": "5",
++    "text-overflow": "ellipsis"
++  },
++  "clipboard-item[type=`text`]": {
++    "padding": "12dp 8dp"
++  },
++  "clipboard-item-description": {
++    "font-size": "12sp",
++    "font-style": "italic"
++  },
++  "clipboard-item-popup": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "shape": "var(--shape-variant)",
++    "shadow-elevation": "2dp"
++  },
++  "clipboard-item-popup[type=`text`]": {
++    "padding": "12dp 8dp"
++  },
++  "clipboard-item-timestamp": {
++    "font-size": "11sp",
++    "padding": "16dp 8dp"
++  },
++  "clipboard-item-actions": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "margin": "4dp",
++    "shape": "var(--shape-variant)",
++    "shadow-elevation": "2dp"
++  },
++  "clipboard-item-action": {
++    "font-size": "16sp",
++    "padding": "12dp"
++  },
++  "clipboard-item-action-text": {
++    "margin": "4dp 0dp 0dp 0dp"
++  },
++  "clipboard-clear-all-dialog": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "shape": "var(--shape-variant)",
++    "shadow-elevation": "1dp"
++  },
++  "clipboard-clear-all-dialog-message": {
++    "padding": "16dp"
++  },
++  "clipboard-clear-all-dialog-buttons": {
++    "padding": "4dp"
++  },
++  "clipboard-clear-all-dialog-button": {
++    "background": "transparent",
++    "foreground": "var(--primary)",
++    "shape": "var(--shape-variant)"
++  },
++  "clipboard-history-disabled-title": {
++    "font-weight": "bold"
++  },
++  "clipboard-history-disabled-message": {
++    "padding": "0dp 4dp 0dp 8dp"
++  },
++  "clipboard-history-disabled-button": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)",
++    "shape": "rounded-corner(24dp,24dp,24dp,24dp)"
++  },
++  "clipboard-history-locked-title": {
++    "font-weight": "bold",
++    "text-align": "center"
++  },
++  "clipboard-history-locked-message": {
++    "padding": "0dp 4dp 0dp 0dp",
++    "text-align": "center"
++  },
++  "extracted-landscape-input-layout": {
++    "background": "var(--background)"
++  },
++  "extracted-landscape-input-field": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "font-size": "16sp",
++    "shape": "rounded-corner(12dp, 12dp, 12dp, 12dp)",
++    "border-color": "var(--secondary)",
++    "border-width": "2dp"
++  },
++  "extracted-landscape-input-action": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-surface)",
++    "shape": "rounded-corner(4dp, 4dp, 4dp, 4dp)"
++  },
++  "glide-trail": {
++    "foreground": "var(--primary)"
++  },
++  "incognito-mode-indicator": {
++    "foreground": "var(--incognito-icon-color)"
++  },
++  "inline-autofill-chip": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)"
++  },
++  "media-emoji-subheader": {
++    "font-weight": "bold",
++    "margin": "4dp"
++  },
++  "media-emoji-key": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "font-size": "22sp",
++    "shape": "var(--shape)"
++  },
++  "media-emoji-key:pressed": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)"
++  },
++  "media-emoji-key-popup-box": {
++    "background": "var(--popup-surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "22sp",
++    "shape": "var(--shape)",
++    "shadow-elevation": "2dp"
++  },
++  "media-emoji-key-popup-element:focus": {
++    "background": "var(--focused-popup-surface)",
++    "shape": "var(--shape)"
++  },
++  "media-emoji-tab": {
++    "foreground": "var(--on-background)"
++  },
++  "media-emoji-tab:focus": {
++    "foreground": "var(--primary)"
++  },
++  "media-bottom-row-button": {
++    "padding": "16dp 0dp",
++    "shape": "var(--shape)"
++  },
++  "media-emoji-key-popup-extended-indicator": {
++    "foreground": "inherit"
++  },
++  "one-handed-panel": {
++    "background": "var(--one-hand-background)",
++    "foreground": "var(--one-hand-foreground)"
++  },
++  "subtype-panel": {
++    "background": "var(--background)",
++    "foreground": "var(--on-background)",
++    "shape": "rounded-corner(24dp, 24dp, 0dp, 0dp)"
++  },
++  "subtype-panel-header": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "18sp",
++    "padding": "12dp",
++    "text-align": "center",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "subtype-panel-list-item": {
++    "font-size": "16sp",
++    "padding": "16dp"
++  },
++  "subtype-panel-list-item-icon-leading": {
++    "font-size": "24sp",
++    "padding": "0dp 0dp 16dp 0dp"
++  },
++  "subtype-panel-list-item-text": {
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "key[code=-11]": {
++    "background": "var(--key-fill-fn)"
++  },
++  "key[code=-13]": {
++    "background": "var(--key-fill-fn)"
++  },
++  "key[code=-212,-213,-221,-227,-301]": {
++    "background": "var(--key-fill-fn)"
++  },
++  "one-handed-panel-button": {
++    "background": "var(--one-hand-button)",
++    "foreground": "var(--one-hand-foreground)",
++    "margin": "3dp",
++    "shape": "circle()"
++  },
++  "one-handed-panel-button:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--secondary)"
++  }
++}
+diff -ruN -x reference -x '*.wav' -x patches a/app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red_borderless.json b/app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red_borderless.json
+--- a/app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red_borderless.json	1970-01-01 00:00:00.000000000 +0000
++++ b/app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red_borderless.json	2026-12-04 12:11:44.358548195 +0000
+@@ -0,0 +1,463 @@
++{
++  "$schema": "https://schemas.florisboard.org/snygg/v2/stylesheet",
++  "@defines": {
++    "--primary": "#e50914",
++    "--primary-variant": "#b0060f",
++    "--secondary": "#ff4b55",
++    "--secondary-variant": "#7a0a10",
++    "--background": "#000000",
++    "--background-variant": "#121212",
++    "--surface": "#181818",
++    "--surface-variant": "#3a0d11",
++    "--popup-surface": "#262626",
++    "--focused-popup-surface": "#e50914",
++    "--drag-marker": "rgb(255,0,0)",
++    "--spacer-color": "rgba(255, 255, 255, 0.25)",
++    "--one-hand-background": "#b0060f",
++    "--one-hand-foreground": "#ffffff",
++    "--incognito-icon-color": "#ffffff11",
++    "--on-primary": "#ffffff",
++    "--on-background-disabled": "#ffffff48",
++    "--on-background": "#ffffff",
++    "--on-surface": "#ffffff",
++    "--on-surface-variant": "#888888",
++    "--shape": "rounded-corner(8dp, 8dp, 8dp, 8dp)",
++    "--shape-variant": "rounded-corner(12dp, 12dp, 12dp, 12dp)",
++    "--shape-chip": "rounded-corner(50%, 50%, 50%, 50%)"
++  },
++  "window": {
++    "background": "var(--background)",
++    "foreground": "var(--on-background)"
++  },
++  "key": {
++    "background": "transparent",
++    "foreground": "var(--on-surface)",
++    "font-size": "22sp",
++    "shape": "var(--shape)",
++    "text-max-lines": "1"
++  },
++  "key:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--on-surface)"
++  },
++  "key[code=10]": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)",
++    "margin": "0dp 6dp"
++  },
++  "key[code=10]:pressed": {
++    "background": "var(--primary-variant)",
++    "foreground": "var(--on-primary)"
++  },
++  "key[code=-7]": {
++    "foreground": "var(--primary)"
++  },
++  "key[code=-7]:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--primary)"
++  },
++  "key[code=32]": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface-variant)",
++    "font-size": "12sp",
++    "margin": "0dp 6dp",
++    "text-overflow": "ellipsis"
++  },
++  "key[code=32]:pressed": {
++    "background": "var(--surface-variant)"
++  },
++  "key[code=-201,-202,-203]": {
++    "font-size": "18sp"
++  },
++  "key[code=-204,-205]": {
++    "font-size": "12sp"
++  },
++  "key[code=-205]": {
++    "text-max-lines": "2"
++  },
++  "key[code=-11][shiftstate=`caps_lock`]": {
++    "foreground": "var(--secondary)"
++  },
++  "key-hint": {
++    "background": "transparent",
++    "foreground": "var(--on-surface-variant)",
++    "font-size": "12sp",
++    "font-family": "monospace",
++    "padding": "0dp 1dp 1dp 0dp",
++    "text-max-lines": "1"
++  },
++  "key-popup-box": {
++    "background": "var(--popup-surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "22sp",
++    "shape": "var(--shape)",
++    "shadow-elevation": "2dp"
++  },
++  "key-popup-element:focus": {
++    "background": "var(--focused-popup-surface)",
++    "foreground": "var(--on-surface)",
++    "shape": "var(--shape)"
++  },
++  "key-popup-element[code=-255]": {
++    "font-size": "18sp",
++    "text-max-lines": "1"
++  },
++  "key-popup-extended-indicator": {
++    "font-size": "16sp"
++  },
++  "smartbar": {
++    "font-size": "18sp"
++  },
++  "smartbar-shared-actions-toggle": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)",
++    "margin": "6dp",
++    "shape": "circle()",
++    "shadow-elevation": "2dp"
++  },
++  "smartbar-extended-actions-toggle": {
++    "background": "transparent",
++    "foreground": "var(--on-surface-variant)",
++    "margin": "6dp",
++    "shape": "circle()"
++  },
++  "smartbar-action-key": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "shape": "var(--shape)"
++  },
++  "smartbar-action-key:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--on-surface)"
++  },
++  "smartbar-action-key:disabled": {
++    "foreground": "var(--on-background-disabled)"
++  },
++  "smartbar-actions-overflow": {
++    "margin": "4dp"
++  },
++  "smartbar-actions-overflow-customize-button": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)",
++    "font-size": "14sp",
++    "margin": "0dp 8dp 0dp 0dp",
++    "shape": "rounded-corner(24dp, 24dp, 24dp, 24dp)"
++  },
++  "smartbar-action-tile": {
++    "background": "var(--background-variant)",
++    "foreground": "var(--on-background)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "padding": "4dp",
++    "shape": "rounded-corner(20%, 20%, 20%, 20%)",
++    "text-align": "center",
++    "text-max-lines": "2",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-action-tile:disabled": {
++    "foreground": "var(--on-background-disabled)"
++  },
++  "smartbar-action-tile-icon": {
++    "font-size": "24sp",
++    "margin": "0dp 0dp 0dp 8dp"
++  },
++  "smartbar-actions-editor": {
++    "background": "var(--background)",
++    "foreground": "var(--on-background)",
++    "shape": "rounded-corner(24dp, 24dp, 0dp, 0dp)"
++  },
++  "smartbar-actions-editor-header": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "16sp",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-actions-editor-header-button": {
++    "margin": "4dp",
++    "shape": "circle()"
++  },
++  "smartbar-actions-editor-subheader": {
++    "foreground": "var(--on-background)",
++    "font-size": "16sp",
++    "font-weight": "bold",
++    "padding": "12dp 16dp 12dp 8dp",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-actions-editor-tile-grid": {
++    "margin": "4dp 0dp"
++  },
++  "smartbar-actions-editor-tile": {
++    "margin": "4dp",
++    "padding": "8dp",
++    "text-align": "center",
++    "text-max-lines": "2",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-actions-editor-tile[code=-999]": {
++    "foreground": "var(--on-background-disabled)"
++  },
++  "smartbar-actions-editor-tile[code=-991]": {
++    "foreground": "var(--drag-marker)"
++  },
++  "smartbar-candidate-word": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "padding": "8dp 0dp",
++    "shape": "rectangle()",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-candidate-word:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--on-background)"
++  },
++  "smartbar-candidate-word-secondary-text": {
++    "font-size": "8sp",
++    "margin": "0dp 2dp 0dp 0dp"
++  },
++  "smartbar-candidate-clip": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "padding": "8dp 0dp",
++    "shape": "rounded-corner(8%, 8%, 8%, 8%)",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-candidate-clip:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--on-background)"
++  },
++  "smartbar-candidate-clip-icon": {
++    "margin": "0dp 0dp 4dp 0dp"
++  },
++  "smartbar-candidate-spacer": {
++    "foreground": "var(--surface)"
++  },
++  "clipboard-header": {
++    "foreground": "var(--on-background)",
++    "font-size": "16sp"
++  },
++  "clipboard-header-button": {
++    "margin": "4dp",
++    "shape": "circle()"
++  },
++  "clipboard-header-button:disabled": {
++    "foreground": "var(--on-background-disabled)"
++  },
++  "clipboard-header-text": {
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "clipboard-subheader": {
++    "font-size": "14sp",
++    "margin": "6dp 10dp 6dp 6dp"
++  },
++  "clipboard-content": {
++    "padding": "10dp 0dp"
++  },
++  "clipboard-filter-row": {
++    "background": "var(--background-variant)",
++    "foreground": "var(--on-background)",
++    "padding": "0dp 0dp 4dp 0dp",
++    "shape": "var(--shape-variant)"
++  },
++  "clipboard-filter-chip": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "margin": "4dp 4dp 0dp 4dp",
++    "padding": "8dp 4dp",
++    "shape": "var(--shape-chip)"
++  },
++  "clipboard-filter-chip[state=`active`]": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)"
++  },
++  "clipboard-filter-chip-text": {
++    "margin": "4dp 0dp 0dp 0dp"
++  },
++  "clipboard-grid": {
++    "shape": "var(--shape-variant)"
++  },
++  "clipboard-item": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "shape": "var(--shape-variant)",
++    "shadow-elevation": "2dp",
++    "text-max-lines": "5",
++    "text-overflow": "ellipsis"
++  },
++  "clipboard-item[type=`text`]": {
++    "padding": "12dp 8dp"
++  },
++  "clipboard-item-description": {
++    "font-size": "12sp",
++    "font-style": "italic"
++  },
++  "clipboard-item-popup": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "shape": "var(--shape-variant)",
++    "shadow-elevation": "2dp"
++  },
++  "clipboard-item-popup[type=`text`]": {
++    "padding": "12dp 8dp"
++  },
++  "clipboard-item-timestamp": {
++    "font-size": "11sp",
++    "padding": "16dp 8dp"
++  },
++  "clipboard-item-actions": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "margin": "4dp",
++    "shape": "var(--shape-variant)",
++    "shadow-elevation": "2dp"
++  },
++  "clipboard-item-action": {
++    "font-size": "16sp",
++    "padding": "12dp"
++  },
++  "clipboard-item-action-text": {
++    "margin": "4dp 0dp 0dp 0dp"
++  },
++  "clipboard-clear-all-dialog": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "shape": "var(--shape-variant)",
++    "shadow-elevation": "1dp"
++  },
++  "clipboard-clear-all-dialog-message": {
++    "padding": "16dp"
++  },
++  "clipboard-clear-all-dialog-buttons": {
++    "padding": "4dp"
++  },
++  "clipboard-clear-all-dialog-button": {
++    "background": "transparent",
++    "foreground": "var(--primary)",
++    "shape": "var(--shape-variant)"
++  },
++  "clipboard-history-disabled-title": {
++    "font-weight": "bold"
++  },
++  "clipboard-history-disabled-message": {
++    "padding": "0dp 4dp 0dp 8dp"
++  },
++  "clipboard-history-disabled-button": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)",
++    "shape": "rounded-corner(24dp,24dp,24dp,24dp)"
++  },
++  "clipboard-history-locked-title": {
++    "font-weight": "bold",
++    "text-align": "center"
++  },
++  "clipboard-history-locked-message": {
++    "padding": "0dp 4dp 0dp 0dp",
++    "text-align": "center"
++  },
++  "extracted-landscape-input-layout": {
++    "background": "var(--background)"
++  },
++  "extracted-landscape-input-field": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "font-size": "16sp",
++    "shape": "rounded-corner(12dp, 12dp, 12dp, 12dp)",
++    "border-color": "var(--secondary)",
++    "border-width": "2dp"
++  },
++  "extracted-landscape-input-action": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-surface)",
++    "shape": "rounded-corner(4dp, 4dp, 4dp, 4dp)"
++  },
++  "glide-trail": {
++    "foreground": "var(--primary)"
++  },
++  "incognito-mode-indicator": {
++    "foreground": "var(--incognito-icon-color)"
++  },
++  "inline-autofill-chip": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)"
++  },
++  "media-emoji-subheader": {
++    "font-weight": "bold",
++    "margin": "4dp"
++  },
++  "media-emoji-key": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "font-size": "22sp",
++    "shape": "var(--shape)"
++  },
++  "media-emoji-key:pressed": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)"
++  },
++  "media-emoji-key-popup-box": {
++    "background": "var(--popup-surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "22sp",
++    "shape": "var(--shape)",
++    "shadow-elevation": "2dp"
++  },
++  "media-emoji-key-popup-element:focus": {
++    "background": "var(--focused-popup-surface)",
++    "shape": "var(--shape)"
++  },
++  "media-emoji-tab": {
++    "foreground": "var(--on-background)"
++  },
++  "media-emoji-tab:focus": {
++    "foreground": "var(--primary)"
++  },
++  "media-bottom-row-button": {
++    "padding": "16dp 0dp",
++    "shape": "var(--shape)"
++  },
++  "media-emoji-key-popup-extended-indicator": {
++    "foreground": "inherit"
++  },
++  "one-handed-panel": {
++    "background": "var(--one-hand-background)",
++    "foreground": "var(--one-hand-foreground)"
++  },
++  "subtype-panel": {
++    "background": "var(--background)",
++    "foreground": "var(--on-background)",
++    "shape": "rounded-corner(24dp, 24dp, 0dp, 0dp)"
++  },
++  "subtype-panel-header": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "18sp",
++    "padding": "12dp",
++    "text-align": "center",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "subtype-panel-list-item": {
++    "font-size": "16sp",
++    "padding": "16dp"
++  },
++  "subtype-panel-list-item-icon-leading": {
++    "font-size": "24sp",
++    "padding": "0dp 0dp 16dp 0dp"
++  },
++  "subtype-panel-list-item-text": {
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  }
++}
+diff -ruN -x reference -x '*.wav' -x patches a/app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red_classic.json b/app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red_classic.json
+--- a/app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red_classic.json	1970-01-01 00:00:00.000000000 +0000
++++ b/app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red_classic.json	2026-12-04 12:11:44.358154100 +0000
+@@ -0,0 +1,461 @@
++{
++  "$schema": "https://schemas.florisboard.org/snygg/v2/stylesheet",
++  "@defines": {
++    "--primary": "#e50914",
++    "--primary-variant": "#b0060f",
++    "--secondary": "#ff4b55",
++    "--secondary-variant": "#7a0a10",
++    "--background": "#000000",
++    "--background-variant": "#121212",
++    "--surface": "#181818",
++    "--surface-variant": "#3a0d11",
++    "--popup-surface": "#262626",
++    "--focused-popup-surface": "#e50914",
++    "--drag-marker": "rgb(255,0,0)",
++    "--spacer-color": "rgba(255, 255, 255, 0.25)",
++    "--one-hand-background": "#b0060f",
++    "--one-hand-foreground": "#ffffff",
++    "--incognito-icon-color": "#ffffff11",
++    "--on-primary": "#ffffff",
++    "--on-background-disabled": "#ffffff48",
++    "--on-background": "#ffffff",
++    "--on-surface": "#ffffff",
++    "--on-surface-variant": "#888888",
++    "--shape": "rounded-corner(8dp, 8dp, 8dp, 8dp)",
++    "--shape-variant": "rounded-corner(12dp, 12dp, 12dp, 12dp)",
++    "--shape-chip": "rounded-corner(50%, 50%, 50%, 50%)"
++  },
++  "window": {
++    "background": "var(--background)",
++    "foreground": "var(--on-background)"
++  },
++  "key": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "22sp",
++    "shape": "var(--shape)",
++    "shadow-elevation": "2dp",
++    "text-max-lines": "1"
++  },
++  "key:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--on-surface)"
++  },
++  "key[code=10]": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)"
++  },
++  "key[code=10]:pressed": {
++    "background": "var(--primary-variant)",
++    "foreground": "var(--on-primary)"
++  },
++  "key[code=-7]": {
++    "foreground": "var(--primary)"
++  },
++  "key[code=-7]:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--primary)"
++  },
++  "key[code=32]": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface-variant)",
++    "font-size": "12sp",
++    "text-overflow": "ellipsis"
++  },
++  "key[code=32]:pressed": {
++    "background": "var(--surface-variant)"
++  },
++  "key[code=-201,-202,-203]": {
++    "font-size": "18sp"
++  },
++  "key[code=-204,-205]": {
++    "font-size": "12sp"
++  },
++  "key[code=-205]": {
++    "text-max-lines": "2"
++  },
++  "key[code=-11][shiftstate=`caps_lock`]": {
++    "foreground": "var(--secondary)"
++  },
++  "key-hint": {
++    "background": "transparent",
++    "foreground": "var(--on-surface-variant)",
++    "font-family": "monospace",
++    "font-size": "12sp",
++    "padding": "0dp 1dp 1dp 0dp",
++    "text-max-lines": "1"
++  },
++  "key-popup-box": {
++    "background": "var(--popup-surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "22sp",
++    "shape": "var(--shape)",
++    "shadow-elevation": "2dp"
++  },
++  "key-popup-element:focus": {
++    "background": "var(--focused-popup-surface)",
++    "shape": "var(--shape)"
++  },
++  "key-popup-element[code=-255]": {
++    "font-size": "18sp",
++    "text-max-lines": "1"
++  },
++  "key-popup-extended-indicator": {
++    "font-size": "16sp"
++  },
++  "smartbar": {
++    "font-size": "18sp"
++  },
++  "smartbar-shared-actions-toggle": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)",
++    "margin": "6dp",
++    "shape": "circle()",
++    "shadow-elevation": "2dp"
++  },
++  "smartbar-extended-actions-toggle": {
++    "background": "transparent",
++    "foreground": "var(--on-surface-variant)",
++    "margin": "6dp",
++    "shape": "circle()"
++  },
++  "smartbar-action-key": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "shape": "var(--shape)"
++  },
++  "smartbar-action-key:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--on-surface)"
++  },
++  "smartbar-action-key:disabled": {
++    "foreground": "var(--on-background-disabled)"
++  },
++  "smartbar-actions-overflow": {
++    "margin": "4dp"
++  },
++  "smartbar-actions-overflow-customize-button": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)",
++    "font-size": "14sp",
++    "margin": "0dp 8dp 0dp 0dp",
++    "shape": "rounded-corner(24dp, 24dp, 24dp, 24dp)"
++  },
++  "smartbar-action-tile": {
++    "background": "var(--background-variant)",
++    "foreground": "var(--on-background)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "padding": "4dp",
++    "shape": "rounded-corner(20%, 20%, 20%, 20%)",
++    "text-align": "center",
++    "text-max-lines": "2",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-action-tile:disabled": {
++    "foreground": "var(--on-background-disabled)"
++  },
++  "smartbar-action-tile-icon": {
++    "font-size": "24sp",
++    "margin": "0dp 0dp 0dp 8dp"
++  },
++  "smartbar-actions-editor": {
++    "background": "var(--background)",
++    "foreground": "var(--on-background)",
++    "shape": "rounded-corner(24dp, 24dp, 0dp, 0dp)"
++  },
++  "smartbar-actions-editor-header": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "16sp",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-actions-editor-header-button": {
++    "margin": "4dp",
++    "shape": "circle()"
++  },
++  "smartbar-actions-editor-subheader": {
++    "foreground": "var(--secondary)",
++    "font-size": "16sp",
++    "font-weight": "bold",
++    "padding": "12dp 16dp 12dp 8dp",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-actions-editor-tile-grid": {
++    "margin": "4dp 0dp"
++  },
++  "smartbar-actions-editor-tile": {
++    "margin": "4dp",
++    "padding": "8dp",
++    "text-align": "center",
++    "text-max-lines": "2",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-actions-editor-tile[code=-999]": {
++    "foreground": "var(--on-background-disabled)"
++  },
++  "smartbar-actions-editor-tile[code=-991]": {
++    "foreground": "var(--drag-marker)"
++  },
++  "smartbar-candidate-word": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "padding": "8dp 0dp",
++    "shape": "rectangle()",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-candidate-word:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--on-surface)"
++  },
++  "smartbar-candidate-word-secondary-text": {
++    "font-size": "8sp",
++    "margin": "0dp 2dp 0dp 0dp"
++  },
++  "smartbar-candidate-clip": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "padding": "8dp 0dp",
++    "shape": "rounded-corner(8%, 8%, 8%, 8%)",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "smartbar-candidate-clip:pressed": {
++    "background": "var(--surface-variant)",
++    "foreground": "var(--on-surface)"
++  },
++  "smartbar-candidate-clip-icon": {
++    "margin": "0dp 0dp 4dp 0dp"
++  },
++  "smartbar-candidate-spacer": {
++    "foreground": "var(--spacer-color)"
++  },
++  "clipboard-header": {
++    "foreground": "var(--on-background)",
++    "font-size": "16sp"
++  },
++  "clipboard-header-button": {
++    "margin": "4dp",
++    "shape": "circle()"
++  },
++  "clipboard-header-button:disabled": {
++    "foreground": "var(--on-background-disabled)"
++  },
++  "clipboard-header-text": {
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "clipboard-subheader": {
++    "font-size": "14sp",
++    "margin": "6dp 10dp 6dp 6dp"
++  },
++  "clipboard-content": {
++    "padding": "10dp 0dp"
++  },
++  "clipboard-filter-row": {
++    "background": "var(--background-variant)",
++    "foreground": "var(--on-background)",
++    "padding": "0dp 0dp 4dp 0dp",
++    "shape": "var(--shape-variant)"
++  },
++  "clipboard-filter-chip": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "margin": "4dp 4dp 0dp 4dp",
++    "padding": "8dp 4dp",
++    "shape": "var(--shape-chip)"
++  },
++  "clipboard-filter-chip[state=`active`]": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)"
++  },
++  "clipboard-filter-chip-text": {
++    "margin": "4dp 0dp 0dp 0dp"
++  },
++  "clipboard-grid": {
++    "shape": "var(--shape-variant)"
++  },
++  "clipboard-item": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "shape": "var(--shape-variant)",
++    "shadow-elevation": "2dp",
++    "text-max-lines": "5",
++    "text-overflow": "ellipsis"
++  },
++  "clipboard-item[type=`text`]": {
++    "padding": "12dp 8dp"
++  },
++  "clipboard-item-description": {
++    "font-size": "12sp",
++    "font-style": "italic"
++  },
++  "clipboard-item-popup": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "14sp",
++    "margin": "4dp",
++    "shape": "var(--shape-variant)",
++    "shadow-elevation": "2dp"
++  },
++  "clipboard-item-popup[type=`text`]": {
++    "padding": "12dp 8dp"
++  },
++  "clipboard-item-timestamp": {
++    "font-size": "11sp",
++    "padding": "16dp 8dp"
++  },
++  "clipboard-item-actions": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "margin": "4dp",
++    "shape": "var(--shape-variant)",
++    "shadow-elevation": "2dp"
++  },
++  "clipboard-item-action": {
++    "font-size": "16sp",
++    "padding": "12dp"
++  },
++  "clipboard-item-action-text": {
++    "margin": "4dp 0dp 0dp 0dp"
++  },
++  "clipboard-clear-all-dialog": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "shape": "var(--shape-variant)",
++    "shadow-elevation": "1dp"
++  },
++  "clipboard-clear-all-dialog-message": {
++    "padding": "16dp"
++  },
++  "clipboard-clear-all-dialog-buttons": {
++    "padding": "4dp"
++  },
++  "clipboard-clear-all-dialog-button": {
++    "background": "transparent",
++    "foreground": "var(--primary)",
++    "shape": "var(--shape-variant)"
++  },
++  "clipboard-history-disabled-title": {
++    "font-weight": "bold"
++  },
++  "clipboard-history-disabled-message": {
++    "padding": "0dp 4dp 0dp 8dp"
++  },
++  "clipboard-history-disabled-button": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-primary)",
++    "shape": "rounded-corner(24dp,24dp,24dp,24dp)"
++  },
++  "clipboard-history-locked-title": {
++    "font-weight": "bold",
++    "text-align": "center"
++  },
++  "clipboard-history-locked-message": {
++    "padding": "0dp 4dp 0dp 0dp",
++    "text-align": "center"
++  },
++  "extracted-landscape-input-layout": {
++    "background": "var(--background)"
++  },
++  "extracted-landscape-input-field": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "font-size": "16sp",
++    "shape": "rounded-corner(12dp, 12dp, 12dp, 12dp)",
++    "border-color": "var(--secondary)",
++    "border-width": "2dp"
++  },
++  "extracted-landscape-input-action": {
++    "background": "var(--primary)",
++    "foreground": "var(--on-surface)",
++    "shape": "rounded-corner(4dp, 4dp, 4dp, 4dp)"
++  },
++  "glide-trail": {
++    "foreground": "var(--primary)"
++  },
++  "incognito-mode-indicator": {
++    "foreground": "var(--incognito-icon-color)"
++  },
++  "inline-autofill-chip": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)"
++  },
++  "media-emoji-subheader": {
++    "font-weight": "bold",
++    "margin": "4dp"
++  },
++  "media-emoji-key": {
++    "background": "transparent",
++    "foreground": "var(--on-background)",
++    "font-size": "22sp",
++    "shape": "var(--shape)"
++  },
++  "media-emoji-key:pressed": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)"
++  },
++  "media-emoji-key-popup-box": {
++    "background": "var(--popup-surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "22sp",
++    "shape": "var(--shape)",
++    "shadow-elevation": "2dp"
++  },
++  "media-emoji-key-popup-element:focus": {
++    "background": "var(--focused-popup-surface)",
++    "shape": "var(--shape)"
++  },
++  "media-emoji-tab": {
++    "foreground": "var(--on-background)"
++  },
++  "media-emoji-tab:focus": {
++    "foreground": "var(--primary)"
++  },
++  "media-bottom-row-button": {
++    "padding": "16dp 0dp",
++    "shape": "var(--shape)"
++  },
++  "media-emoji-key-popup-extended-indicator": {
++    "foreground": "inherit"
++  },
++  "one-handed-panel": {
++    "background": "var(--one-hand-background)",
++    "foreground": "var(--one-hand-foreground)"
++  },
++  "subtype-panel": {
++    "background": "var(--background)",
++    "foreground": "var(--on-background)",
++    "shape": "rounded-corner(24dp, 24dp, 0dp, 0dp)"
++  },
++  "subtype-panel-header": {
++    "background": "var(--surface)",
++    "foreground": "var(--on-surface)",
++    "font-size": "18sp",
++    "padding": "12dp",
++    "text-align": "center",
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  },
++  "subtype-panel-list-item": {
++    "font-size": "16sp",
++    "padding": "16dp"
++  },
++  "subtype-panel-list-item-icon-leading": {
++    "font-size": "24sp",
++    "padding": "0dp 0dp 16dp 0dp"
++  },
++  "subtype-panel-list-item-text": {
++    "text-max-lines": "1",
++    "text-overflow": "ellipsis"
++  }
++}
+diff -ruN -x reference -x '*.wav' -x patches a/app/src/main/kotlin/dev/patrickgold/florisboard/app/AppPrefs.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/app/AppPrefs.kt
+--- a/app/src/main/kotlin/dev/patrickgold/florisboard/app/AppPrefs.kt	2025-11-28 11:27:10.000000000 +0000
++++ b/app/src/main/kotlin/dev/patrickgold/florisboard/app/AppPrefs.kt	2026-12-04 12:11:44.360411058 +0000
+@@ -403,7 +403,7 @@
+ 
+         val hapticEnabled = boolean(
+             key = "input_feedback__haptic_enabled",
+-            default = true,
++            default = false, // WolfBoard: no vibration by default
+         )
+         val hapticActivationMode = enum(
+             key = "input_feedback__haptic_activation_mode",
+@@ -527,7 +527,7 @@
+         )
+         val oneHandedModeScaleFactor = int(
+             key = "keyboard__one_handed_mode_scale_factor",
+-            default = 87,
++            default = 91, // WolfBoard: slimmer one-handed side panel (was 87)
+         )
+         val landscapeInputUiMode = enum(
+             key = "keyboard__landscape_input_ui_mode",
+@@ -567,7 +567,7 @@
+         )
+         val longPressDelay = int(
+             key = "keyboard__long_press_delay",
+-            default = 300,
++            default = 200, // WolfBoard: faster long-press (was 300)
+         )
+         val spaceBarSwitchesToCharacters = boolean(
+             key = "keyboard__space_bar_switches_to_characters",
+@@ -758,12 +758,12 @@
+         )
+         val dayThemeId = custom(
+             key = "theme__day_theme_id",
+-            default = extCoreTheme("floris_day"),
++            default = extCoreTheme("wolf_red_day"), // WolfBoard
+             serializer = ExtensionComponentName.Serializer,
+         )
+         val nightThemeId = custom(
+             key = "theme__night_theme_id",
+-            default = extCoreTheme("floris_night"),
++            default = extCoreTheme("wolf_red"), // WolfBoard
+             serializer = ExtensionComponentName.Serializer,
+         )
+         val accentColor = custom(
+diff -ruN -x reference -x '*.wav' -x patches a/app/src/main/kotlin/dev/patrickgold/florisboard/app/settings/keyboard/KeyboardScreen.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/app/settings/keyboard/KeyboardScreen.kt
+--- a/app/src/main/kotlin/dev/patrickgold/florisboard/app/settings/keyboard/KeyboardScreen.kt	2025-11-28 11:27:10.000000000 +0000
++++ b/app/src/main/kotlin/dev/patrickgold/florisboard/app/settings/keyboard/KeyboardScreen.kt	2026-12-04 12:11:44.360487777 +0000
+@@ -117,7 +117,7 @@
+                 title = stringRes(R.string.pref__keyboard__one_handed_mode_scale_factor__label),
+                 valueLabel = { stringRes(R.string.unit__percent__symbol, "v" to it) },
+                 min = 70,
+-                max = 90,
++                max = 94, // WolfBoard: allow slimmer panel
+                 stepIncrement = 1,
+                 enabledIf = { prefs.keyboard.oneHandedModeEnabled.isTrue() },
+             )
+diff -ruN -x reference -x '*.wav' -x patches a/wolfboard/NOTICE-WOLFBOARD.md b/wolfboard/NOTICE-WOLFBOARD.md
+--- a/wolfboard/NOTICE-WOLFBOARD.md	1970-01-01 00:00:00.000000000 +0000
++++ b/wolfboard/NOTICE-WOLFBOARD.md	2026-12-04 12:14:29.467690137 +0000
+@@ -0,0 +1,5 @@
++# WolfBoard notice
++WolfBoard is a **modified version of FlorisBoard v0.5.2** (https://github.com/florisboard/florisboard), licensed under the
++Apache License 2.0 (see `LICENSE`). It is a private, unofficial fork and is not affiliated with or endorsed by the FlorisBoard
++project. Modified source files are marked with `// WolfBoard:` comments; new files live under `app/src/main/assets/` (themes, sfx)
++and `wolfboard/`. Upstream copyright notices are retained.
+diff -ruN -x reference -x '*.wav' -x patches a/wolfboard/WOLFBOARD_00_MASTER.md b/wolfboard/WOLFBOARD_00_MASTER.md
+--- a/wolfboard/WOLFBOARD_00_MASTER.md	1970-01-01 00:00:00.000000000 +0000
++++ b/wolfboard/WOLFBOARD_00_MASTER.md	2026-12-04 12:14:40.960529976 +0000
+@@ -0,0 +1,122 @@
++# WolfBoard — MASTER CONTEXT (read first in every new chat)
++
++Created 2026-12-04 · Base: FlorisBoard **v0.5.2** (official tag) · Language of the app/owner: Russian layout, English UI/chat.
++
++**How to continue in a new chat:** attach this file + the newest `wolfboard-src-stageN.zip`, then paste the "Start prompt" at the bottom.
++
++---
++
++## 1. Goal (owner's wishes, condensed)
++- Comfortable everyday + one-handed typing; maximum **tactile comfort / responsiveness WITHOUT vibration**.
++- Keep the owner's **red theme** from `base.apk` (saved — see §4). Deep-black AMOLED background.
++- Capsule keys (Material You / Gboard feel), more readable number/punctuation hints.
++- One-handed side panel: calm dark gray (not bright red) and slimmer.
++- Smartbar: candidates replace the toolbar while typing; quick-edit buttons come back when the field is empty.
++- Faster long-press for digits/symbols; more informative key popup.
++- Autocorrect never worked → replace it with an internet **translator** (internet is allowed).
++- Staged work, one `.md` handoff per stage, new chat per stage (owner dislikes long chats).
++
++## 2. BASE DECISION (important — don't undo without asking)
++- The uploaded `florisboard-main.zip` is upstream **main = 0.6.0-alpha02**, an unfinished rewrite ("keyboard3"). Its
++  `ime/keyboard3/extension/Loader.kt` is explicitly "placeholder testing code" that hard-codes ONE German `qwertz.xml`
++  layout → **no Russian layout**; its one-handed/window system also differs ("compact" window mode) and many parts are TODO. Not usable as a daily keyboard.
++- The uploaded `base.apk` is **FlorisBoard 0.5.2 + a custom "BlackRedPaw" mod** (AGP 8.12.0). The owner's screenshots,
++  Russian layout, one-handed panel and Smartbar all come from this generation.
++- Therefore WolfBoard = **official tag v0.5.2** (`https://codeload.github.com/florisboard/florisboard/zip/refs/tags/v0.5.2`):
++  AGP 8.12.0, Kotlin 2.2.20, compileSdk 36, minSdk 26, versionCode 117. All packages the owner named exist there:
++  `ime/keyboard`, `ime/text`, `ime/theme`, `ime/smartbar`, `ime/onehanded`, `ime/popup`, `ime/input`, `ime/nlp`.
++
++## 3. Assistant sandbox limits
++- Gradle/Maven hosts are blocked in the assistant sandbox → **nothing here has been compiled or run on a device.**
++  Every stage is checked statically only (JSON grammar/element/property validation, diff review).
++  If the first CI build fails, paste the error log into the next chat — expect at most small fixes.
++
++## 4. What base.apk contained (and where it is saved)
++| Found in base.apk | Saved as |
++|---|---|
++| Red themes "Black & Red" (modified `floris_day`, `floris_night`, `floris_pure_night`) | verbatim in `wolfboard/reference/base-apk/themes/`; live themes `wolf_red_classic` (key caps) and `wolf_red_borderless` |
++| Paw sounds `assets/ime/sfx/paw_{a,b,c,d,delete,enter,space}.wav` | copied to `app/src/main/assets/ime/sfx/` (wired up in Stage 2) |
++| Custom dictionaries `assets/ime/dict/en.tsv`, `ru.tsv` | `wolfboard/reference/base-apk/dict/` (not used by the app) |
++| Class `mod/blackred/paw/PawSound` (message "paw sounds unavailable, using system click") | behaviour re-implemented in Stage 2 (source not available) |
++| `VIBRATE` permission | to be removed in Stage 2 |
++
++Red palette (original): primary `#e50914`, primary-variant `#b0060f`, secondary `#ff4b55`, secondary-variant `#7a0a10`,
++background `#000000`, background-variant `#121212`, surface `#181818`, surface-variant `#3a0d11` (pressed), popup `#262626`,
++focused-popup `#e50914`, one-hand-background `#b0060f` (the bright red side bar), on-surface-variant `#888888` (dim hints).
++
++## 5. Build & install
++- **GitHub Actions (owner's usual way):** push the repo to `main` → workflow "FlorisBoard CI"
++  (`.github/workflows/android.yml`: JDK 17 + CMake/Ninja, `./gradlew clean assembleDebug`) → artifact `app-debug.apk`.
++  `crowdin-upload.yml` / `validate-strings-no-translations.yml` are upstream chores; ignore or delete them in the fork.
++- **Android Studio:** open the folder, JDK 17, *Build ▸ Build APK(s)* (debug).
++- Debug build id = `dev.patrickgold.florisboard.debug` (installs next to a release build). CI debug keystores change per run,
++  so each new CI APK must be installed after uninstalling the previous one (settings are lost) → fixed in Stage 5.
++- After install: Settings ▸ System ▸ Languages & input ▸ On-screen keyboard → enable and select the keyboard.
++- New defaults only apply on a fresh install — on an existing install clear the app's storage or change the settings by hand.
++
++## 6. Repo map (v0.5.2) — exact files per task
++Base path `app/src/main/kotlin/dev/patrickgold/florisboard/` is written as `K/`.
++**Look (theme/keys/hints)**
++- `app/src/main/assets/ime/theme/org.florisboard.themes/extension.json` — theme registry (id, label, isNight, optional `stylesheet`).
++- `.../stylesheets/wolf_red.json` (main theme), `wolf_red_classic.json`, `wolf_red_borderless.json`, stock `floris_*.json`.
++- `K/ime/theme/FlorisImeUi.kt` — every element name; selector attributes: `code`, `mode`, `shiftstate`.
++- `K/ime/theme/FlorisImeThemeBaseStyle.kt` — fallbacks (one-handed panel default green at ~L335).
++- `K/ime/text/keyboard/TextKeyboardLayout.kt` — key = `SnyggBox(FlorisImeUi.Key…)` (~L330); hint = `SnyggText(KeyHint)` aligned TopEnd (~L358); touch controller class `TextKeyboardLayoutController`.
++- `lib/snygg/src/main/kotlin/org/florisboard/lib/snygg/ui/SnyggUi.kt` L283-350 — border (needs `border-color`), shadow, shape, padding.
++- `K/app/AppPrefs.kt` — defaults: theme ids, `keyboard__key_spacing_vertical/horizontal` (5.0/2.0 dp), etc.
++**One-handed**
++- `K/ime/onehanded/OneHandedPanel.kt` (2 buttons: close, move side), `K/FlorisImeService.kt` ~L655-690 (panel weight = 1 − scaleFactor),
++  `K/ime/keyboard/FlorisImeSizing.kt` L122-136 (scale factor also scales keyboard height), slider in `K/app/settings/keyboard/KeyboardScreen.kt`.
++**Smartbar**
++- `K/ime/smartbar/Smartbar.kt` (~L157-340 shared actions/candidates), `CandidatesRow.kt`, `quickaction/*`,
++  `K/ime/nlp/NlpManager.kt` (`suggest()` ~L199, `autoExpandCollapseSmartbarActions()` ~L305 — pref check is commented out),
++  `K/ime/editor/EditorInstance.kt` ~L117 (gated by `suggestion__enabled`, **default false**).
++**Long-press / popups / feedback**
++- `K/ime/input/InputEventDispatcher.kt` L64-71 (`determineLongPressDelay` = `keyboard__long_press_delay` × factor), `K/ime/popup/PopupUiController.kt`, `PopupUi.kt`.
++- `K/ime/input/InputFeedbackController.kt` — `performAudioFeedback` (~L94-113, `AudioManager.FX_KEYPRESS_*`) and `performHapticFeedback` (~L115-140, vibrates directly).
++- `app/src/main/AndroidManifest.xml` — has `VIBRATE` + `POST_NOTIFICATIONS`; **no INTERNET yet**.
++
++Snygg cheat-sheet: padding/margin = `start top end bottom` (2 values = horizontal vertical); shapes `rounded-corner(14dp, …)`, `rounded-corner(50%, …)`, `circle()`;
++rule syntax `element[attr=1,2][attr=\`str\`]:pressed`; `var(--name)` from `@defines`; borders need BOTH `border-color` and `border-width`.
++
++## 7. Stages
++| # | Name | Status |
++|---|---|---|
++| 1 | LOOK — red theme saved, capsule keys, hints, calm slim one-handed panel, quick-win defaults | **DONE** (static-checked) → `WOLFBOARD_STAGE_1_LOOK.md` |
++| 2 | FEEL — paw sounds via SoundPool, hard-remove vibration, popup info, key-spacing/gesture tuning | next |
++| 3 | SMARTBAR — candidates ⇄ toolbar behaviour | planned |
++| 4 | TRANSLATOR — replaces autocorrect | planned |
++| 5 | BRAND & RELEASE — name/icon/id, signing, CI cleanup, README/credits | planned |
++
++### Stage 2 design notes
++- Replace `AudioManager.playSoundEffect` in `performAudioFeedback` with a `SoundPool` (assets already in `assets/ime/sfx/`): letters rotate a→d (never the same twice in a row), space→`paw_space`, delete→`paw_delete`, enter→`paw_enter`; play on touch-down (`keyPress()`); respect `input_feedback__audio_enabled`, volume and activation mode; `AudioAttributes.USAGE_ASSISTANCE_SONIFICATION`; fall back to the old system click if loading fails; release in service teardown.
++- Vibration: remove `VIBRATE` permission, make `performHapticFeedback` a no-op, hide haptic settings (default is already off).
++- Informative popup: show the long-press alternatives/hint inside the key preview (`PopupUiController.kt`, `PopupUi.kt`).
++- Review `TextKeyboardLayout.kt` touch handling for latency (commit on down vs up), swipe thresholds (`gestures__swipe_distance_threshold` 32, velocity 1900), key spacing defaults.
++### Stage 3 design notes
++- Make `autoExpandCollapseSmartbarActions` depend on editor content (text before cursor non-empty ⇒ candidates row, empty/selection ⇒ toolbar) instead of "candidates empty", re-enable the commented pref check, avoid flicker, keep animation.
++- The candidates row must never be blank while typing: show suggestions if enabled, otherwise the translate chip (Stage 4).
++### Stage 4 design notes (translator)
++- **Manual trigger by default** (Smartbar quick action "Translate" replacing the dead autocorrect toggle `KeyCode.TOGGLE_AUTOCORRECT`), result appears as a candidate chip: tap = replace the source text, long-press = insert after. Optional live preview (debounced ~700 ms), **off by default**.
++- Never send text from password / visible-password / incognito fields; one-time notice that text leaves the device when translating.
++- `TranslationProvider` interface; providers: keyless Google `translate.googleapis.com/translate_a/single?client=gtx` (best quality, unofficial endpoint) and MyMemory `api.mymemory.translated.net/get` (official, 500-byte limit → split by sentence), automatic fallback, optional user-set LibreTranslate URL/key. Plain `HttpURLConnection` on `Dispatchers.IO`, 3 s timeouts, no new dependencies.
++- Default direction (owner to confirm): Cyrillic → English, otherwise → Russian. Add `INTERNET` permission + a small "Translator" settings screen.
++### Stage 5 design notes
++- App name/icon "WolfBoard", decide applicationId (keep `dev.patrickgold.florisboard(.debug)` vs a new id — a new id means re-enabling the keyboard and fresh settings), persistent debug/release keystore via GitHub secrets, version `0.5.2-wolf1`, credits + license text in About, delete irrelevant workflows.
++
++## 8. Decisions / values so far
++- Default themes: night = `wolf_red`, day slot = `wolf_red_day` (same stylesheet, `isNight=false`).
++- `keyboard__long_press_delay` 300 → **200 ms** (slider 100–700 unchanged). `input_feedback__haptic_enabled` → **false**.
++- `keyboard__one_handed_mode_scale_factor` 87 → **91** (panel ≈ 9 % width), slider max 90 → 94.
++- Screenshot 1 (Gboard-like, capsule keys, hint above letter) was taken as the *target look*; screenshot 2 is the current red borderless build.
++
++## 9. License & policy
++- Apache-2.0: keep `LICENSE` and upstream copyright headers; modified files carry `// WolfBoard:` notes; see `wolfboard/NOTICE-WOLFBOARD.md`.
++- Upstream `AI_POLICY.md` forbids AI-written contributions to FlorisBoard itself → keep WolfBoard a private fork, don't open upstream PRs with this code.
++
++## 10. Start prompt (copy into the next chat)
++```
++Continue WolfBoard. I attached WOLFBOARD_00_MASTER.md and wolfboard-src-stage1.zip (FlorisBoard v0.5.2 based).
++Do Stage 2 (FEEL) exactly as described in the master file, keep the red theme and "no vibration" rules,
++create WOLFBOARD_STAGE_2_FEEL.md and wolfboard-src-stage2.zip at the end, keep chat short.
++```
+diff -ruN -x reference -x '*.wav' -x patches a/wolfboard/WOLFBOARD_STAGE_1_LOOK.md b/wolfboard/WOLFBOARD_STAGE_1_LOOK.md
+--- a/wolfboard/WOLFBOARD_STAGE_1_LOOK.md	1970-01-01 00:00:00.000000000 +0000
++++ b/wolfboard/WOLFBOARD_STAGE_1_LOOK.md	2026-12-04 12:14:29.469191855 +0000
+@@ -0,0 +1,55 @@
++# WolfBoard — Stage 1: LOOK (DONE, static-checked, not compiled)
++
++## Result
++- New default theme **Wolf Red** (`wolf_red`, day slot `wolf_red_day`): AMOLED black window, **capsule keys**
++  (14 dp radius, `#1f1f24` fill, 1 dp `#3b3b43` outline, no shadow), function keys slightly lighter (`#2a2a30`), pill-shaped space + Enter,
++  red Enter, red backspace icon, **pressed key = dark-red fill + 2 dp red ring**, caps-lock = red outline.
++- **Hints** (digits/punctuation in the key corner): colour `#d2d2d8` (was `#888888`), 13 sp bold sans-serif (was 12 sp monospace), padded away from the corner.
++- Key popup preview: 26 sp, red outline, softer corners; focused alternative = red with white text.
++- **One-handed panel**: calm dark gray `#121214` with gray round buttons (`#222226`, icons `#b4b4ba`, pressed = dark red);
++  width 13 % → **9 %** (`one_handed_mode_scale_factor` 87 → 91, slider max 94). Keys get wider (and a bit taller).
++- The original red themes are kept 1:1 as `wolf_red_classic` and `wolf_red_borderless` and verbatim in `wolfboard/reference/base-apk/`.
++- Quick wins in defaults: **vibration off**, **long-press 300 → 200 ms**.
++
++## Changed / added files
++| File | Change |
++|---|---|
++| `app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red.json` | NEW main theme (based on the red key-caps theme) |
++| `.../stylesheets/wolf_red_classic.json`, `wolf_red_borderless.json` | NEW, byte-identical copies of the APK's red themes |
++| `.../org.florisboard.themes/extension.json` | +4 theme entries (`wolf_red`, `wolf_red_day`, `wolf_red_classic`, `wolf_red_borderless`) |
++| `K/app/AppPrefs.kt` | theme defaults, haptic off, long-press 200, one-handed scale 91 |
++| `K/app/settings/keyboard/KeyboardScreen.kt` | one-handed scale slider max 90 → 94 |
++| `app/src/main/assets/ime/sfx/paw_*.wav` | NEW (copied from base.apk, used in Stage 2) |
++| `wolfboard/**` | docs, notice, saved reference files, `patches/stage1.patch` (text diff vs v0.5.2) |
++
++## Palette
++| Variable | Original red | Wolf Red |
++|---|---|---|
++| `--primary` / `--primary-variant` / `--secondary` | `#e50914` / `#b0060f` / `#ff4b55` | same |
++| `--surface` / `--surface-variant` | `#181818` / `#3a0d11` | same |
++| `--on-surface-variant` | `#888888` | `#a6a6ab` |
++| `--one-hand-background` | `#b0060f` | `#121214` |
++| new: `--key-fill`, `--key-fill-fn`, `--key-border`, `--key-hint`, `--one-hand-button`, `--one-hand-foreground` | – | `#1f1f24`, `#2a2a30`, `#3b3b43`, `#d2d2d8`, `#222226`, `#b4b4ba` |
++
++## Static checks performed
++- All three stylesheets: every rule key matches the Snygg grammar, every element exists in `FlorisImeUi`, every property is a Snygg property,
++  every `var(--x)` is defined; `extension.json` ids unique and all stylesheet paths exist. Kotlin diff is 6 constant changes.
++- NOT done: Gradle build, on-device test.
++
++## Test checklist (on device)
++1. Build (see master §5), enable the keyboard, open any text field → keys show capsules, hints readable, Enter red.
++2. Hold a letter for ~0.2 s → popup appears sooner than before; popup has a red outline.
++3. Smartbar toolbar ▸ one-handed mode → slim dark-gray side panel, wider keys; panel buttons still tappable.
++4. Settings ▸ Theme: all four Wolf/Black&Red themes selectable. No vibration on key press.
++
++## Tuning knobs (edit `wolf_red.json`)
++- Roundness: `key.shape` (14dp → 18dp = more capsule). Outline: `--key-border`. Pressed ring: `key:pressed` `border-width`.
++- Hints: `--key-hint`, `key-hint.font-size`. Panel: `--one-hand-background`, `one-handed-panel-button.margin` (3dp → 1dp if icons feel cramped).
++- Panel width: Settings ▸ Keyboard ▸ One-handed mode scale (70–94 %).
++
++## Known risks / notes
++- If a rule is ignored on-device (e.g. `one-handed-panel-button:pressed` if the icon button has no pressed state) the theme still loads; it just falls back.
++- Existing installs keep old preferences → clear app data or switch theme/settings manually.
++- 9 % panel ≈ 37 dp on a 411 dp-wide phone; raise the scale slider down to ~88 % if the buttons feel too small.
++
++## Next: Stage 2 (FEEL) — see master §7.
