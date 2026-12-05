@@ -23,7 +23,7 @@ Android version, device, build variant, workflow run, and any relevant results.
 
 ## Checklist
 
-- [ ] This change follows the current [roadmap](../ROADMAP.md).
+- [ ] This change follows the current [roadmap](https://github.com/WolfCody/Wolfboard/blob/main/ROADMAP.md).
 - [ ] I have read the [contribution guidelines](../CONTRIBUTING.md).
 - [ ] Upstream copyright and license notices are preserved.
 - [ ] No signing keys, credentials, private user data, or unredacted logs are included.
