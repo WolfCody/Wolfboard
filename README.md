@@ -1,158 +1,127 @@
-<img align="left" width="80" height="80"
-src=".github/repo_icon.png" alt="App icon">
+<div align="center">
 
-# FlorisBoard [![Crowdin](https://badges.crowdin.net/florisboard/localized.svg)](https://crowdin.florisboard.org) [![Matrix badge](https://img.shields.io/badge/chat-%23florisboard%3amatrix.org-blue)](https://matrix.to/#/#florisboard:matrix.org) [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md) [![FlorisBoard CI](https://github.com/florisboard/florisboard/actions/workflows/android.yml/badge.svg?event=push)](https://github.com/florisboard/florisboard/actions/workflows/android.yml)
+# 🐺 WolfBoard
 
-**FlorisBoard** is a free and open-source keyboard for Android 8.0+
-devices. It aims at being modern, user-friendly and customizable while
-fully respecting your privacy. Currently in beta state.
+**Your keyboard. Your way.**
 
-<table>
-<tr>
-<th align="center" width="50%">
-<h3>Stable <a href="https://github.com/florisboard/florisboard/releases/latest"><img alt="Latest stable release" src="https://img.shields.io/github/v/release/florisboard/florisboard?sort=semver&display_name=tag&color=28a745"></a></h3>
-</th>
-<th align="center" width="50%">
-<h3>Preview <a href="https://github.com/florisboard/florisboard/releases"><img alt="Latest preview release" src="https://img.shields.io/github/v/release/florisboard/florisboard?include_prereleases&sort=semver&display_name=tag&color=fd7e14"></a></h3>
-</th>
-</tr>
-<tr>
-<td valign="top">
-<p><i>Major versions only</i><br><br>Updates are more polished, new features are matured and tested through to ensure a stable experience.</p>
-</td>
-<td valign="top">
-<p><i>Major + Alpha/Beta/Rc versions</i><br><br>Updates contain new features that may not be fully matured yet and bugs are more likely to occur. Allows you to give early feedback.</p>
-</td>
-</tr>
-<tr>
-<td valign="top">
-<p>
-<a href="https://apt.izzysoft.de/fdroid/index/apk/dev.patrickgold.florisboard"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" height="64" alt="IzzySoft repo badge"></a>
-<a href="https://f-droid.org/packages/dev.patrickgold.florisboard"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" height="64" alt="F-Droid badge"></a>
-</p>
-<p>
+An independent Android keyboard project built on the open-source
+[FlorisBoard v0.5.2](https://github.com/florisboard/florisboard) codebase.
 
-**Google Play**: Join the [FlorisBoard Test Group](https://groups.google.com/g/florisboard-closed-beta-test), then visit the [testing page](https://play.google.com/apps/testing/dev.patrickgold.florisboard). Once joined and installed, updates will be delivered like for any other app. ([Store entry](https://play.google.com/store/apps/details?id=dev.patrickgold.florisboard))
+[![Android CI](https://github.com/WolfCody/Wolfboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/WolfCody/Wolfboard/actions/workflows/android.yml)
+[![Android](https://img.shields.io/badge/platform-Android%208%2B-3DDC84?logo=android&logoColor=white)](#requirements)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-</p>
-<p>
+</div>
 
-**Obtainium**: [Auto-import stable config][obtainium_stable]
+> **Unofficial project:** WolfBoard is independently developed. It is not an official FlorisBoard release and is not affiliated with, endorsed by, or maintained by the FlorisBoard developers.
 
-</p>
-<p>
+## About
 
-**Manual**: Download and install the APK from the release page.
+WolfBoard is a customized Android keyboard project focused on a distinctive dark interface, a red accent palette, comfortable key shapes, and practical one-handed use.
 
-</p>
-</td>
-<td valign="top">
-<p><a href="https://apt.izzysoft.de/fdroid/index/apk/dev.patrickgold.florisboard.beta"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" height="64" alt="IzzySoft repo badge"></a></p>
-<p>
+The project currently uses **FlorisBoard v0.5.2** as its technical foundation. It is being developed in stages; the current work is an early development build, not a finished production release.
 
-**Google Play**: Join the [FlorisBoard Test Group](https://groups.google.com/g/florisboard-closed-beta-test), then visit the [preview testing page](https://play.google.com/apps/testing/dev.patrickgold.florisboard.beta). Once joined and installed, updates will be delivered like for any other app. ([Store entry](https://play.google.com/store/apps/details?id=dev.patrickgold.florisboard.beta))
+## What is different
 
-</p>
-<p>
+The first development stage, **LOOK**, introduces the current visual direction:
 
-**Obtainium**: [Auto-import preview config][obtainium_preview]
+- **Wolf Red theme** — a deep-black background with restrained red accents.
+- **Capsule-shaped keys** — rounded key surfaces, subtle outlines, and clear pressed states.
+- **Readable key hints** — larger, brighter digit and punctuation hints.
+- **Refined one-handed panel** — a slimmer dark-gray panel instead of a bright accent-colored strip.
+- **Typing defaults** — a shorter 200 ms long-press delay and haptic feedback disabled by default.
 
-</p>
-<p>
+The original red theme variants are retained alongside Wolf Red. See the [Stage 1 notes](wolfboard/WOLFBOARD_STAGE_1_LOOK.md) for the exact visual values and implementation details.
 
-**Manual**: Download and install the APK from the release page.
+## Project status
 
-</p>
-</td>
-</tr>
-</table>
+| Area | Status |
+| --- | --- |
+| Stage 1 — LOOK | Implemented and statically reviewed |
+| Gradle build | Not yet confirmed for this WolfBoard revision |
+| Real-device testing | Pending |
+| Stage 2 — FEEL | Planned |
+| Stages 3–5 | Planned |
 
-Beginning with v0.7 FlorisBoard will enter the public beta on Google Play.
+> **Important:** Static review is not the same as a successful build or device test. No stable release or verified APK is being advertised here. Check the Actions workflow and this README for updated validation status before using a build as a daily keyboard.
 
-## Highlighted features
-- Integrated clipboard manager / history
-- Advanced theming support and customization
-- Integrated extension support (still evolving)
-- Emoji keyboard / history / suggestions
+The app's Android namespace and application ID still use the upstream **dev.patrickgold.florisboard** identity. A complete WolfBoard app identity, signing setup, and release process are future work.
 
-> [!IMPORTANT]
-> Word suggestions/spell checking are not included in the current releases
-> and are a major goal for the v0.6 milestone.
+## Roadmap
 
-Feature roadmap: See [ROADMAP.md](ROADMAP.md)
+Development is split into focused stages:
 
-## Contributing
-Want to contribute to FlorisBoard? That's great to hear! There are lots of
-different ways to help out, please see the [contribution guidelines](CONTRIBUTING.md) for more info.
+1. **LOOK** — theme, key styling, hints, and one-handed panel.
+2. **FEEL** — audio feedback, haptic behavior, popups, and input tuning.
+3. **SMARTBAR** — improve the balance between typing candidates and quick actions.
+4. **TRANSLATOR** — add manually triggered text translation with safeguards for sensitive input fields.
+5. **BRAND & RELEASE** — finalize app identity, signing, CI, credits, and release packaging.
 
-## Addons Store
-The official [Addons Store](https://beta.addons.florisboard.org) offers the possibility for the community to share and download FlorisBoard extensions.
-Instructions on how to publish addons can be found [here](https://github.com/florisboard/florisboard/wiki/How-to-publish-on-FlorisBoard-Addons).
+See the full [WolfBoard roadmap](ROADMAP.md).
 
-Many thanks to Ali ([@4H1R](https://github.com/4H1R)) for implementing the store!
+## Build from source
 
-> [!NOTE]
-> During the initial beta release phase, the Addons Store _will_ only accept theme extensions.
-> Later on we plan to add support for language packs and keyboard extensions.
+WolfBoard is currently intended to be built from source.
 
-## List of permissions FlorisBoard requests
-Please refer to this [page](https://github.com/florisboard/florisboard/wiki/List-of-permissions-FlorisBoard-requests)
-to get more information on this topic.
+### Requirements
 
-## APK signing certificate hashes
+- JDK 17
+- Android SDK with the configured Android 36 platform and build tools
+- CMake and Ninja (also required by the repository's CI workflow)
+- A compatible environment for the Gradle wrapper
 
-The package names and SHA-256 hashes of the signature certificate are listed below, so you can verify both FlorisBoard variants with apksigner by using `apksigner verify --print-certs florisboard-<version>-<track>.apk` when you download the APK.
-If you have [AppVerifier](https://github.com/soupslurpr/AppVerifier) installed, you can alternatively copy both the package name and the hash of the corresponding track and share them to AppVerifier.
+### Build a debug APK
 
-##### Stable track:
+Clone the repository and build the debug variant:
 
-dev.patrickgold.florisboard<br>
-0B:80:71:64:50:8E:AF:EB:1F:BB:81:5B:E7:A2:3C:77:FE:68:9D:94:B1:43:75:C9:9B:DA:A9:B6:57:7F:D6:D6
+~~~bash
+git clone https://github.com/WolfCody/Wolfboard.git
+cd Wolfboard
+git submodule update --init --recursive
+./gradlew clean assembleDebug
+~~~
 
-##### Preview track:
+The expected APK output is:
 
-dev.patrickgold.florisboard.beta<br>
-0B:80:71:64:50:8E:AF:EB:1F:BB:81:5B:E7:A2:3C:77:FE:68:9D:94:B1:43:75:C9:9B:DA:A9:B6:57:7F:D6:D6
+~~~text
+app/build/outputs/apk/debug/app-debug.apk
+~~~
 
+The CI workflow runs the same Gradle task on pull requests and pushes to **main**. A successful workflow run is the place to verify whether a given revision builds.
 
-## Used libraries, components and icons
-* [AndroidX libraries](https://github.com/androidx/androidx) by
-  [Android Jetpack](https://github.com/androidx)
-* [AboutLibraries](https://github.com/mikepenz/AboutLibraries) by
-  [mikepenz](https://github.com/mikepenz)
-* [Google Material icons](https://github.com/google/material-design-icons) by
-  [Google](https://github.com/google)
-* [JetPref preference library](https://github.com/patrickgold/jetpref) by
-  [patrickgold](https://github.com/patrickgold)
-* [KotlinX coroutines library](https://github.com/Kotlin/kotlinx.coroutines) by
-  [Kotlin](https://github.com/Kotlin)
-* [KotlinX serialization library](https://github.com/Kotlin/kotlinx.serialization) by
-  [Kotlin](https://github.com/Kotlin)
+### Package identity
 
-Many thanks to [Nikolay Anzarov](https://www.behance.net/nikolayanzarov) ([@BloodRaven0](https://github.com/BloodRaven0)) for designing and providing the main app icons to this project!
+The debug variant currently uses:
 
-## License
-```
-Copyright 2020-2025 The FlorisBoard Contributors
+~~~text
+dev.patrickgold.florisboard.debug
+~~~
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
+The release variant retains the upstream application ID:
 
-http://www.apache.org/licenses/LICENSE-2.0
+~~~text
+dev.patrickgold.florisboard
+~~~
 
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-```
+These identifiers have not yet been migrated to a WolfBoard-specific package name. Do not assume that a debug build is a final branded release.
 
-Thanks to [The FlorisBoard Contributors](https://github.com/florisboard/florisboard/graphs/contributors) for making this project possible!
+## Development notes
 
-<!-- BEGIN SECTION: obtainium_links -->
-<!-- auto-generated link templates, do NOT edit by hand -->
-<!-- see fastlane/update-readme.sh -->
-[obtainium_preview]: https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://app/%7B%22id%22%3A%22dev.patrickgold.florisboard.beta%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fflorisboard%2Fflorisboard%22%2C%22author%22%3A%22florisboard%22%2C%22name%22%3A%22FlorisBoard%20Preview%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22preview%5C%22%7D%22%7D%0A
-[obtainium_stable]: https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://app/%7B%22id%22%3A%22dev.patrickgold.florisboard%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fflorisboard%2Fflorisboard%22%2C%22author%22%3A%22florisboard%22%2C%22name%22%3A%22FlorisBoard%20Stable%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22stable%5C%22%7D%22%7D%0A
-<!-- END SECTION: obtainium_links -->
+- [Development guide](wolfboard/WOLFBOARD_00_MASTER.md) — project structure, implementation notes, technical decisions, and validation rules.
+- [Stage 1 — LOOK](wolfboard/WOLFBOARD_STAGE_1_LOOK.md) — implemented theme and keyboard appearance changes.
+- [Stage 1 patch](wolfboard/patches/stage1.patch) — source diff for the first stage.
+- [Project notice](wolfboard/NOTICE-WOLFBOARD.md) — upstream origin and attribution information.
+
+## Credits and license
+
+WolfBoard builds on [FlorisBoard](https://github.com/florisboard/florisboard), an open-source Android keyboard. Thanks to the FlorisBoard contributors and the upstream open-source ecosystem.
+
+The repository includes code derived from FlorisBoard and retains its upstream copyright and license notices. The applicable license text is provided in [LICENSE](LICENSE); see the [WolfBoard project notice](wolfboard/NOTICE-WOLFBOARD.md) for additional attribution context.
+
+---
+
+<div align="center">
+
+**WolfBoard** · Independent development by [@WolfCody](https://github.com/WolfCody)
+
+</div>
