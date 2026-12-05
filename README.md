@@ -77,7 +77,6 @@ Clone the repository and build the debug variant:
 ~~~bash
 git clone https://github.com/WolfCody/Wolfboard.git
 cd Wolfboard
-git submodule update --init --recursive
 ./gradlew clean assembleDebug
 ~~~
 
