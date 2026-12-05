@@ -111,6 +111,10 @@ These identifiers have not yet been migrated to a WolfBoard-specific package nam
 - [Stage 1 patch](wolfboard/patches/stage1.patch) — source diff for the first stage.
 - [Project notice](wolfboard/NOTICE-WOLFBOARD.md) — upstream origin and attribution information.
 
+## Contributing
+
+Bug reports, feature proposals, and pull requests should follow the [WolfBoard contribution guidelines](CONTRIBUTING.md). Please remove typed private content and personal data from logs and screenshots.
+
 ## Credits and license
 
 WolfBoard builds on [FlorisBoard](https://github.com/florisboard/florisboard), an open-source Android keyboard. Thanks to the FlorisBoard contributors and the upstream open-source ecosystem.
