@@ -1,23 +1,18 @@
-name: 🐛 Bug Report
-description: Create a report to help FlorisBoard improve
+name: 🐛 Bug report
+description: Report a reproducible problem in WolfBoard
 labels:
-  - "bug"
+  - bug
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for your help in making FlorisBoard better!
-        Guide to a good bug-report:
-        • Please search existing bug/crash reports reports to avoid creating duplicates.
-        • Give your bug report a good name (no generics like "Error" or "Crash"), so others can easily identify the topic of your issue.
-        • Describe the bug in a short but concise way.
-        • If you have a screenshot or screen recording of the bug, link them at the end of this issue.
-        • Also make sure to fill out the environment information. This info is valuable when trying to fix your described bug.
+        Thanks for helping improve WolfBoard.
+        Please search existing issues first. Include clear reproduction steps and remove passwords, typed private content, account details, and other sensitive data from screenshots or logs.
   - type: textarea
-    id: description
+    id: summary
     attributes:
-      label: Short description
-      description: Describe the bug in a short but concise way.
+      label: What happened?
+      description: Describe the problem clearly and briefly.
     validations:
       required: true
   - type: textarea
@@ -25,54 +20,64 @@ body:
     attributes:
       label: Steps to reproduce
       value: |
-        1. Go to '…'
-        2. Click on '…'
-        3. Scroll down to '…'
-        4. See error
+        1. Open …
+        2. Go to …
+        3. Tap or type …
+        4. Observe …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
     validations:
       required: true
   - type: input
-    id: florisversion
+    id: revision
     attributes:
-      label: FlorisBoard Version
-      placeholder: e.g. 0.X.X
+      label: WolfBoard version or commit
+      description: Use the version shown in the app, if available, or paste the Git commit SHA.
+      placeholder: e.g. development build / commit SHA
     validations:
       required: true
   - type: dropdown
-    id: installsource
+    id: buildsource
     attributes:
-      label: Install Source
+      label: Build source
       options:
-        - Google PlayStore
-        - F-Droid (F-Droid Main)
-        - F-Droid (IzzyOnDroid)
-        - GitHub
+        - GitHub Actions artifact
+        - Locally built debug APK
+        - Other or unknown
     validations:
       required: true
   - type: input
     id: device
     attributes:
-      label: Device
-      placeholder: e.g. OnePlus 7T
+      label: Device model
+      placeholder: e.g. Pixel 8
     validations:
       required: true
   - type: input
-    id: androidversion
+    id: android
     attributes:
-      label: Android
-      placeholder: e.g. 10, Stock
+      label: Android version
+      placeholder: e.g. Android 15
     validations:
       required: true
   - type: checkboxes
     id: checklist
     attributes:
-      label: "Checklist"
+      label: Checklist
       options:
-        - label: "I made sure that there are *no existing issues* - [open](https://github.com/florisboard/florisboard/issues) or [closed](https://github.com/florisboard/florisboard/issues?q=is%3Aissue+is%3Aclosed) - which I could contribute my information to."
+        - label: I searched existing WolfBoard issues.
           required: true
-        - label: "I have read and understood the [contribution guidelines](https://github.com/florisboard/florisboard/blob/main/CONTRIBUTING.md)."
+        - label: I removed personal or sensitive information from logs and screenshots.
           required: true
-        - label: "I have read and understood the [AI policy](https://github.com/florisboard/florisboard/blob/main/AI_POLICY.md)."
-          required: true
-        - label: "I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise."
+        - label: I included enough detail to reproduce the problem.
           required: true

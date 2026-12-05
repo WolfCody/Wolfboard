@@ -1,122 +1,112 @@
-# WolfBoard — MASTER CONTEXT (read first in every new chat)
+# WolfBoard development guide
 
-Created 2026-12-04 · Base: FlorisBoard **v0.5.2** (official tag) · Language of the app/owner: Russian layout, English UI/chat.
+This document records the technical baseline and implementation direction for contributors. It describes the repository as it currently exists; planned work is identified separately from completed work.
 
-**How to continue in a new chat:** attach this file + the newest `wolfboard-src-stageN.zip`, then paste the "Start prompt" at the bottom.
+## 1. Project baseline
 
----
+- Project: WolfBoard
+- Upstream foundation: FlorisBoard **v0.5.2**
+- Upstream repository: https://github.com/florisboard/florisboard
+- Android minimum SDK: 26
+- Compile SDK: 36
+- Target SDK: 36
+- Android Gradle Plugin: 8.12.0
+- Kotlin: 2.2.20
+- CI JDK: 17
+- Project version code/name in the current Gradle configuration: 117 / 0.5.2
 
-## 1. Goal (owner's wishes, condensed)
-- Comfortable everyday + one-handed typing; maximum **tactile comfort / responsiveness WITHOUT vibration**.
-- Keep the owner's **red theme** from `base.apk` (saved — see §4). Deep-black AMOLED background.
-- Capsule keys (Material You / Gboard feel), more readable number/punctuation hints.
-- One-handed side panel: calm dark gray (not bright red) and slimmer.
-- Smartbar: candidates replace the toolbar while typing; quick-edit buttons come back when the field is empty.
-- Faster long-press for digits/symbols; more informative key popup.
-- Autocorrect never worked → replace it with an internet **translator** (internet is allowed).
-- Staged work, one `.md` handoff per stage, new chat per stage (owner dislikes long chats).
+The Android module still uses the upstream namespace and application ID, **dev.patrickgold.florisboard**. The debug variant appends **.debug**. A WolfBoard-specific package migration is not complete and must be planned as a separate compatibility change.
 
-## 2. BASE DECISION (important — don't undo without asking)
-- The uploaded `florisboard-main.zip` is upstream **main = 0.6.0-alpha02**, an unfinished rewrite ("keyboard3"). Its
-  `ime/keyboard3/extension/Loader.kt` is explicitly "placeholder testing code" that hard-codes ONE German `qwertz.xml`
-  layout → **no Russian layout**; its one-handed/window system also differs ("compact" window mode) and many parts are TODO. Not usable as a daily keyboard.
-- The uploaded `base.apk` is **FlorisBoard 0.5.2 + a custom "BlackRedPaw" mod** (AGP 8.12.0). The owner's screenshots,
-  Russian layout, one-handed panel and Smartbar all come from this generation.
-- Therefore WolfBoard = **official tag v0.5.2** (`https://codeload.github.com/florisboard/florisboard/zip/refs/tags/v0.5.2`):
-  AGP 8.12.0, Kotlin 2.2.20, compileSdk 36, minSdk 26, versionCode 117. All packages the owner named exist there:
-  `ime/keyboard`, `ime/text`, `ime/theme`, `ime/smartbar`, `ime/onehanded`, `ime/popup`, `ime/input`, `ime/nlp`.
+## 2. Design direction
 
-## 3. Assistant sandbox limits
-- Gradle/Maven hosts are blocked in the assistant sandbox → **nothing here has been compiled or run on a device.**
-  Every stage is checked statically only (JSON grammar/element/property validation, diff review).
-  If the first CI build fails, paste the error log into the next chat — expect at most small fixes.
+The current visual direction is **Wolf Red**:
 
-## 4. What base.apk contained (and where it is saved)
-| Found in base.apk | Saved as |
-|---|---|
-| Red themes "Black & Red" (modified `floris_day`, `floris_night`, `floris_pure_night`) | verbatim in `wolfboard/reference/base-apk/themes/`; live themes `wolf_red_classic` (key caps) and `wolf_red_borderless` |
-| Paw sounds `assets/ime/sfx/paw_{a,b,c,d,delete,enter,space}.wav` | copied to `app/src/main/assets/ime/sfx/` (wired up in Stage 2) |
-| Custom dictionaries `assets/ime/dict/en.tsv`, `ru.tsv` | `wolfboard/reference/base-apk/dict/` (not used by the app) |
-| Class `mod/blackred/paw/PawSound` (message "paw sounds unavailable, using system click") | behaviour re-implemented in Stage 2 (source not available) |
-| `VIBRATE` permission | to be removed in Stage 2 |
+- Deep-black background with restrained red accents.
+- Capsule-shaped keys with subtle borders and clear pressed states.
+- Readable digit and punctuation hints.
+- A slim, dark-gray one-handed panel.
+- Fast, comfortable input with haptic feedback disabled by default.
 
-Red palette (original): primary `#e50914`, primary-variant `#b0060f`, secondary `#ff4b55`, secondary-variant `#7a0a10`,
-background `#000000`, background-variant `#121212`, surface `#181818`, surface-variant `#3a0d11` (pressed), popup `#262626`,
-focused-popup `#e50914`, one-hand-background `#b0060f` (the bright red side bar), on-surface-variant `#888888` (dim hints).
+Avoid changing established visual decisions without checking the Stage 1 notes and testing on a device.
 
-## 5. Build & install
-- **GitHub Actions (owner's usual way):** push the repo to `main` → workflow "FlorisBoard CI"
-  (`.github/workflows/android.yml`: JDK 17 + CMake/Ninja, `./gradlew clean assembleDebug`) → artifact `app-debug.apk`.
-  `crowdin-upload.yml` / `validate-strings-no-translations.yml` are upstream chores; ignore or delete them in the fork.
-- **Android Studio:** open the folder, JDK 17, *Build ▸ Build APK(s)* (debug).
-- Debug build id = `dev.patrickgold.florisboard.debug` (installs next to a release build). CI debug keystores change per run,
-  so each new CI APK must be installed after uninstalling the previous one (settings are lost) → fixed in Stage 5.
-- After install: Settings ▸ System ▸ Languages & input ▸ On-screen keyboard → enable and select the keyboard.
-- New defaults only apply on a fresh install — on an existing install clear the app's storage or change the settings by hand.
+## 3. Source map
 
-## 6. Repo map (v0.5.2) — exact files per task
-Base path `app/src/main/kotlin/dev/patrickgold/florisboard/` is written as `K/`.
-**Look (theme/keys/hints)**
-- `app/src/main/assets/ime/theme/org.florisboard.themes/extension.json` — theme registry (id, label, isNight, optional `stylesheet`).
-- `.../stylesheets/wolf_red.json` (main theme), `wolf_red_classic.json`, `wolf_red_borderless.json`, stock `floris_*.json`.
-- `K/ime/theme/FlorisImeUi.kt` — every element name; selector attributes: `code`, `mode`, `shiftstate`.
-- `K/ime/theme/FlorisImeThemeBaseStyle.kt` — fallbacks (one-handed panel default green at ~L335).
-- `K/ime/text/keyboard/TextKeyboardLayout.kt` — key = `SnyggBox(FlorisImeUi.Key…)` (~L330); hint = `SnyggText(KeyHint)` aligned TopEnd (~L358); touch controller class `TextKeyboardLayoutController`.
-- `lib/snygg/src/main/kotlin/org/florisboard/lib/snygg/ui/SnyggUi.kt` L283-350 — border (needs `border-color`), shadow, shape, padding.
-- `K/app/AppPrefs.kt` — defaults: theme ids, `keyboard__key_spacing_vertical/horizontal` (5.0/2.0 dp), etc.
-**One-handed**
-- `K/ime/onehanded/OneHandedPanel.kt` (2 buttons: close, move side), `K/FlorisImeService.kt` ~L655-690 (panel weight = 1 − scaleFactor),
-  `K/ime/keyboard/FlorisImeSizing.kt` L122-136 (scale factor also scales keyboard height), slider in `K/app/settings/keyboard/KeyboardScreen.kt`.
-**Smartbar**
-- `K/ime/smartbar/Smartbar.kt` (~L157-340 shared actions/candidates), `CandidatesRow.kt`, `quickaction/*`,
-  `K/ime/nlp/NlpManager.kt` (`suggest()` ~L199, `autoExpandCollapseSmartbarActions()` ~L305 — pref check is commented out),
-  `K/ime/editor/EditorInstance.kt` ~L117 (gated by `suggestion__enabled`, **default false**).
-**Long-press / popups / feedback**
-- `K/ime/input/InputEventDispatcher.kt` L64-71 (`determineLongPressDelay` = `keyboard__long_press_delay` × factor), `K/ime/popup/PopupUiController.kt`, `PopupUi.kt`.
-- `K/ime/input/InputFeedbackController.kt` — `performAudioFeedback` (~L94-113, `AudioManager.FX_KEYPRESS_*`) and `performHapticFeedback` (~L115-140, vibrates directly).
-- `app/src/main/AndroidManifest.xml` — has `VIBRATE` + `POST_NOTIFICATIONS`; **no INTERNET yet**.
+The main Android application is under **app/**. Important source areas in the current upstream-based layout include:
 
-Snygg cheat-sheet: padding/margin = `start top end bottom` (2 values = horizontal vertical); shapes `rounded-corner(14dp, …)`, `rounded-corner(50%, …)`, `circle()`;
-rule syntax `element[attr=1,2][attr=\`str\`]:pressed`; `var(--name)` from `@defines`; borders need BOTH `border-color` and `border-width`.
+| Area | Main source location |
+| --- | --- |
+| Application preferences | **app/src/main/kotlin/dev/patrickgold/florisboard/app/AppPrefs.kt** |
+| Keyboard layout | **.../ime/text/keyboard/TextKeyboardLayout.kt** |
+| Theme UI and styling | **.../ime/theme/** and **app/src/main/assets/ime/theme/** |
+| One-handed panel | **.../ime/onehanded/** |
+| Smartbar and candidates | **.../ime/smartbar/** |
+| Input events and feedback | **.../ime/input/** |
+| Popup UI | **.../ime/popup/** |
+| NLP and suggestions | **.../ime/nlp/** |
 
-## 7. Stages
-| # | Name | Status |
-|---|---|---|
-| 1 | LOOK — red theme saved, capsule keys, hints, calm slim one-handed panel, quick-win defaults | **DONE** (static-checked) → `WOLFBOARD_STAGE_1_LOOK.md` |
-| 2 | FEEL — paw sounds via SoundPool, hard-remove vibration, popup info, key-spacing/gesture tuning | next |
-| 3 | SMARTBAR — candidates ⇄ toolbar behaviour | planned |
-| 4 | TRANSLATOR — replaces autocorrect | planned |
-| 5 | BRAND & RELEASE — name/icon/id, signing, CI cleanup, README/credits | planned |
+The repository includes shared libraries and build modules in addition to the application. Preserve the existing module structure unless a change requires otherwise.
 
-### Stage 2 design notes
-- Replace `AudioManager.playSoundEffect` in `performAudioFeedback` with a `SoundPool` (assets already in `assets/ime/sfx/`): letters rotate a→d (never the same twice in a row), space→`paw_space`, delete→`paw_delete`, enter→`paw_enter`; play on touch-down (`keyPress()`); respect `input_feedback__audio_enabled`, volume and activation mode; `AudioAttributes.USAGE_ASSISTANCE_SONIFICATION`; fall back to the old system click if loading fails; release in service teardown.
-- Vibration: remove `VIBRATE` permission, make `performHapticFeedback` a no-op, hide haptic settings (default is already off).
-- Informative popup: show the long-press alternatives/hint inside the key preview (`PopupUiController.kt`, `PopupUi.kt`).
-- Review `TextKeyboardLayout.kt` touch handling for latency (commit on down vs up), swipe thresholds (`gestures__swipe_distance_threshold` 32, velocity 1900), key spacing defaults.
-### Stage 3 design notes
-- Make `autoExpandCollapseSmartbarActions` depend on editor content (text before cursor non-empty ⇒ candidates row, empty/selection ⇒ toolbar) instead of "candidates empty", re-enable the commented pref check, avoid flicker, keep animation.
-- The candidates row must never be blank while typing: show suggestions if enabled, otherwise the translate chip (Stage 4).
-### Stage 4 design notes (translator)
-- **Manual trigger by default** (Smartbar quick action "Translate" replacing the dead autocorrect toggle `KeyCode.TOGGLE_AUTOCORRECT`), result appears as a candidate chip: tap = replace the source text, long-press = insert after. Optional live preview (debounced ~700 ms), **off by default**.
-- Never send text from password / visible-password / incognito fields; one-time notice that text leaves the device when translating.
-- `TranslationProvider` interface; providers: keyless Google `translate.googleapis.com/translate_a/single?client=gtx` (best quality, unofficial endpoint) and MyMemory `api.mymemory.translated.net/get` (official, 500-byte limit → split by sentence), automatic fallback, optional user-set LibreTranslate URL/key. Plain `HttpURLConnection` on `Dispatchers.IO`, 3 s timeouts, no new dependencies.
-- Default direction (owner to confirm): Cyrillic → English, otherwise → Russian. Add `INTERNET` permission + a small "Translator" settings screen.
-### Stage 5 design notes
-- App name/icon "WolfBoard", decide applicationId (keep `dev.patrickgold.florisboard(.debug)` vs a new id — a new id means re-enabling the keyboard and fresh settings), persistent debug/release keystore via GitHub secrets, version `0.5.2-wolf1`, credits + license text in About, delete irrelevant workflows.
+## 4. Stage 1 implementation values
 
-## 8. Decisions / values so far
-- Default themes: night = `wolf_red`, day slot = `wolf_red_day` (same stylesheet, `isNight=false`).
-- `keyboard__long_press_delay` 300 → **200 ms** (slider 100–700 unchanged). `input_feedback__haptic_enabled` → **false**.
-- `keyboard__one_handed_mode_scale_factor` 87 → **91** (panel ≈ 9 % width), slider max 90 → 94.
-- Screenshot 1 (Gboard-like, capsule keys, hint above letter) was taken as the *target look*; screenshot 2 is the current red borderless build.
+The current LOOK stage includes:
 
-## 9. License & policy
-- Apache-2.0: keep `LICENSE` and upstream copyright headers; modified files carry `// WolfBoard:` notes; see `wolfboard/NOTICE-WOLFBOARD.md`.
-- Upstream `AI_POLICY.md` forbids AI-written contributions to FlorisBoard itself → keep WolfBoard a private fork, don't open upstream PRs with this code.
+- Main Wolf Red theme with capsule keys.
+- Standard key fill: **#1f1f24**; function-key fill: **#2a2a30**; outline: **#3b3b43**.
+- Key hint color: **#d2d2d8**, 13 sp, bold.
+- Pressed key styling with a dark-red fill and red outline.
+- One-handed panel background: **#121214**; button fill: **#222226**; icon foreground: **#b4b4ba**.
+- Long-press default: 200 ms.
+- Haptic-feedback preference default: disabled.
+- One-handed mode scale default: 91, with the slider range extended to 94.
 
-## 10. Start prompt (copy into the next chat)
-```
-Continue WolfBoard. I attached WOLFBOARD_00_MASTER.md and wolfboard-src-stage1.zip (FlorisBoard v0.5.2 based).
-Do Stage 2 (FEEL) exactly as described in the master file, keep the red theme and "no vibration" rules,
-create WOLFBOARD_STAGE_2_FEEL.md and wolfboard-src-stage2.zip at the end, keep chat short.
-```
+The original red theme variants are retained. The complete Stage 1 change list, static-check summary, and device checklist are in [WOLFBOARD_STAGE_1_LOOK.md](WOLFBOARD_STAGE_1_LOOK.md).
+
+## 5. Planned implementation
+
+### FEEL
+
+The next stage is intended to:
+- Integrate key sounds with controlled loading, playback, fallback, and cleanup.
+- Remove vibration behavior and the related permission, not merely disable the default preference.
+- Improve key popup content.
+- Review touch-down/touch-up handling, key spacing, and gesture thresholds.
+
+### SMARTBAR
+
+The smartbar should distinguish active typing from an empty/editing state. Candidate content should appear while typing; quick-edit actions should return when the editor is empty. Avoid flicker and respect user preferences.
+
+### TRANSLATOR
+
+Translation should be explicitly triggered by the user by default. Never transmit text from password, visible-password, or incognito fields. Make the network behavior clear before the first request, keep network work off the UI thread, and handle errors and timeouts.
+
+### BRAND & RELEASE
+
+Finalize the app-facing name and icon, package/application ID, signing process, CI workflow, in-app attribution, and release checks. Treat a package ID change as a migration because Android will regard the new ID as a different app installation.
+
+## 6. Build and validation
+
+The CI workflow uses JDK 17, CMake/Ninja, and:
+
+~~~bash
+./gradlew clean assembleDebug
+~~~
+
+Expected debug APK output:
+
+~~~text
+app/build/outputs/apk/debug/app-debug.apk
+~~~
+
+Static checks can catch configuration and stylesheet mistakes, but they do not prove that the app compiles or behaves correctly. For every stage:
+
+1. Run the relevant static checks.
+2. Build the intended variant.
+3. Install on a physical Android device.
+4. Check keyboard enablement, typing, settings, layouts, popups, and input feedback.
+5. Record failures and device/Android details before marking the stage complete.
+
+Do not describe a stage as device-verified unless those checks were actually performed.
+
+## 7. Attribution
+
+Retain upstream copyright headers, license files, and notices. See [NOTICE-WOLFBOARD.md](NOTICE-WOLFBOARD.md) and the repository's [LICENSE](../LICENSE).
