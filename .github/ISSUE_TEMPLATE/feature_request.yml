@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks for suggesting an improvement.
-        Please search existing issues and check the [WolfBoard roadmap](../../ROADMAP.md) first.
+        Please search existing issues and check the [WolfBoard roadmap](https://github.com/WolfCody/Wolfboard/blob/main/ROADMAP.md) first.
   - type: textarea
     id: problem
     attributes:
