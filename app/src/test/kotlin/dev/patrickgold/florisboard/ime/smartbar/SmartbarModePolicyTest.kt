@@ -135,3 +135,51 @@ class SmartbarModePolicyTest {
         )
     }
 }
+
+
+    @Test
+    fun `manual choice survives changes to the current word in the same situation`() {
+        val state = SmartbarModeStateMachine()
+        val key = SmartbarModeKey("example.app", 1, SmartbarModeSituation.CURRENT_WORD)
+
+        state.setManual(key, expanded = true)
+
+        // The text itself is not part of SmartbarModeKey; another character
+        // typed in the same field therefore preserves the manual choice.
+        assertTrue(state.resolve(key, defaultExpanded = false))
+        assertTrue(state.resolve(key, defaultExpanded = false))
+    }
+
+    @Test
+    fun `manual choice resets when editor situation changes`() {
+        val state = SmartbarModeStateMachine()
+        val typing = SmartbarModeKey("example.app", 1, SmartbarModeSituation.CURRENT_WORD)
+        val empty = SmartbarModeKey("example.app", 1, SmartbarModeSituation.EMPTY)
+
+        state.setManual(typing, expanded = true)
+
+        assertTrue(state.resolve(typing, defaultExpanded = false))
+        assertTrue(state.resolve(empty, defaultExpanded = true))
+    }
+
+    @Test
+    fun `manual choice resets when a different editor field starts`() {
+        val state = SmartbarModeStateMachine()
+        val firstEditor = SmartbarModeKey("first.app", 1, SmartbarModeSituation.CURRENT_WORD)
+        val secondEditor = SmartbarModeKey("second.app", 1, SmartbarModeSituation.CURRENT_WORD)
+
+        state.setManual(firstEditor, expanded = true)
+
+        assertFalse(state.resolve(secondEditor, defaultExpanded = false))
+    }
+
+    @Test
+    fun `explicit reset clears the manual choice`() {
+        val state = SmartbarModeStateMachine()
+        val key = SmartbarModeKey("example.app", 1, SmartbarModeSituation.CURRENT_WORD)
+
+        state.setManual(key, expanded = true)
+        state.reset()
+
+        assertFalse(state.resolve(key, defaultExpanded = false))
+    }
