@@ -1,0 +1,60 @@
+name: "🐛 WolfBoard bug report"
+description: Report a reproducible problem in WolfBoard
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve WolfBoard.
+        Please remove passwords, personal messages, access tokens, and other sensitive information from logs or screenshots.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the problem clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Enable …
+        3. Type …
+        4. Observe …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: WolfBoard version or commit
+      placeholder: e.g. development commit ec77730
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs (redacted)
+      description: Remove personal data and secrets before posting.
+    validations:
+      required: false

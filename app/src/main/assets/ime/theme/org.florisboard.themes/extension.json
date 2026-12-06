@@ -1,0 +1,74 @@
+{
+  "$": "ime.extension.theme",
+  "meta": {
+    "id": "org.florisboard.themes",
+    "version": "0.2.0",
+    "title": "WolfBoard themes",
+    "description": "Default themes (both day and night) for the keyboard UI",
+    "maintainers": [ "patrickgold <patrick@patrickgold.dev>", "lm41 <lm41@lm41.xyz>" ],
+    "license": "apache-2.0"
+  },
+  "themes": [
+    {
+      "id": "wolf_red",
+      "label": "Wolf Red (capsules)",
+      "authors": [ "WolfBoard" ],
+      "isNight": true
+    },
+    {
+      "id": "wolf_red_day",
+      "label": "Wolf Red (capsules, day slot)",
+      "authors": [ "WolfBoard" ],
+      "isNight": false,
+      "stylesheet": "stylesheets/wolf_red.json"
+    },
+    {
+      "id": "wolf_red_classic",
+      "label": "Black & Red (key caps, original)",
+      "authors": [ "WolfBoard" ],
+      "isNight": true
+    },
+    {
+      "id": "wolf_red_borderless",
+      "label": "Black & Red (borderless, original)",
+      "authors": [ "WolfBoard" ],
+      "isNight": true
+    },
+    {
+      "id": "floris_day",
+      "label": "Classic Light",
+      "authors": [ "patrickgold" ],
+      "isNight": false
+    },
+    {
+      "id": "floris_day_borderless",
+      "label": "Classic Light (Borderless)",
+      "authors": [ "patrickgold" ],
+      "isNight": false
+    },
+    {
+      "id": "floris_night",
+      "label": "Classic Dark",
+      "authors": [ "patrickgold" ],
+      "isNight": true
+    },
+    {
+      "id": "floris_night_borderless",
+      "label": "Classic Dark (Borderless)",
+      "authors": [ "patrickgold" ],
+      "isNight": true
+    },
+    {
+      "id": "floris_pure_night",
+      "label": "Pure Dark",
+      "authors": [ "serebit" ],
+      "isNight": true
+    },
+    {
+      "id": "floris_pure_night_borderless",
+      "label": "Pure Dark (Borderless)",
+      "authors": [ "serebit" ],
+      "isNight": true
+    }
+  ]
+}

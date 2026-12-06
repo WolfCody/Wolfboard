@@ -1,0 +1,49 @@
+{
+  "$": "ime.extension.theme",
+  "meta": {
+    "id": "org.florisboard.themes.my",
+    "version": "0.2.0",
+    "title": "WolfBoard themes (Material You)",
+    "description": "Default Material You themes (both day and night) for the keyboard UI",
+    "maintainers": [ "patrickgold <patrick@patrickgold.dev>", "lm41 <lm41@lm41.xyz>" ],
+    "license": "apache-2.0"
+  },
+  "themes": [
+    {
+      "id": "floris_day_my",
+      "label": "Classic Light (Material You)",
+      "authors": [ "lm41" ],
+      "isNight": false
+    },
+    {
+      "id": "floris_day_my_borderless",
+      "label": "Classic Light Borderless (Material You)",
+      "authors": [ "lm41" ],
+      "isNight": false
+    },
+    {
+      "id": "floris_night_my",
+      "label": "Classic Dark (Material You)",
+      "authors": [ "lm41" ],
+      "isNight": true
+    },
+    {
+      "id": "floris_night_my_borderless",
+      "label": "Classic Dark Borderless (Material You)",
+      "authors": [ "lm41" ],
+      "isNight": true
+    },
+    {
+      "id": "floris_pure_night_my",
+      "label": "Pure Dark (Material You)",
+      "authors": [ "lm41" ],
+      "isNight": true
+    },
+    {
+      "id": "floris_pure_night_my_borderless",
+      "label": "Pure Dark Borderless (Material You)",
+      "authors": [ "lm41" ],
+      "isNight": true
+    }
+  ]
+}
