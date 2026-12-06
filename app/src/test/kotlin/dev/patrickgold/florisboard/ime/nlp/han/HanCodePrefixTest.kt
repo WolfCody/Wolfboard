@@ -45,5 +45,6 @@ class HanCodePrefixTest {
         val maximumCodePoint = String(Character.toChars(Character.MAX_CODE_POINT))
         assertNull(nextCodePrefix(""))
         assertNull(nextCodePrefix(maximumCodePoint))
+        assertNull(nextCodePrefix("\uD800"))
     }
 }
