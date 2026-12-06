@@ -56,12 +56,15 @@ import kotlin.math.sin
  * it creates no overlay, service, notification, or extra permission.
  */
 @Composable
-fun WolfPetCompanion(modifier: Modifier = Modifier) {
+fun WolfPetCompanion(
+    modifier: Modifier = Modifier,
+    auraPulse: Float = 1f,
+) {
     Box(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 3.dp)
-            .height(158.dp)
+            .height(170.dp)
             .drawBehind {
                 val stroke = 1.5.dp.toPx()
                 val cut = 12.dp.toPx()
@@ -75,7 +78,11 @@ fun WolfPetCompanion(modifier: Modifier = Modifier) {
                     close()
                 }
                 drawPath(path, Color(0xF2080808))
-                drawPath(path, Color(0xFFC8252B), style = Stroke(width = stroke))
+                drawPath(
+                    path,
+                    Color(0xFFC8252B).copy(alpha = 0.55f + auraPulse.coerceIn(0f, 1f) * 0.45f),
+                    style = Stroke(width = stroke),
+                )
                 // HellWolfUi corner brackets.
                 val tick = 9.dp.toPx()
                 val red = Color(0xFFFF2020)
@@ -116,8 +123,8 @@ fun WolfPetCompanion(modifier: Modifier = Modifier) {
             }
             AndroidView(
                 modifier = Modifier.fillMaxWidth().weight(1f),
-                factory = { context -> WolfPetView(context) },
-                update = { },
+                factory = { context -> WolfPetView(context).also { it.setAuraPulse(auraPulse) } },
+                update = { it.setAuraPulse(auraPulse) },
             )
         }
     }
@@ -147,6 +154,11 @@ private class WolfPetView(context: Context) : View(context) {
     private var phase = 0f
     private var lastFrameNanos = 0L
     private var frameLoopRunning = false
+
+    fun setAuraPulse(pulse: Float) {
+        glowPaint.alpha = (150 + 105 * pulse.coerceIn(0f, 1f)).toInt()
+        invalidate()
+    }
 
     private val frameCallback: Choreographer.FrameCallback = Choreographer.FrameCallback { frameTimeNanos ->
         if (!frameLoopRunning || !isAttachedToWindow || windowVisibility != VISIBLE) {
@@ -211,7 +223,7 @@ private class WolfPetView(context: Context) : View(context) {
         val bob = sin(phase * 2.0f) * density * 1.8f
         pairedSprite?.let { bitmap ->
             val aspect = bitmap.width.toFloat() / bitmap.height.toFloat()
-            val maxHeight = height * 0.86f
+            val maxHeight = height * 0.90f
             val maxWidth = width * 0.94f
             val spriteHeight = minOf(maxHeight, maxWidth / aspect)
             val spriteWidth = spriteHeight * aspect

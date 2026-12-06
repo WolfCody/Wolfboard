@@ -16,9 +16,16 @@
 
 package dev.patrickgold.dzekiwolf.app.ui
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,10 +50,15 @@ import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -121,32 +133,109 @@ internal fun HellWolfHomeContent(
     onSelectIme: () -> Unit,
     onNavigate: (HellWolfHomeDestination) -> Unit,
 ) {
+    // All motion is composition-scoped: it stops when the home screen leaves composition.
+    val motion = rememberInfiniteTransition(label = "hellwolf-home")
+    val scanProgress by motion.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 7600, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "scan-band",
+    )
+    val framePulse by motion.animateFloat(
+        initialValue = 0.35f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1900),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "frame-pulse",
+    )
+    val statusPulse by motion.animateFloat(
+        initialValue = 0.28f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 850),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "status-blink",
+    )
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .background(HellWolfPalette.background)
             .drawBehind {
-                // A restrained technical grid, matching the Wolfmeji terminal backdrop.
+                // Wolfmeji-style red haze and dark vignette behind the technical grid.
+                val center = Offset(size.width * 0.52f, size.height * 0.24f)
+                drawRect(
+                    brush = Brush.radialGradient(
+                        colors = listOf(Color(0x25FF2020), Color(0x0C8A0F12), Color.Transparent),
+                        center = center,
+                        radius = size.maxDimension * 0.72f,
+                    ),
+                )
                 val step = 44.dp.toPx()
                 var x = 0f
                 while (x <= size.width) {
-                    drawLine(HellWolfPalette.grid, androidx.compose.ui.geometry.Offset(x, 0f),
-                        androidx.compose.ui.geometry.Offset(x, size.height), 1f)
+                    drawLine(HellWolfPalette.grid, Offset(x, 0f), Offset(x, size.height), 1f)
                     x += step
                 }
                 var y = 0f
                 while (y <= size.height) {
-                    drawLine(HellWolfPalette.grid, androidx.compose.ui.geometry.Offset(0f, y),
-                        androidx.compose.ui.geometry.Offset(size.width, y), 1f)
+                    drawLine(HellWolfPalette.grid, Offset(0f, y), Offset(size.width, y), 1f)
                     y += step
                 }
+                drawRect(
+                    brush = Brush.radialGradient(
+                        colors = listOf(Color.Transparent, Color(0x77000000)),
+                        center = Offset(size.width * 0.5f, size.height * 0.43f),
+                        radius = size.maxDimension * 0.9f,
+                    ),
+                )
+            }
+            .drawWithContent {
+                drawContent()
+                // Slow, low-opacity scan band; no View, service, or wake lock is used.
+                val bandHeight = 82.dp.toPx()
+                val bandTop = scanProgress * (size.height + bandHeight) - bandHeight
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        colors = listOf(
+                            Color.Transparent,
+                            Color(0x08FF2020),
+                            Color(0x20FF2020),
+                            Color(0x08FF2020),
+                            Color.Transparent,
+                        ),
+                        startY = bandTop,
+                        endY = bandTop + bandHeight,
+                    ),
+                    topLeft = Offset(0f, bandTop),
+                    size = Size(size.width, bandHeight),
+                )
             }
             .padding(horizontal = 14.dp, vertical = 9.dp),
         verticalArrangement = Arrangement.spacedBy(9.dp),
     ) {
-        CautionStripe()
+        CautionStripe(scanProgress)
 
-        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Column(
+            modifier = Modifier.drawBehind {
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(Color(0x24FF2020), Color.Transparent),
+                        center = Offset(size.width * 0.28f, size.height * 0.5f),
+                        radius = size.width * 0.52f,
+                    ),
+                    radius = size.width * 0.52f,
+                    center = Offset(size.width * 0.28f, size.height * 0.5f),
+                )
+            },
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
             Text(
                 text = "DZW // WOLFBOARD",
                 color = HellWolfPalette.white,
@@ -177,7 +266,14 @@ internal fun HellWolfHomeContent(
                         modifier = Modifier
                             .padding(end = 6.dp)
                             .size(7.dp)
-                            .background(if (isImeEnabled && isImeSelected) HellWolfPalette.red else HellWolfPalette.grayDim, CircleShape),
+                            .background(
+                                if (isImeEnabled && isImeSelected) {
+                                    HellWolfPalette.red.copy(alpha = 0.28f + statusPulse * 0.72f)
+                                } else {
+                                    HellWolfPalette.grayDim
+                                },
+                                CircleShape,
+                            ),
                     )
                     Text(
                         text = if (!isImeEnabled) "IME NOT ENABLED" else if (!isImeSelected) "IME NOT SELECTED" else "SYSTEM READY",
@@ -200,17 +296,19 @@ internal fun HellWolfHomeContent(
             HudActionPanel(
                 label = "[ ENABLE WOLFBOARD KEYBOARD ]",
                 detail = "INPUT METHOD IS NOT ENABLED",
+                pulse = framePulse,
                 onClick = onEnableIme,
             )
         } else if (!isImeSelected) {
             HudActionPanel(
                 label = "[ SELECT WOLFBOARD ]",
                 detail = "CHOOSE WOLFBOARD AS YOUR ACTIVE KEYBOARD",
+                pulse = framePulse,
                 onClick = onSelectIme,
             )
         }
 
-        WolfPetCompanion()
+        WolfPetCompanion(auraPulse = framePulse)
 
         Text(
             text = "SETTINGS // SELECT MODULE",
@@ -226,15 +324,21 @@ internal fun HellWolfHomeContent(
                 title = entry.title,
                 icon = entry.icon,
                 accent = index == 0,
+                pulse = framePulse,
                 onClick = { onNavigate(entry.destination) },
             )
         }
 
+        BootTerminalPanel(
+            pulse = framePulse,
+            isImeEnabled = isImeEnabled,
+            isImeSelected = isImeSelected,
+        )
     }
 }
 
 @Composable
-private fun CautionStripe() {
+private fun CautionStripe(phase: Float) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -242,7 +346,7 @@ private fun CautionStripe() {
             .drawBehind {
                 val stripe = 10.dp.toPx()
                 val height = size.height
-                var start = -height
+                var start = -height - (phase.coerceIn(0f, 1f) * stripe * 1.9f)
                 while (start < size.width) {
                     val path = Path().apply {
                         moveTo(start, height)
@@ -262,14 +366,25 @@ private fun CautionStripe() {
 private fun HudActionPanel(
     label: String,
     detail: String,
+    pulse: Float,
     onClick: () -> Unit,
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .drawBehind { drawHudFrame(HellWolfPalette.red, 2.dp.toPx(), 13.dp.toPx()) }
+            .drawBehind {
+                drawHudFrame(
+                    color = HellWolfPalette.red.copy(alpha = if (pressed) 1f else 0.55f + pulse * 0.45f),
+                    strokeWidth = 2.dp.toPx(),
+                    chamfer = 13.dp.toPx(),
+                    fillColor = if (pressed) HellWolfPalette.redDeep else HellWolfPalette.panel,
+                    pulse = if (pressed) 1f else pulse,
+                )
+            }
             .clickable(
-                interactionSource = remember { MutableInteractionSource() },
+                interactionSource = interactionSource,
                 indication = null,
                 role = Role.Button,
                 onClick = onClick,
@@ -287,21 +402,30 @@ private fun HudMenuEntry(
     title: String,
     icon: ImageVector,
     accent: Boolean,
+    pulse: Float,
     onClick: () -> Unit,
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .height(48.dp)
             .drawBehind {
                 drawHudFrame(
-                    if (accent) HellWolfPalette.redTag else HellWolfPalette.grayDim.copy(alpha = 0.78f),
-                    if (accent) 1.55.dp.toPx() else 1.dp.toPx(),
-                    11.dp.toPx(),
+                    color = when {
+                        pressed -> HellWolfPalette.redHot
+                        accent -> HellWolfPalette.redTag.copy(alpha = 0.55f + pulse * 0.45f)
+                        else -> HellWolfPalette.grayDim.copy(alpha = 0.78f)
+                    },
+                    strokeWidth = if (accent || pressed) 1.55.dp.toPx() else 1.dp.toPx(),
+                    chamfer = 11.dp.toPx(),
+                    fillColor = if (pressed) HellWolfPalette.redDeep else HellWolfPalette.panel,
+                    pulse = if (accent) pulse else 0.65f,
                 )
             }
             .clickable(
-                interactionSource = remember { MutableInteractionSource() },
+                interactionSource = interactionSource,
                 indication = null,
                 role = Role.Button,
                 onClick = onClick,
@@ -326,11 +450,85 @@ private fun HudMenuEntry(
     }
 }
 
+@Composable
+private fun BootTerminalPanel(
+    pulse: Float,
+    isImeEnabled: Boolean,
+    isImeSelected: Boolean,
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 3.dp)
+            .drawBehind {
+                drawHudFrame(
+                    color = HellWolfPalette.redDark.copy(alpha = 0.55f + pulse * 0.45f),
+                    strokeWidth = 1.4.dp.toPx(),
+                    chamfer = 10.dp.toPx(),
+                    fillColor = HellWolfPalette.panel,
+                    pulse = pulse,
+                )
+            }
+            .padding(horizontal = 12.dp, vertical = 9.dp),
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "TTY0 // WOLFBOARD",
+                    color = HellWolfPalette.redDark,
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 9.sp,
+                    letterSpacing = 0.55.sp,
+                )
+                Spacer(Modifier.weight(1f))
+                repeat(3) { index ->
+                    Box(
+                        modifier = Modifier
+                            .padding(start = 4.dp)
+                            .size(5.dp)
+                            .background(
+                                HellWolfPalette.red.copy(alpha = if (index == 0) pulse else 0.45f),
+                            ),
+                    )
+                }
+            }
+            Text(
+                text = "[BOOT] INITIALIZING WOLFBOARD...",
+                color = HellWolfPalette.gray,
+                fontFamily = FontFamily.Monospace,
+                fontSize = 9.sp,
+            )
+            Text(
+                text = "[BOOT] SMARTBAR ENGINE: READY",
+                color = HellWolfPalette.gray,
+                fontFamily = FontFamily.Monospace,
+                fontSize = 9.sp,
+            )
+            Text(
+                text = if (isImeEnabled && isImeSelected) {
+                    "[READY] WAITING FOR INPUT..."
+                } else {
+                    "[READY] FINISH KEYBOARD SETUP"
+                },
+                color = HellWolfPalette.white,
+                fontFamily = FontFamily.Monospace,
+                fontWeight = FontWeight.Bold,
+                fontSize = 9.sp,
+            )
+        }
+    }
+}
+
 /** Draws the same cut-corner hardware frame and small corner brackets as Wolfmeji. */
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawHudFrame(
     color: Color,
     strokeWidth: Float,
     chamfer: Float,
+    fillColor: Color = HellWolfPalette.panel,
+    pulse: Float = 1f,
 ) {
     val c = chamfer.coerceAtMost(size.width / 3f).coerceAtMost(size.height / 2f)
     val inset = strokeWidth / 2f
@@ -347,17 +545,20 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawHudFrame(
         lineTo(left, top + c)
         close()
     }
-    drawPath(path, HellWolfPalette.panel)
-    drawPath(path, color, style = Stroke(width = strokeWidth, cap = StrokeCap.Square))
+    drawPath(path, fillColor)
+    val pulseColor = color.copy(
+        alpha = color.alpha * (0.62f + pulse.coerceIn(0f, 1f) * 0.38f),
+    )
+    drawPath(path, pulseColor, style = Stroke(width = strokeWidth, cap = StrokeCap.Square))
 
     val tick = 7.dp.toPx()
     val tickWidth = strokeWidth * 1.8f
-    drawLine(color, androidx.compose.ui.geometry.Offset(right - tick, top + strokeWidth),
-        androidx.compose.ui.geometry.Offset(right - strokeWidth, top + strokeWidth), tickWidth)
-    drawLine(color, androidx.compose.ui.geometry.Offset(right - strokeWidth, top + strokeWidth),
-        androidx.compose.ui.geometry.Offset(right - strokeWidth, top + tick), tickWidth)
-    drawLine(color, androidx.compose.ui.geometry.Offset(left + strokeWidth, bottom - strokeWidth),
-        androidx.compose.ui.geometry.Offset(left + tick, bottom - strokeWidth), tickWidth)
-    drawLine(color, androidx.compose.ui.geometry.Offset(left + strokeWidth, bottom - strokeWidth),
-        androidx.compose.ui.geometry.Offset(left + strokeWidth, bottom - tick), tickWidth)
+    drawLine(pulseColor, Offset(right - tick, top + strokeWidth),
+        Offset(right - strokeWidth, top + strokeWidth), tickWidth)
+    drawLine(pulseColor, Offset(right - strokeWidth, top + strokeWidth),
+        Offset(right - strokeWidth, top + tick), tickWidth)
+    drawLine(pulseColor, Offset(left + strokeWidth, bottom - strokeWidth),
+        Offset(left + tick, bottom - strokeWidth), tickWidth)
+    drawLine(pulseColor, Offset(left + strokeWidth, bottom - strokeWidth),
+        Offset(left + strokeWidth, bottom - tick), tickWidth)
 }
