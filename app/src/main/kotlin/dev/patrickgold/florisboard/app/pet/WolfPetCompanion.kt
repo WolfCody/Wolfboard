@@ -28,7 +28,6 @@ import android.view.Choreographer
 import android.view.View
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -113,6 +112,16 @@ fun WolfPetCompanion(modifier: Modifier = Modifier) {
 private class WolfPetView(context: Context) : View(context) {
     private val sprite: Bitmap? = BitmapFactory.decodeResource(resources, R.drawable.wolf_pet)
     private val spritePaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private val auraPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        shader = RadialGradient(
+            0f,
+            0f,
+            1f,
+            intArrayOf(0x35FF2020, 0x12FF2020, 0x00FF2020),
+            floatArrayOf(0f, 0.62f, 1f),
+            Shader.TileMode.CLAMP,
+        )
+    }
     private val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = 0x553A0608
         style = Paint.Style.FILL
@@ -217,17 +226,11 @@ private class WolfPetView(context: Context) : View(context) {
         val y = height * 0.53f - bob + sin(stepPhase * 0.7f) * density * 1.3f
 
         val auraRadius = spriteHeight * 0.72f
-        val auraPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = RadialGradient(
-                x,
-                y + spriteHeight * 0.10f,
-                auraRadius,
-                intArrayOf(0x35FF2020, 0x12FF2020, 0x00FF2020),
-                floatArrayOf(0f, 0.62f, 1f),
-                Shader.TileMode.CLAMP,
-            )
-        }
-        canvas.drawCircle(x, y + spriteHeight * 0.08f, auraRadius, auraPaint)
+        canvas.save()
+        canvas.translate(x, y + spriteHeight * 0.08f)
+        canvas.scale(auraRadius, auraRadius)
+        canvas.drawCircle(0f, 0f, 1f, auraPaint)
+        canvas.restore()
         canvas.drawOval(
             x - spriteWidth * 0.38f,
             groundY - density * 3f,
