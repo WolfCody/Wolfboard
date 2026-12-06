@@ -127,6 +127,9 @@ class NlpManager(context: Context) {
         prefs.smartbar.enabled.asFlow().collectLatestIn(scope) { enabled ->
             if (enabled) assembleCandidates()
         }
+        prefs.smartbar.layout.asFlow().collectLatestIn(scope) {
+            assembleCandidates()
+        }
         subtypeManager.activeSubtypeFlow.collectLatestIn(scope) { subtype ->
             preload(subtype)
         }
@@ -245,6 +248,14 @@ class NlpManager(context: Context) {
             || providerForcesSuggestionOn(subtypeManager.activeSubtype)
     }
 
+    /** Forget a manual Smartbar override when Android starts a new editor field. */
+    fun resetSmartbarModeForNewInput() {
+        synchronized(smartbarModeGuard) {
+            lastSmartbarModeKey = null
+            manualSharedActionsExpanded = null
+        }
+    }
+
     fun suggest(subtype: Subtype, content: EditorContent) {
         val reqTime = SystemClock.uptimeMillis()
         if (!isSuggestionInputAllowed() || !isSuggestionOn()) {
@@ -361,7 +372,10 @@ class NlpManager(context: Context) {
         runBlocking {
             val content = editorInstance.activeContent
             val suggestionInputAllowed = isSuggestionInputAllowed()
-            val candidates = if (isSuggestionOn()) {
+            val canShowClipboardOnly = suggestionInputAllowed &&
+                !keyboardManager.activeState.isIncognitoMode &&
+                prefs.clipboard.suggestionEnabled.get()
+            val candidates = if (isSuggestionOn() || canShowClipboardOnly) {
                 val clipboardCandidates = if (
                     suggestionInputAllowed &&
                     !keyboardManager.activeState.isIncognitoMode &&
