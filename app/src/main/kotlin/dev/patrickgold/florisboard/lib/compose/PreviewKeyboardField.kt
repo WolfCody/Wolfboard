@@ -169,8 +169,8 @@ fun PreviewKeyboardField(
                         maxLines = 1,
                     )
                 },
-                leadingIcon = {
-                    if (useHellWolfUi) {
+                leadingIcon = if (useHellWolfUi) {
+                    {
                         Text(
                             text = "//",
                             color = wolfRed,
@@ -179,6 +179,8 @@ fun PreviewKeyboardField(
                             fontSize = 14.sp,
                         )
                     }
+                } else {
+                    null
                 },
                 trailingIcon = {
                     Row {
