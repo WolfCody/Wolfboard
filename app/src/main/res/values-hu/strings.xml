@@ -359,7 +359,7 @@
     <string name="snygg__property_value__text_max_lines">Maximális szövegsor</string>
     <string name="snygg__property_value__text_overflow">Szövegtúlcsordulás</string>
     <string name="snygg__property_value__uri">URI-hivatkozás</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Hangok és rezgés</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Hangok</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Hangvisszajelzés / hangok</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Hangvisszajelzés engedélyezése</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Ne játsszon le hangokat a bevitelnél a rendszer beállításoktól függetlenül</string>
@@ -369,19 +369,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Ismételt billentyűművelet hangja</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Gesztus hangok</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Gesztus mozgás hangok</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Haptikus visszajelzés / rezgés</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Haptikus visszajelzés engedélyezése</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Ne rezegjen bevitelnél függetlenül a rendszer beállításoktól</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Rezgés mód</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Rezgés időtartama</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Rezgés erőssége</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Ez a funkció rezgőmotort igényel, amely úgy tűnik nem található a készülékben</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Ez a funkció rezgéserősség-vezérlést igényel, amely úgy tűnik nem található a készülékben</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Gombnyomás rezgése</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Hosszú gombnyomás rezgése</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Ismételt billentyűművelet rezgése</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Gesztus rezgése</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Gesztus mozgás rezgése</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">pl. billentyűk, gombok,emodzsi fülek</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">pl. felugró menü</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">pl. törlés gomb</string>
@@ -778,8 +765,7 @@
     <string name="ext__addon_management_box__managing_placeholder">{extensions} kezelése</string>
     <string name="ext__addon_management_box__addon_manager_info">A kiterjesztések importálásával, exportálásával, létrehozásával, testreszabásával és eltávolításával kapcsolatos összes feladat a központi kiterjesztéskezelőn keresztül kezelhető.</string>
     <string name="ext__addon_management_box__go_to_page">Ugrás erre: {ext_home_title}</string>
-    <string name="ext__home__info">Letöltheti és telepítheti a kiterjesztéseket a WolfBoard kiegészítőboltból, vagy importálhat bármely, az internetről letöltött kiterjesztés fájlt.</string>
-    <string name="ext__home__visit_store">Kiegészítőbolt meglátogatása</string>
+    <string name="ext__home__info">Importálj kompatibilis bővítményfájlt az eszközödről. Importálás előtt ellenőrizd a fájlt.</string>
     <string name="ext__home__manage_extensions">Telepített kiterjesztések kezelése</string>
     <string name="ext__list__view_details">Részletek megtekintése</string>
     <string name="ext__check_updates__title">Frissítések keresése</string>
@@ -889,10 +875,6 @@
     <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">A kiterjesztett műveletsort a javaslatok sora és a szöveges billentyűzet közé helyezi</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">Alkalmazás felületének átfedése</string>
     <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">A kiegészítő műveleti sor az alkalmazás felülete fölött lebeg, anélkül hogy befolyásolná a billentyűzet magasságát. Lehetséges, hogy a beviteli rész takarásba kerül emiatt</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">Rezgés közvetlen kezelése</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">A(z) {app_name} közvetlenül kezeli a hardveres rezgést. Ez nagyobb szabályozást biztosít a rezgés hossza és erőssége felett, de nem biztos hogy annyira simán viselkedik, mintha a haptic feedback felület esetében</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">Használjon haptic feedback felületet</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">A(z) {app_name} haptikus visszajelzési felületet használ, hogy előre beállított rezgéseket váltson ki a gombok megnyomásakor. Ez egyes eszközökön kiválóan működhet, de másokon teljesen meghiúsulhat, vagy elégtelenül teljesíthet.</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">Ékezetesek az elsődlegesek</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">A megjelenő karakterválasztásnál mindig az alap ékezetes változatok az elsődlegesek, vagy a tipp szimbólum ha ez nem elérhető</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">Tipp az elsődleges</string>
@@ -909,8 +891,6 @@
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Ajánlott opció. Az inkognitó mód dinamikusan beállításra kerül a célalkalmazástól függően, kivétel ha módosításra kerül az inkognitó gyors műveleti résznél az okossávban.</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Hangok dinamikus lejátszása bevitelkor a rendszer beállítástól függően</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Mindig játszon le hangot bevitelkor függetlenül a rendszer beállításoktól</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Bevitelkor dinamikusan rezegjen függően a rendszer beállításoktól</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Mindig rezegjen bevitelkor rendszer beállításoktól függetlenül</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">Nem shift-elt</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Shift-elt (manuál)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">Eltolt (automatikus)</string>

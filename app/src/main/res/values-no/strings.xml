@@ -179,7 +179,7 @@
     <string name="snygg__property_name__font_family">Fontfamilie</string>
     <string name="snygg__property_name__font_size">Fontstørrelse</string>
     <string name="snygg__property_name__font_style">Fontstil</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Lyder &amp; Vibrasjon</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Lyder</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Lydtilbakemelding / Lyder</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Aktiver lydtilbakemelding</string>
     <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Lydvolum for input-hendelser</string>
@@ -188,16 +188,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Gjentatte tastetrykklyder</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Sveipe-lyder</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Sveipe-lyder</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Haptisk tilbakemelding / Vibrasjon</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Aktiver haptisk tilbakemelding</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Vibrasjonsvarighet</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Vibrasjonsstyrke</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Denne funksjonen krever støtte for kontroll av maskinvareamplitude, som mangler på enheten din</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Tastevibrasjon</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Tastevibrasjon for lange trykk</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Gjentatte tastehandlingsvibrasjoner</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Glidesveipvibrasjoner</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Sveipebevegelsevibrasjoner</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">f.eks. taster, knapper, emoji faner</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">f.eks. popup meny</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">f.eks. sletteknapp</string>

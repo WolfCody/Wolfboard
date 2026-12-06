@@ -210,7 +210,7 @@
     <string name="snygg__property_value__dp_size">Tamanho (dp)</string>
     <string name="snygg__property_value__sp_size">Tamanho (sp)</string>
     <string name="snygg__property_value__percentage_size">Tamanho (%)</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Sons e vibração</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Sons</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Sons e resposta táctil</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Ativar respostas de áudio</string>
     <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Volume para os eventos de introdução</string>
@@ -219,16 +219,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Som nas repetições de teclas</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Sons de deslize</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Som para gestos de deslize</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Resposta táctil/Vibração</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Ativar resposta táctil</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Duração da vibração</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Intensidade da vibração</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Esta funcionalidade necessita do suporte a controlo de amplitude do hardware, que não está disponível no seu dispositivo</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Vibrar ao premir as teclas</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Vibrar ao premir longamente as teclas</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Vibrar na repetição das teclas</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Vibrar ao deslizar</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Vibrar nos gestos de deslize</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">por exemplo: teclas, botões e emoji</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">por exemplo: menus popup</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">por exemplo: tecla delete</string>

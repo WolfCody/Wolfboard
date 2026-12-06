@@ -361,7 +361,7 @@
     <string name="snygg__property_value__text_max_lines">Максимальное кол-во строк</string>
     <string name="snygg__property_value__text_overflow">Переполнение текста</string>
     <string name="snygg__property_value__uri">URI-ссылка</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Звук &amp; Вибрация</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Звуки</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Аудиоотклик / звуки</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Использовать аудиоотклик</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Не воспроизводить звуки при вводе вне зависимости от системных настроек</string>
@@ -371,19 +371,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Звук автоповтора ввода кнопки</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Звук жестов свайпа</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Звук жестов перетаскивания</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Виброотклик / вибрация</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Использовать виброотклик</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Не использовать вибрацию при вводе вне зависимости от системных настроек</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Режим вибрации</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Продолжительность вибрации</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Сила вибрации</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Для этой функции требуется вибромотор, который, по-видимому, отсутствует на данном устройстве</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Эта функция требует аппаратной поддержки управления амплитудой, которая отсутствует на вашем устройстве</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Вибрация нажатия кнопки</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Вибрация долгого нажатия кнопки</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Вибрация автоповтора ввода кнопки</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Вибрация жестов смахивания</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Вибрация жестов перетаскивания</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">например кнопки, служебные клавиши или вкладки с эмодзи</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">например, всплывающее меню</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">например, кнопка «удалить»</string>
@@ -791,8 +778,7 @@
     <string name="ext__addon_management_box__managing_placeholder">Управление {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">Все задачи, связанные с импортом, экспортом, созданием, персонализацией и удалением расширений могут быть выполнены через централизованный менеджер расширений.</string>
     <string name="ext__addon_management_box__go_to_page">Перейти к {ext_home_title}</string>
-    <string name="ext__home__info">Вы можете скачать и установить расширения через магазин расширений WolfBoard или импортировать любые файлы расширений, скачанные из интернета.</string>
-    <string name="ext__home__visit_store">Магазин расширений</string>
+    <string name="ext__home__info">Импортируйте совместимый файл расширения с устройства. Проверьте его перед импортом.</string>
     <string name="ext__home__manage_extensions">Установленные расширения</string>
     <string name="ext__list__view_details">Подробности</string>
     <string name="ext__check_updates__title">Проверить обновления</string>
@@ -912,10 +898,6 @@
     <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">Размещает строку расширенных действий между строкой предложений и текстовой клавиатурой</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">Поверх интерфейса приложения</string>
     <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">Размещает строку расширенных действий в виде накладки над пользовательским интерфейсом приложения, не влияя на высоту пользовательского интерфейса клавиатуры. Обратите внимание, что такое размещение может привести к тому, что поле ввода приложения будет частично перегружено</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">Использовать вибромотор напрямую</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name} будет напрямую взаимодействовать с аппаратным вибромотором. Это даёт больший контроль над продолжительностью и силой вибрации, но вибрация может быть не такой плавной и оптимизированной, как при использовании интерфейса тактильной обратной связи.</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">Использовать интерфейс тактильной обратной связи</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name} будет использовать системный интерфейс тактильной обратной связи для запуска заданной вибраций при нажатии кнопок. Может работать исключительно хорошо на одних устройствах, но не работать или работать очень плохо на других.</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">Приоритет акценту</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">Начальный символ, выбираемый долгим нажатием, всегда является основным акцентом или символом подсказки, если основной акцент недоступен</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">Приоритет подсказке</string>
@@ -932,8 +914,6 @@
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Рекомендуемый вариант. Режим инкогнито будет включён либо в зависимости от предпочтений целевого приложения (автоматически), либо путём нажатия кнопки инкогнито на умной панели (вручную).</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Воспроизводить звуки при вводе в зависимости от системных настроек</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Воспроизводить звуки при вводе вне зависимости от системных настроек</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Использовать вибрацию при вводе в зависимости от системных настроек</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Использовать вибрацию при вводе вне зависимости от системных настроек</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">Без сдвига</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Сдвиг (вручную)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">Сдвиг (авто)</string>

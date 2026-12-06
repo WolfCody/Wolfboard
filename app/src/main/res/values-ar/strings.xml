@@ -261,7 +261,7 @@
     <string name="snygg__property_value__dp_size">الحجم (dp)</string>
     <string name="snygg__property_value__sp_size">الحجم (sp)</string>
     <string name="snygg__property_value__percentage_size">الحجم (%)</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">الصوت والاهتزاز</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">الأصوات</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">ردود الفعل الصوتية / الأصوات</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">تمكين التاثيرات الصوتية</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">لا تقم مطلقًا بتشغيل أصوات لأحداث الإدخال ، بغض النظر عن إعدادات النظام</string>
@@ -271,19 +271,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">أصوات الضغط المتكرر على المفاتيح</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">صوت ايماءة السحب</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">صوت تحريك ايماءة السحب</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">ردود الفعل اللمسية / الاهتزاز</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">تشغيل الاهتزاز عند اللمس</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">لا تقم مطلقًا بتشغيل الاهتزاز لأحداث الإدخال ، بغض النظر عن إعدادات النظام</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">وضع الاهتزاز</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">مدة الإهتزاز</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">قوة الاهتزاز</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">تتطلب هذه الميزة عتاد الهزاز في جهازك ، والذي يبدو أنه مفقود</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">تتطلب هذه الميزة دعم التحكم في مدى الأجهزة ، وهو مفقود على جهازك</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">اهتزاز الضغط على المفتاح</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">اهتزاز الضغط المطول على المفاتيح</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">اهتزاز عند الضغط المتكرر</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">اهتزاز ايماءة السحب</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">اهتزاز التحريك لايماءة السحب</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">على سبيل المثال المفاتيح والأزرار و تبويب الرموز التعبيرية</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">على سبيل المثال القائمة المنبثقة</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">على سبيل المثال مفتاح الحذف</string>
@@ -671,8 +658,7 @@
     <string name="ext__addon_management_box__managing_placeholder">إدارة {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">يمكن التعامل مع جميع المهام المتعلقة باستيراد الملحقات وتصديرها وإنشائها وتخصيصها وإزالتها بواسطة مدير الإضافات المركزي.</string>
     <string name="ext__addon_management_box__go_to_page">انتقل إلى {ext_home_title}</string>
-    <string name="ext__home__info">يمكنك تنزيل الإضافات وتثبيتها من متجر إضافات WolfBoard أو استيراد أي مِلَفّ ملحق قمت بتنزيله من الإنترنت.</string>
-    <string name="ext__home__visit_store">زيارة متجر الإضافات</string>
+    <string name="ext__home__info">يمكنك استيراد ملف إضافة متوافق من جهازك. راجع الملف قبل استيراده.</string>
     <string name="ext__home__manage_extensions">إدارة الإضافات المثبتة</string>
     <string name="ext__list__view_details">عرض التفاصيل</string>
     <string name="ext__check_updates__title">التحقق من وجود تحديثات</string>
@@ -772,10 +758,6 @@
     <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">يضع صف الإجراءات الموسعة بين صف المرشح ولوحة المفاتيح النصية</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">تراكب واجهة التطبيق</string>
     <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">يضع صف الإجراءات الموسعة كتراكب أعلى واجهة مستخدم التطبيق، دون التأثير على ارتفاع واجهة مستخدم لوحة المفاتيح الناتجة. لاحظ أن هذا الموضع قد يتسبب في سحب حقل إدخال التطبيق بشكل مفرط جزئيا</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">استخدام الهزاز مباشرة</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">يتفاعل {app_name} مباشرة مع هزاز الجهاز الافتراضي. يمنح هذا مزيدًا من التحكم في مدة وقوة الاهتزاز ، ولكن قد لا يكون الاهتزاز سلسًا ومُحسَّنًا مثل استخدام واجهة ردود الفعل اللمسية</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">استخدم واجهة ردود الفعل اللمسية</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">يستخدم {app_name} واجهة ردود الفعل اللمسية لتشغيل تسلسل اهتزاز محدد مسبقًا لضغطات المفاتيح. قد يعمل هذا بشكل جيد للغاية على بعض الأجهزة ، لكنه يفشل تمامًا أو يعمل بشكل سيئ للغاية على الأجهزة الأخرى</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">الاولوية للون الثانوي</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">دائمًا ما يكون الحرف الأولي المحدد بعد الضغط لفترة طويلة هو العلامة الأساسية لرمز البحث في حالة عدم توفر تمييز أساسي</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">الاولوية للتلميحات</string>
@@ -792,8 +774,6 @@
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">الخِيار الموصى به. سيتم تمكين وضع التصفح المتخفي أو تعطيله ديناميكيا إما بواسطة الخيارات التي تم تمريرها في التطبيق المستهدف أو عن طريق تبديله يدويا بواسطة الإجراء السريع للتصفح المتخفي في الشريط الذكي.</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">تشغيل الأصوات ديناميكيًا لأحداث الإدخال ، اعتمادًا على إعدادات النظام</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">قم دائمًا بتشغيل الأصوات لأحداث الإدخال ، بغض النظر عن إعدادات النظام</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">يهتز ديناميكيًا لأحداث الإدخال ، اعتمادًا على إعدادات النظام</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">يهتز دائمًا مع أحداث الإدخال ، بغض النظر عن إعدادات النظام</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">غير متحول</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">متحول(يدوي)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">متحول(ألي)</string>

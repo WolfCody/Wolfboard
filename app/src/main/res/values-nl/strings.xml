@@ -278,7 +278,7 @@
     <string name="snygg__property_value__dp_size">Maat (dp)</string>
     <string name="snygg__property_value__sp_size">Maat (sp)</string>
     <string name="snygg__property_value__percentage_size">Maat (%)</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Geluiden &amp; Trilling</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Geluiden</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Audio feedback /Geluiden</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Aanraakgeluiden inschakelen</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Nooit geluiden afspelen bij invoer, ongeacht de systeeminstellingen</string>
@@ -288,19 +288,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Geluiden voor herhaalde toetsacties</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Geluiden voor veeggebaren</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Geluiden voor veegbewegingen</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Haptische Feedback /Vibratie</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Schakel haptische feedback in</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Nooit trillen bij invoer, ongeacht de systeeminstellingen</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Vibratiemodus</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Trillingsduur</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Trilsterkte</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Deze functie vereist een hardwarevibrator, die op dit apparaat lijkt te ontbreken</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Deze functie vereist hardwarematige besturing van de trillingssterkte, en wordt niet ondersteund door uw apparaat</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Trillen bij toetsaanslag</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Trilling voor langdurige toetsaanslag</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Trilling voor herhaalde toetsaanslagen</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Trilling voor veeggebaar</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Trilling voor veeggebaar</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">bijv. toetsen, knoppen, emoji\'s</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">bijv. popup menu</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">bijv. backspace</string>
@@ -692,8 +679,7 @@ Deze toestemming kan op elk moment worden gewijzigd in de systeeminstellingen.  
     <string name="ext__addon_management_box__managing_placeholder">{extensions} beheren</string>
     <string name="ext__addon_management_box__addon_manager_info">Alle taken met betrekking tot het importeren, exporteren, maken, aanpassen en verwijderen van extensies kunnen worden afgehandeld via de gecentraliseerde beheer van add-ons.</string>
     <string name="ext__addon_management_box__go_to_page">Ga naar {ext_home_title}</string>
-    <string name="ext__home__info">Je kunt extensies downloaden en installeren uit de WolfBoard Addons Store of een extensiebestand importeren dat van internet is gedownload.</string>
-    <string name="ext__home__visit_store">Bezoek de Addons Store</string>
+    <string name="ext__home__info">Importeer een compatibel extensiebestand vanaf je apparaat. Controleer het bestand voordat je het importeert.</string>
     <string name="ext__home__manage_extensions">Geïnstalleerde extensies beheren</string>
     <string name="ext__list__view_details">Details weergeven</string>
     <string name="ext__check_updates__title">Controleren op Updates</string>
@@ -802,10 +788,6 @@ Deze toestemming kan op elk moment worden gewijzigd in de systeeminstellingen.  
     <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">Hiermee plaatst u de uitgebreide actierij tussen de kandidaatrij en het teksttoetsenbord</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">App-UI overlappen</string>
     <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">Hiermee wordt de uitgebreide actierij als overlay boven de gebruikersinterface van de app geplaatst, zonder dat dit invloed heeft op de resulterende hoogte van de gebruikersinterface van het toetsenbord. Houd er rekening mee dat deze plaatsing ertoe kan leiden dat het invoerveld van de app gedeeltelijk wordt overtekend</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">Vibrator direct gebruiken</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name} werkt rechtstreeks samen met de standaard hardwarevibrator. Dit geeft meer controle over de duur en sterkte van een trilling, maar de trilling is mogelijk niet zo soepel en geoptimaliseerd als bij het gebruik van de haptische feedbackinterface</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">Haptische feedback-interface gebruiken</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name} gebruikt de interface voor haptische feedback om een vooraf gedefinieerde trilvolgorde te activeren voor toetsaanslagen. Dit kan op sommige apparaten uitzonderlijk goed werken, maar op andere apparaten volledig falen of zeer slecht presteren</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">Accent krijgt prioriteit</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">Het eerste geselecteerde teken na een lange indruk is altijd het primaire accent, of het hint symbool als er geen primair accent beschikbaar is</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">Hint krijgt prioriteit</string>
@@ -822,8 +804,6 @@ Deze toestemming kan op elk moment worden gewijzigd in de systeeminstellingen.  
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Aanbevolen optie. De incognitomodus wordt dynamisch in- of uitgeschakeld via de doorgegeven opties van de doel-app of door deze handmatig in te schakelen via de snelle actie Incognito in de Smartbar.</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Dynamisch geluiden afspelen voor invoergebeurtenissen, afhankelijk van de systeeminstellingen</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Altijd geluiden afspelen voor invoergebeurtenissen, ongeacht de systeeminstellingen</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Dynamisch trillen bij invoergebeurtenissen, afhankelijk van de systeeminstellingen</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Altijd trillen bij invoergebeurtenissen, ongeacht de systeeminstellingen</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">niet verschoven</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Verschoven (handmatig)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">geschakeld (automatisch)</string>

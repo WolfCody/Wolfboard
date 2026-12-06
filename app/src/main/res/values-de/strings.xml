@@ -286,7 +286,7 @@
     <string name="snygg__property_value__dp_size">Größe (dp)</string>
     <string name="snygg__property_value__sp_size">Größe (sp)</string>
     <string name="snygg__property_value__percentage_size">Größe (%)</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Ton &amp; Vibration</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Töne</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Ton Rückmeldung / Klänge</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Ton Rückmeldung aktivieren</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Niemals Töne für Eingaben abspielen, unabhängig von den Systemeinstellungen</string>
@@ -296,19 +296,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Ton bei wiederholten Tasten</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Swipe Ton</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Swipe Bewegungston</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Haptische Rückmeldung / vibrieren</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Haptische Rückmeldung aktivieren</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Niemals für Eingaben vibrieren, unabhängig von den Systemeinstellungen</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Vibrationsmodus</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Vibrationsdauer</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Vibrationsstärke</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Diese Funktion benötigt einen Vibrationsmotor, der bei diesem Gerät anscheinend fehlt</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Diese Funktion erfordert hardwareseitige Unterstützung zur Festlegung der Stärke von Vibrationsimpulsen, die auf diesem Gerät fehlt</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Bei Tastendruck vibrieren</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Bei langem Drücken einer Taste vibrieren</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Bei Doppeltippen auf eine Taste vibrieren</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Swype Gesten Vibration</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Bei Swype Bewegung vibrieren</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">z.B. Tasten, Schaltflächen, Emoji Tabs</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">z.B. Popup Menü</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">z.B. Löschen Taste</string>
@@ -699,8 +686,7 @@
     <string name="ext__addon_management_box__managing_placeholder">Verwalte {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">Alle Aufgaben im Zusammenhang mit dem Importieren, Exportieren, Erstellen, Anpassen und Entfernen von Erweiterungen können über den Add-on-Manager abgewickelt werden.</string>
     <string name="ext__addon_management_box__go_to_page">Gehe zu {ext_home_title}</string>
-    <string name="ext__home__info">Erweiterungen können über den WolfBoard Add-on Store heruntergeladen und installiert werden oder importiere beliebige Erweiterungen aus dem Internet.</string>
-    <string name="ext__home__visit_store">Besuche den Add-ons Store</string>
+    <string name="ext__home__info">Importiere eine kompatible Erweiterungsdatei von deinem Gerät. Überprüfe sie vor dem Import.</string>
     <string name="ext__home__manage_extensions">Installierte Erweiterungen verwalten</string>
     <string name="ext__list__view_details">Details anzeigen</string>
     <string name="ext__check_updates__title">Auf Updates prüfen</string>
@@ -809,10 +795,6 @@
     <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">Platziert die erweiterte Aktionsleiste zwischen der Kandidatenleiste und der Tastatur</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">Überlagere App-Oberfläche</string>
     <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">Zeigt die erweiterte Aktionsleiste als Overlay über der App-Oberfläche an, ohne die Höhe der Tastatur zu beeinflussen. Es ist zu beachten, dass durch diese Platzierung das Eingabefeld in der App teilweise verdeckt werden kann</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">Benutze Vibrationsmotor direkt</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name} interagiert direkt mit der Vibrationshardware. Das erlaubt eine bessere Kontrolle über Dauer und Stärke der Vibration, aber die Vibration könnte weniger optimiert als bei der Verwendung der Schnittstelle fürs haptische Feedback sein</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">Interface für haptisches Feedback verwenden</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name} nutzt das Interface für haptisches Feedback im wir vordefinierte Vibrationssequenz bei Tastendruck auszulösen. Das könnte auf einigen Geräten sehr gut funktionieren, aber auf anderen auch komplett fehlschlagen oder sehr schlecht funktionieren</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">Aktiviert (Akzente sind priorisiert)</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">Das erste Zeichen, das nach langem Drücken ausgewählt wird, ist immer der Hauptakzent oder das Hinweissymbol, wenn kein Hauptakzent verfügbar ist</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">Hinweis wird priorisiert</string>
@@ -829,8 +811,6 @@
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Empfohlene Einstellung. Der anonyme Modus wird dynamisch aktiviert oder deaktiviert, entweder durch die Einstellungen der Ziel-App, oder durch das manuelle Umschalten des anonymen Modus mit der schnellen Aktion in der Smartbar.</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Abhängig von den Systemeinstellungen dynamisch bei Eingabe Ton abspielen</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Bei Eingabe immer Ton abspielen, unabhängig von den Systemeinstellungen</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Abhängig von den Systemeinstellungen dynamisch bei Eingabe vibrieren</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Bei Eingabe immer vibrieren, unabhängig von den Systemeinstellungen</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">Nicht umgeschaltet</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Umgeschaltet (manuell)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">Umgeschaltet (automatisch)</string>

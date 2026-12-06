@@ -260,7 +260,7 @@
     <string name="snygg__property_value__dp_size">尺寸 (dp)</string>
     <string name="snygg__property_value__sp_size">尺寸 (sp)</string>
     <string name="snygg__property_value__percentage_size">尺寸 (%)</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">声音 &amp; 振动</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">声音</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">声音反馈 / 声音</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">启用声音反馈</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">输入事件时从不播放声音，忽略系统设置</string>
@@ -270,19 +270,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">键盘重复操作声音</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">手势滑动声音</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">手势移动滑动声音</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">触感反馈 / 振动</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">使用触感反馈</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">输入事件时从不振动，忽略系统设置</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">振动模式</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">振动持续时间</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">振动强度</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">此功能需要硬件振动器，此设备上似乎缺少此部件</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">此功能需要硬件振幅控制支持，您的设备上缺少该支持</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">按键振动</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">长按键振动</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">键盘重复操作振动</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">手势滑动振动</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">手势移动滑动振动</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">例如：键、按钮、表情符号选项卡</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">例如：弹出菜单</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">例如：删除键</string>
@@ -658,8 +645,7 @@
     <string name="ext__addon_management_box__managing_placeholder">管理 {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">所有与导入、导出、创建、自定义和删除扩展相关的任务都可以通过集中的插件管理器来处理。</string>
     <string name="ext__addon_management_box__go_to_page">跳转到{ext_home_title}</string>
-    <string name="ext__home__info">您可以从 WolfBoard 插件商店下载并安装扩展，或者导入您从互联网上下载的任何匹配和兼容的扩展文件。</string>
-    <string name="ext__home__visit_store">访问插件商店</string>
+    <string name="ext__home__info">从设备导入兼容的扩展文件。导入前请先检查文件。</string>
     <string name="ext__home__manage_extensions">管理已安装的扩展</string>
     <string name="ext__list__view_details">查看详细信息</string>
     <string name="ext__check_updates__title">检查更新</string>
@@ -750,10 +736,6 @@
     <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">将扩展操作行放置在候选行和键盘文本之间</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">应用界面上叠加显示</string>
     <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">将扩展操作行作为应用界面上的叠加层显示，而不影响键盘界面高度。请注意，这个显示位置可能会导致应用输入框被部分覆盖</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">直接使用振动器</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name} 直接与默认的硬件振动器交互。 这可以更好地控制振动的持续时间和强度，但振动可能不像使用触觉反馈接口那样平滑和精良</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">使用触觉反馈接口</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name} 使用触觉反馈接口触发预定义的按键振动序列。这可能在某些设备上运行得非常好，但在其他设备上完全失败或表现很差</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">重音优先</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">长按后自动选择的字符始终是主重音，如果没有主重音可用，则为提示符号</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">提示优先</string>
@@ -768,8 +750,6 @@
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">推荐的选项。 根据目标应用传递的选项，或根据手动开关智能栏中的无痕模式快捷操作，来动态切换启用或禁用。</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">输入事件时动态判断是否播放声音，视系统设置而定</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">输入事件时始终播放声音，忽略系统设置</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">输入事件时动态判断是否振动，视系统设置而定</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">输入事件时始终振动，忽略系统设置</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">未 Shift</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">已 Shift（手动）</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">已 Shift（自动）</string>

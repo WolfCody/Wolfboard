@@ -216,7 +216,7 @@
     <string name="snygg__property_value__dp_size">Grando (dp)</string>
     <string name="snygg__property_value__sp_size">Grando (sp)</string>
     <string name="snygg__property_value__percentage_size">Grando (%)</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Sonoj &amp; Vibradoj</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Sonoj</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Sona retrokuplo / Sonoj</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Ŝalti sonan retrokuplon</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Neniam soni je enigoj, senrigarde al sistemaj agordoj</string>
@@ -224,17 +224,6 @@
     <string name="pref__input_feedback__audio_feat_key_press__label" comment="Preference title">Sonoj je tuŝoj klavojn</string>
     <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">Sonoj je longaj tuŝoj klavojn</string>
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Sonoj je ripetitaj klavaj agoj</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Tuŝa retrokuplo / Vibrado</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Ŝalti tuŝan retrokuplon</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Neniam vibri je enigoj, senrigarde al sistemaj agordoj</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Vibradon reĝimo</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Vibradon daŭro</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Vibradon intenseco</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Tiu funkcio bezonas aparatan vibrilon, kiu ŝajnas malesti en tiu aparato</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Tiu funkcio necesas subtenon de la kontrolo aparataran amplitudon, kiu mankas en via aparato</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Vibrado je tuŝoj klavojn</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Vibrado je longaj tuŝoj klavojn</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Vibrado je ripetitaj klavaj agoj</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">ekz. klavojn, butonojn, emoĝiajn langetojn</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">ekz. ŝprucmenuo</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">ekz. forigklavon</string>
@@ -563,8 +552,7 @@
     <string name="ext__addon_management_box__managing_placeholder">Administri la {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">Ĉiuj taskoj rilataj al importado, eksportado, kreado, personecigo, kaj forigo etendaĵojn povas esti mastrumata per la centralizita etendaĵa mastrumilo.</string>
     <string name="ext__addon_management_box__go_to_page">Iri al {ext_home_title}</string>
-    <string name="ext__home__info">Vi povas elŝuti kaj instali etendaĵojn el la WolfBoard Aldonaĵejo aŭ enporti iun ajn etendaĵan dosieron ke vi elŝutis el la interreto.</string>
-    <string name="ext__home__visit_store">Viziti Aldonaĵejon</string>
+    <string name="ext__home__info">Importu kongruan etendaĵan dosieron de via aparato. Kontrolu ĝin antaŭ ol importi.</string>
     <string name="ext__home__manage_extensions">Administri instalitajn etendaĵojn</string>
     <string name="ext__list__view_details">Vidi detalojn</string>
     <string name="ext__check_updates__title">Serĉi ĝisdatigojn</string>
@@ -657,8 +645,6 @@
     <string name="enum__extended_actions_placement__above_candidates" comment="Enum value label">Sur la sugestojn</string>
     <string name="enum__extended_actions_placement__below_candidates" comment="Enum value label">Sub la sugestojn</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">Tegante la fasadon de la apo</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">Uzi senpere la vibrilon</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">Uzi tuŝretrokuplan interfacon</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">Kromsigno estas antaŭigata</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">La signo unue elektata post longa tuŝo estas ĉiam la ĉefa kromsigno, aŭ la indikata signo se estas neniu ĉefa kromsigno</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">Indikata signo estas antaŭigata</string>
@@ -671,8 +657,6 @@
     <string name="enum__incognito_mode__dynamic_on_off" comment="Enum value label">Dinamika ŝalta stato</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Dinamike soni je enigoj, laŭ sistemaj agordoj</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Ĉiam soni je enigoj, senrigarde al sistemaj agordoj</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Dinamike vibri je enigoj, laŭ sistemaj agordoj</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Ĉiam vibri je enigoj, senrigarde al sistemaj agordoj</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">Malmajuskligita</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Majuskligita (mane)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">Majuskligita (aŭtomate)</string>

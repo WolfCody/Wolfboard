@@ -360,7 +360,7 @@
     <string name="snygg__property_value__text_max_lines">Maximální počet linek textu</string>
     <string name="snygg__property_value__text_overflow">Přetékání textu</string>
     <string name="snygg__property_value__uri">Reference URI</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Zvuky a vibrace</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Zvuky</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Zvuková odezva / zvuky</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Povolit zvukovou odezvu</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Nikdy nepřehrávat zvuky při vstupních událostech, nezávisle na nastavení systému</string>
@@ -370,19 +370,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Zvuky opakované akce klávesy</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Zvuky přejetí gestem</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Zvuky přejíždění gestem</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Hmatová odezva / vibrace</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Povolit hmatovou odezvu</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Nikdy nevibrovat při vstupních událostech, nezávisle na nastavení systému</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Režim vibrací</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Trvání vibrací</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Síla vibrací</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Tato funkce vyžaduje hardwarové vibrační zařízení, které na tomto zařízení nejspíše chybí</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Tato funkce vyžaduje hardwarovou podporu řízení amplitudy, která ve vašem zařízení chybí</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Vibrace při stisku klávesy</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Vibrace při dlouhém stisku klávesy</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Vibrace při opakované akci klávesy</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Vibrace při gestech</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Vibrace při posouvání prstem při gestech</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">např. klávesy, tlačítka, záložky emoji</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">např. vyskakovací nabídky</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">např. klávesa odstranění</string>
@@ -790,8 +777,7 @@
     <string name="ext__addon_management_box__managing_placeholder">Správa {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">Všechny úlohy spojené s importováním, exportováním, vytvářením, přizpůsobováním a odstraňováním rozšíření mohou být prováděny skrze centralizovaného správce doplňků.</string>
     <string name="ext__addon_management_box__go_to_page">Přejít na {ext_home_title}</string>
-    <string name="ext__home__info">Rozšíření můžete stahovat a instalovat z Obchodu s doplňky WolfBoard nebo importovat jakýkoli soubor rozšíření, který jste si stáhli z internetu.</string>
-    <string name="ext__home__visit_store">Navštívit Obchod s doplňky</string>
+    <string name="ext__home__info">Importujte kompatibilní soubor rozšíření ze zařízení. Před importem jej zkontrolujte.</string>
     <string name="ext__home__manage_extensions">Správa nainstalovaných doplňků</string>
     <string name="ext__list__view_details">Zobrazit podrobnosti</string>
     <string name="ext__check_updates__title">Zkontrolovat aktualizace</string>
@@ -909,10 +895,6 @@
     <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">Umístí řádek rozšířených akcí mezi řádek s navrhnutými slovy a textovou klávesnici</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">Překrýt rozhraní aplikace</string>
     <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">Umístí řádek rozšířených akcí jako překrytí nad UI aplikace, bez ovlivnění výšky rozhraní klávesnice. Vezměte prosím na vědomí, že toto umístění může způsobit částečné překreslení vstupního pole aplikace</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">Použít přímo vibrační zařízení</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name} přímo interaguje s výchozím hardwarovým vibračním zařízením. Díky tomu má aplikace větší kontrolu nad délkou a sílou vibrace, ale kvůli tomu nemusí být vibrace tak hladká a optimalizovaná jako při použití rozhraní haptické odezvy</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">Použít rozhraní haptické odezvy</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name} používá rozhraní haptické odezvy pro spuštění přednastavené sekvence vibrací při stisku kláves. Toto může na některých zařízeních fungovat naprosto bez problémů, ale také naprosto selhat na jiných</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">Prioritu má přízvuk</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">Počáteční znak vybraný po dlouhém stisku má vždy primární přízvuk, nebo znak nápovědy, když není dostupný primární přízvuk</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">Prioritu má nápověda</string>
@@ -929,8 +911,6 @@
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Doporučená možnost. Anonymní režim bude dynamicky povolen nebo zakázán podle požadavků aplikace nebo při ručním přepnutí přes akci anonymního režimu v chytré liště.</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Dynamicky přehrávat zvuky při vstupních událostech, záleží na nastavení systému</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Vždy přehrávat zvuky při vstupních událostech, nezávisle na nastavení systému</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Dynamicky vibrovat při vstupních událostech, záleží na nastavení systému</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Vždy vibrovat při vstupních událostech, nezávisle na nastavení systému</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">Bez shiftu</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Se shiftem (manuální)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">Se shiftem (automatické)</string>

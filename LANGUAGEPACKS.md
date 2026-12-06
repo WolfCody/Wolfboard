@@ -24,4 +24,4 @@ When adding a layout, preserve the extension schema, modifier references, locale
 
 ## Translation workflow
 
-WolfBoard currently does not use the upstream FlorisBoard Crowdin project. Translation files are maintained with the WolfBoard source. Do not add upstream Crowdin tokens, project IDs, or automation workflows to this repository.
+WolfBoard does not currently use a hosted translation platform. Translation files are maintained with the WolfBoard source. Any future translation workflow should use WolfBoard-owned project settings and credentials.

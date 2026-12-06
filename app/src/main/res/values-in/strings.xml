@@ -361,7 +361,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="snygg__property_value__text_max_lines">Baris maksimal teks</string>
     <string name="snygg__property_value__text_overflow">Teks meluap</string>
     <string name="snygg__property_value__uri">Referensi URI</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Suara &amp; Getaran</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Suara</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Feedback audio / Suara</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Aktifkan feedback audio</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Jangan mainkan suara untuk peristiwa masukan, tidak tergantung pada setelan sistem</string>
@@ -371,19 +371,6 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Suara aksi berulang tombol</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Suara gestur geser</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Suara gestur geser bergerak</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Feedback haptic / Getaran</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Aktifkan feedback haptic</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Jangan bergetar untuk peristiwa masukan, tidak tergantung pada setelan sistem</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Mode getaran</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Durasi getaran</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Kekuatan getaran</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Fitur ini membutuhkan penggetar perangkat keras, yang sepertinya tidak ada pada perangkat ini</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Fitur ini memerlukan dukungan kontrol amplitudo perangkat keras, yang tidak ada di perangkat Anda</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Getaran tekanan tombol</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Getaran tekanan lama tombol</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Getaran aksi berulang tombol</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Getaran gestur geser</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Getaran gestur geser bergerak</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">mis. tombol, tab emoji</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">mis. menu munculan</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">mis. tombol hapus</string>
@@ -782,8 +769,7 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="ext__addon_management_box__managing_placeholder">Kelola {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">Semua tugas yang terkait dengan mengimpor, mengekspor, membuat, menyesuaikan, dan menghapus ekstensi dapat ditangani melalui manajer addon terpusat.</string>
     <string name="ext__addon_management_box__go_to_page">Ke {ext_home_title}</string>
-    <string name="ext__home__info">Anda dapat mengunduh dan menginstal ekstensi dari WolfBoard Addons Store atau mengimpor file ekstensi apa pun yang telah Anda unduh dari internet.</string>
-    <string name="ext__home__visit_store">Kunjungi Add-ons Store</string>
+    <string name="ext__home__info">Impor file ekstensi yang kompatibel dari perangkat Anda. Periksa file sebelum mengimpornya.</string>
     <string name="ext__home__manage_extensions">Kelola ekstensi terpasang</string>
     <string name="ext__list__view_details">Lihat rincian</string>
     <string name="ext__check_updates__title">Periksa Pembaruan</string>
@@ -893,10 +879,6 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">Menempatkan baris tindakan diperpanjang antara barisan kandidat dan papan ketik teks</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">Hamparkan antarmuka aplikasi</string>
     <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">Menempatkan baris tindakan yang diperpanjang sebagai hamparan di atas antarmuka aplikasi, tanpa mempengaruhi ketinggian antarmuka papan ketik. Dicatat bahwa penempatannya mungkin membuat kolom masukan aplikasi sebagian digambar terlalu banyak</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">Gunakan penggetar secara langsung</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name} berinteraksi dengan penggetar perangkat keras bawaan secara langsung. Ini memberikan lebih banyak kendali daripada durasi dan kekuatan getaran, tetapi getaran mungkin tidak lembut dan teroptimisasi daripada menggunakan antarmuka umpan balik haptik</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">Gunakan antarmuka umpan balik haptik</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name} menggunakan antarmuka umpan balik haptik untuk memicu urutan getaran yang sudah ditentukan untuk penekanan tombol. Ini mungkin berkerja secara baik pada beberapa perangkat, tetapi dapat gagal atau kurang baik pada yang lain</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">Aksen diprioritaskan</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">Karakter awal yang dipilih setelah ditekan lama selalu merupakan aksen utama, atau simbol petunjuk jika tidak ada aksen utama yang tersedia</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">Petunjuk diprioritaskan</string>
@@ -913,8 +895,6 @@ Klik di sini untuk menyelesaikan masalah ini.</string>
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Opsi yang disarankan. Mode samaran akan diaktifkan atau dinonaktifkan secara dinamis dari opsi aplikasi atau mengalihkannya secara manual dari tindakan cepat samaran dalam Smartbar.</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Mainkan suara secara dinamis untuk peristiwa masukan, tergantung pada setelan sistem</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Selalu mainkan suara untuk peristiwa masukan, tidak tergantung pada setelan sistem</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Getar secara dinamis untuk peristiwa masukan, tergantung pada setelan sistem</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Selalu bergetar untuk peristiwa masukan, tidak tergantung pada setelan sistem</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">Tidak di-shift</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Di-shift (manual)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">Di-shift (otomatis)</string>
