@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - wolfboard-cleanup
   workflow_dispatch:
   pull_request:
     branches:
