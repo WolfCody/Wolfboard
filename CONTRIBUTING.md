@@ -1,72 +1,46 @@
-# Contribution guidelines
+# Contributing to WolfBoard
 
-Thanks for considering contributing to FlorisBoard!
+Thanks for taking an interest in WolfBoard.
 
-There are several ways to contribute to FlorisBoard. This document provides some general guidelines for each type of contribution.
+## Report a bug or suggest a feature
 
-The FlorisBoard community is international, as such we require all contributions, including issues, pull requests, and participation in the Matrix chat to be in English and follow the [code of conduct](https://github.com/florisboard/florisboard/blob/main/CODE_OF_CONDUCT.md). Contributions not adhering to these requirements will be dismissed. Thanks for making the FlorisBoard community an inclusive and safe space for everyone!
+Open an issue in the [WolfBoard issue tracker](https://github.com/WolfCody/Wolfboard/issues). For a useful bug report, include:
 
-## Non-code contributions
+- WolfBoard commit or version, if known
+- Device model and Android version
+- Expected behaviour and what happened instead
+- Minimal steps to reproduce the problem
+- Relevant log output, after removing personal or sensitive data
 
-### Translations
+Do not publish passwords, private messages, access tokens, signing keys, or unredacted personal data.
 
-To make FlorisBoard accessible in as many languages as possible, the platform [Crowdin](https://crowdin.florisboard.org) is used to crowdsource and manage translations.  The list of languages in Crowdin covers a good range of languages, but feel free to email [florisboard@patrickgold.dev](mailto:florisboard@patrickgold.dev) to request a new language.
+## Code changes
 
-> [!IMPORTANT]
-> This is the only source of translations - **PRs that add/update translations are not accepted.**
+1. Create a focused branch from the development branch you are targeting.
+2. Keep changes small enough to review.
+3. Preserve upstream license headers and notices in derived files.
+4. Do not add dependencies without documenting why they are needed.
+5. Run the relevant Gradle checks and test the keyboard on an Android device when possible.
+6. Open a pull request with a clear description, test results, and any known limitations.
 
-### Bug reporting
+## Development environment
 
-Allows us to see where FlorisBoard has flaws and should be improved to maximize stability and user experience. To make this process as smooth as possible, please use the pre-made [bug report template](https://github.com/florisboard/florisboard/issues/new?template=bug_report.yml). This makes it easy for us to understand what the bug is and how to solve it.
+The project currently uses the versions specified in its Gradle version catalogs. Use JDK 17, an Android SDK installation, and the Android NDK/CMake versions declared in `gradle/tools.versions.toml`.
 
-#### Capturing error logs
+Build a debug APK from the repository root:
 
-Logs are captured by FlorisBoard's crash handler, which gives you the ability to copy it to the clipboard and paste it in the crash report [issue template](https://github.com/florisboard/florisboard/issues/new?template=crash_report.yml). This is the preferred way to capture logs.
+```bash
+./gradlew :app:assembleDebug
+```
 
-Alternatively, you can also use ADB (Android Debug Bridge) to capture the error log. This is recommended for experienced users only.
+Run unit tests with:
 
-### Feature proposals
+```bash
+./gradlew test
+```
 
-Use the feature proposal [issue template](https://github.com/florisboard/florisboard/issues/new?template=feature_request.yml) to suggest a new idea or improvement for this project.
+Some checks require a configured Android SDK/NDK and may not run in a minimal Termux environment.
 
-### Feedback
+## Project priorities
 
-You can [give general feedback](https://github.com/florisboard/florisboard/discussions/new?category=feedback) directly here on GitHub. This is the preferred way to give feedback, as it allows not only for me to read and respond to feedback, but for everyone in this community.
-
-## Code contributions
-
-You are always welcome to contribute new features or work on existing issues, there are a lot to choose from :) It is always best to quickly ask if someone is already working on this issue to avoid duplicate issues.
-
-> [!NOTE]
-> If you intend to implement a bigger feature please coordinate with us so we can prevent that there's a major difference in expected implementation.
-
-If you are overwhelmed by the code don't hesitate to ask for help in the [dev chat](https://matrix.to/#/#florisboard-dev:matrix.org) or the discussions tab! Some issues are also marked as good first issue, which are easy to do tasks.
-
-### System requirements for development
-
-- Desktop PC with Linux or WSL2 (Windows)
-  - MacOS and Windows without WSL2 probably works too however there's no official support
-- At least 16GB of RAM (because of Android Studio / IntelliJ)
-- The following tools must be installed:
-  - Android Studio (bundles SDK and NDK) or IntelliJ with Android and Compose plugin
-  - Java 17
-  - CMake 3.22+
-  - Clang 15+
-  - Git
-  - [Rust](https://www.rust-lang.org/tools/install)
-- Utilities (optional)
-  - Python 3.10+
-  - Bash, realpath, grep, ...
-
-### Manual build without Android Studio
-
-If you want to manually build the project without Android Studio you must ensure that the Android SDK and NDK are properly installed on your system. Then issue
-
-```./gradlew clean && ./gradlew assembleDebug```
-
-and Gradle should take care of every build task.
-
-## Donating
-
-You can also show your support by buying me a coffee, so I can stay up all night and chase away bugs or add new cool stuff :)
-See the `Sponsors` button for available options!
+WolfBoard prioritizes reliable typing, low input latency, user privacy, Android compatibility, maintainable code, and a lean application package. Avoid removing a keyboard capability merely because it came from the upstream codebase; first confirm that it is unused and that no other feature depends on it.

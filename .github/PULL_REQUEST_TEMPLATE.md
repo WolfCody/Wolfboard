@@ -1,12 +1,14 @@
-## Description
+## What changed?
 
-<!-- Meaningfull description here -->
+Describe the user-visible behaviour and the implementation.
 
-## APK testing
+## Validation
 
-For each change in the pull request, a workflow is run, which produces a debug artifact APK. Go to Checks -> FlorisBoard CI -> `app-debug.apk` and download the APK. It installs under the `dev.patrickgold.florisboard.debug` namespace and will not mess with your main installation.
+- [ ] Relevant Gradle checks were run.
+- [ ] The keyboard was tested on an Android device, or the limitation is explained below.
+- [ ] No signing keys, local configuration, generated outputs, or private data are included.
+- [ ] Upstream license and copyright notices are preserved where required.
 
-## Checklist
+### Test details
 
-- [ ] I have read and understood the [contribution guidelines](https://github.com/florisboard/florisboard/blob/main/CONTRIBUTING.md).
-- [ ] I have read and understood the [AI policy](https://github.com/florisboard/florisboard/blob/main/AI_POLICY.md).
+Describe commands, device/Android version, and any known limitations.

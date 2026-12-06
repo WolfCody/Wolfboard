@@ -29,7 +29,7 @@ Base for this stage: `wolfboard-src-stage1.zip` (FlorisBoard v0.5.2 + Stage 1 lo
 | `K/app/settings/keyboard/InputFeedbackScreen.kt` | haptic group removed; screen is now audio only |
 | `K/ime/input/HapticVibrationMode.kt`, `lib/android/.../Vibrator.kt` | **DELETED** |
 | `app/src/main/AndroidManifest.xml`, `lib/android/src/main/AndroidManifest.xml` | `VIBRATE` removed / stripped |
-| `app/src/main/res/values/strings.xml` | screen title "Sounds & Vibration" → "Sounds" (unused haptic strings left in place on purpose) |
+| `app/src/main/res/values/strings.xml` | screen title "Sounds & Vibration" → "Sounds" (obsolete haptic strings removed from the default English resources during repository cleanup) |
 | `.../stylesheets/wolf_red.json` | `key-hint` padding `0dp 3dp 5dp 0dp` → `1dp 0dp 0dp 0dp` (hint is centered now) |
 | `wolfboard/**` | this file, updated master, `patches/stage2.patch` (diff vs the Stage 1 tree) |
 
