@@ -241,7 +241,6 @@ class NlpManager(context: Context) {
     fun isSuggestionOn(): Boolean {
         if (!isSuggestionInputAllowed()) return false
         return prefs.suggestion.enabled.get()
-            || prefs.clipboard.suggestionEnabled.get()
             || prefs.emoji.suggestionEnabled.get()
             || providerForcesSuggestionOn(subtypeManager.activeSubtype)
     }
