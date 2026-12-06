@@ -104,12 +104,15 @@ internal class LatinWordDictionary(words: Map<String, Int>) {
         val candidates = mutableListOf<WordCorrection>()
         val minLength = (normalizedWord.length - maxEditDistance).coerceAtLeast(1)
         val maxLength = normalizedWord.length + maxEditDistance
+        // Allocate three reusable DP rows once per lookup instead of allocating
+        // new IntArrays for every candidate word.
+        val workspace = OsaWorkspace(maxLength)
 
         for (length in minLength..maxLength) {
             for ((candidate, frequency) in wordsByLength[length].orEmpty()) {
                 if (candidate == normalizedWord) continue
-                val distance = optimalStringAlignmentDistance(normalizedWord, candidate)
-                if (distance in 1..maxEditDistance) {
+                val distance = workspace.distance(normalizedWord, candidate, maxEditDistance)
+                if (distance != null && distance > 0) {
                     candidates += WordCorrection(candidate, frequency, distance)
                 }
             }
@@ -125,33 +128,68 @@ internal class LatinWordDictionary(words: Map<String, Int>) {
             .take(limit)
     }
 
-    private fun optimalStringAlignmentDistance(left: String, right: String): Int {
-        if (left == right) return 0
-        var previousPrevious = IntArray(right.length + 1)
-        var previous = IntArray(right.length + 1) { it }
+    /**
+     * Reusable, banded optimal-string-alignment workspace.
+     *
+     * Only cells within [maxDistance] of the diagonal can be part of a result
+     * within the requested edit distance. Cells outside that band are treated
+     * as infinity. The three rows rotate between candidates, avoiding per-row
+     * allocation inside the dictionary scan.
+     */
+    private class OsaWorkspace(maxLength: Int) {
+        private var previousPrevious = IntArray(maxLength + 1)
+        private var previous = IntArray(maxLength + 1)
+        private var current = IntArray(maxLength + 1)
 
-        for (i in 1..left.length) {
-            val current = IntArray(right.length + 1)
-            current[0] = i
-            for (j in 1..right.length) {
-                val substitutionCost = if (left[i - 1] == right[j - 1]) 0 else 1
-                var distance = minOf(
-                    previous[j] + 1,
-                    current[j - 1] + 1,
-                    previous[j - 1] + substitutionCost,
-                )
-                if (
-                    i > 1 && j > 1 &&
-                    left[i - 1] == right[j - 2] &&
-                    left[i - 2] == right[j - 1]
-                ) {
-                    distance = minOf(distance, previousPrevious[j - 2] + 1)
-                }
-                current[j] = distance
+        fun distance(left: String, right: String, maxDistance: Int): Int? {
+            val leftLength = left.length
+            val rightLength = right.length
+            if (kotlin.math.abs(leftLength - rightLength) > maxDistance) return null
+
+            val infinity = maxDistance + 1
+            java.util.Arrays.fill(previousPrevious, 0, rightLength + 1, infinity)
+            java.util.Arrays.fill(previous, 0, rightLength + 1, infinity)
+            for (j in 0..minOf(rightLength, maxDistance)) {
+                previous[j] = j
             }
-            previousPrevious = previous
-            previous = current
+
+            for (i in 1..leftLength) {
+                val lower = (i - maxDistance).coerceAtLeast(1)
+                val upper = (i + maxDistance).coerceAtMost(rightLength)
+
+                current[0] = if (i <= maxDistance) i else infinity
+                if (lower > 1) {
+                    current[lower - 1] = infinity
+                }
+
+                for (j in lower..upper) {
+                    val substitutionCost = if (left[i - 1] == right[j - 1]) 0 else 1
+                    var distance = minOf(
+                        previous[j] + 1,
+                        current[j - 1] + 1,
+                        previous[j - 1] + substitutionCost,
+                    )
+                    if (
+                        i > 1 && j > 1 &&
+                        left[i - 1] == right[j - 2] &&
+                        left[i - 2] == right[j - 1]
+                    ) {
+                        distance = minOf(distance, previousPrevious[j - 2] + 1)
+                    }
+                    current[j] = distance
+                }
+
+                if (upper < rightLength) {
+                    current[upper + 1] = infinity
+                }
+
+                val recycled = previousPrevious
+                previousPrevious = previous
+                previous = current
+                current = recycled
+            }
+
+            return previous[rightLength].takeIf { it <= maxDistance }
         }
-        return previous[right.length]
     }
 }
