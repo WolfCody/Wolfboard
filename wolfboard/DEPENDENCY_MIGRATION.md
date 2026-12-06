@@ -4,7 +4,7 @@ This document tracks the removal of legacy third-party integrations without dest
 
 ## Safe removal completed
 
-- The legacy FlorisBoard Addons Store entry point and its hard-coded beta store URL were removed. Local extension import remains available; the existing user-triggered update lookup is kept for now.
+- The legacy FlorisBoard Addons Store entry point, remote extension-update lookup, and hard-coded beta store URL were removed. Local extension import, export, listing, and editing remain available.
 - The `dev.patrickgold.compose.tooltip` library was used only by the Smartbar quick-action button. Its tooltip presentation is being moved to the AndroidX Compose Material 3 tooltip API, after which the Patrickgold tooltip dependency can be removed.
 - The old haptic helper and vibration enum were removed as part of the FEEL stage. The manifest retains a merge-removal rule for `android.permission.VIBRATE`.
 
