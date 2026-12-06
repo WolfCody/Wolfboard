@@ -64,3 +64,14 @@ The `patrickgold.jetpref.*` Gradle aliases refer to an external JetPref dependen
 ## Explicitly out of scope for this audit
 
 No application ID change, database migration, extension format change, user preference rewrite, or deletion of upstream license notices is proposed here.
+
+
+## Follow-up — first WolfBoard-owned namespace boundary (2026-12-06)
+
+The incremental namespace migration begins with the code authored specifically for WolfBoard. This change moves the in-app wolf companion, paw-sound bank, and bundled Latin dictionary index/correction model into:
+
+`dev.patrickgold.dzekiwolf.*`
+
+Their call sites and tests are updated. The FlorisBoard-derived application core and shared libraries are intentionally not mass-renamed in this step.
+
+The Gradle resource namespace and Android `applicationId` remain unchanged for now. This keeps generated resources and the installed-app identity stable while the broader source migration is prepared. The audit's compatibility rules above still apply.

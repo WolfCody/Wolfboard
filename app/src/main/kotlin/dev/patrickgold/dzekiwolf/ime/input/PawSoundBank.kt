@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.input
+package dev.patrickgold.dzekiwolf.ime.input
 
 import android.content.Context
 import android.media.AudioAttributes

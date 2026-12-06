@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.ime.nlp.latin
+package dev.patrickgold.dzekiwolf.ime.nlp.latin
 
 import java.util.Locale
 
