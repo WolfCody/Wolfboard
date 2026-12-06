@@ -10,7 +10,7 @@ This document tracks the removal of legacy third-party integrations without dest
 
 ## Reproducible build pin
 
-The source line originally referenced the unpublished snapshot `20251119T222500Z-SNAPSHOT`. A clean GitHub Actions runner could not resolve the JetPref modules from Google Maven, Maven Central, or the Sonatype snapshot repository, so the build failed before Kotlin compilation. The current cleanup branch pins JetPref temporarily to the published Maven Central release `0.3.1` to restore dependency reproducibility while the full WolfBoard-owned replacement is implemented. This pin does **not** mean the JetPref migration is complete.
+The source line originally referenced the unpublished snapshot `20251119T222500Z-SNAPSHOT`. A clean GitHub Actions runner could not resolve the JetPref modules from Google Maven, Maven Central, or the Sonatype snapshot repository, so the build failed before Kotlin compilation. The current cleanup branch pins JetPref temporarily to the published Maven Central release `0.3.1` to restore dependency reproducibility while the full WolfBoard-owned replacement is implemented. The later `0.3.1` release pulls AndroidX 1.12 components that require AGP 9.1/compileSdk 37; this branch remains on AGP 8.12/compileSdk 36, so the compatibility pin is set to `0.3.0` pending a tested toolchain migration. This pin does **not** mean the JetPref migration is complete.
 
 ## JetPref: do not remove until replaced
 
