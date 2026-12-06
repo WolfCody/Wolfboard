@@ -125,6 +125,7 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
                 editorInfo.imeOptions.flagNoPersonalizedLearning || prefs.suggestion.forceIncognitoModeFromDynamic.get()
             }
         }
+        nlpManager.resetSmartbarModeForNewInput()
     }
 
     override fun handleSelectionUpdate(oldSelection: EditorRange, newSelection: EditorRange, composing: EditorRange) {
