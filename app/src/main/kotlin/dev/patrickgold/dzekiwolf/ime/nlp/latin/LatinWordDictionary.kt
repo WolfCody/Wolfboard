@@ -69,24 +69,40 @@ internal class LatinWordDictionary(words: Map<String, Int>) {
             }
         }
 
-        val matches = mutableListOf<Pair<String, Int>>()
+        // Keep only the best K results while scanning the sorted prefix range.
+        // This avoids allocating and sorting every completion for short prefixes.
+        val ranking = compareByDescending<Pair<String, Int>> { it.second }
+            .thenBy { it.first.length }
+            .thenBy { it.first }
+        val bestMatches = ArrayList<Pair<String, Int>>(minOf(limit, 32))
+
         var index = low
         while (index < sortedWords.size) {
             val entry = sortedWords[index]
             if (!entry.first.startsWith(normalizedPrefix)) break
             if (entry.first != normalizedPrefix) {
-                matches += entry.first to entry.second
+                val candidate = entry.first to entry.second
+                var insertion = 0
+                var upper = bestMatches.size
+                while (insertion < upper) {
+                    val middle = (insertion + upper) ushr 1
+                    if (ranking.compare(bestMatches[middle], candidate) <= 0) {
+                        insertion = middle + 1
+                    } else {
+                        upper = middle
+                    }
+                }
+                if (insertion < limit) {
+                    bestMatches.add(insertion, candidate)
+                    if (bestMatches.size > limit) {
+                        bestMatches.removeAt(limit)
+                    }
+                }
             }
             index++
         }
 
-        return matches
-            .sortedWith(
-                compareByDescending<Pair<String, Int>> { it.second }
-                    .thenBy { it.first.length }
-                    .thenBy { it.first },
-            )
-            .take(limit)
+        return bestMatches
     }
 
     /**
