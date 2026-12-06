@@ -154,9 +154,9 @@ class SmartbarModePolicyTest {
         val typing = SmartbarModeKey("example.app", 1, SmartbarModeSituation.CURRENT_WORD)
         val empty = SmartbarModeKey("example.app", 1, SmartbarModeSituation.EMPTY)
 
-        state.setManual(typing, expanded = true)
+        state.setManual(typing, expanded = false)
 
-        assertTrue(state.resolve(typing, defaultExpanded = false))
+        assertFalse(state.resolve(typing, defaultExpanded = true))
         assertTrue(state.resolve(empty, defaultExpanded = true))
     }
 
