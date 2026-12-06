@@ -1,5 +1,9 @@
 # WolfBoard
 
+<p align="center">
+  <img src=".github/repo_icon.webp" alt="WolfBoard wolf signature" width="160" />
+</p>
+
 **WolfBoard** is an Android keyboard project in active development, with its own design, features, roadmap, and release process.
 
 The repository is currently a development project. A stable public APK release has not been announced.
