@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Assignment
@@ -178,9 +179,8 @@ internal fun HellWolfHomeContent(
                     Box(
                         modifier = Modifier
                             .padding(end = 6.dp)
-                            .height(7.dp)
-                            .fillMaxWidth(0.01f)
-                            .background(if (isImeEnabled && isImeSelected) HellWolfPalette.red else HellWolfPalette.grayDim),
+                            .size(7.dp)
+                            .background(if (isImeEnabled && isImeSelected) HellWolfPalette.red else HellWolfPalette.grayDim, CircleShape),
                     )
                     Text(
                         text = if (!isImeEnabled) "IME NOT ENABLED" else if (!isImeSelected) "IME NOT SELECTED" else "SYSTEM READY",
@@ -258,7 +258,7 @@ internal fun HellWolfHomeContent(
                     fontSize = 10.sp,
                 )
                 Spacer(Modifier.weight(1f))
-                Icon(Icons.Outlined.Keyboard, contentDescription = null, tint = HellWolfPalette.gray, modifier = Modifier.height(19.dp))
+                Icon(Icons.Outlined.Keyboard, contentDescription = null, tint = HellWolfPalette.gray, modifier = Modifier.size(19.dp))
             }
         }
     }
