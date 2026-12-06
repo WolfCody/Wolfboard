@@ -23,8 +23,6 @@ mikepenz-aboutlibraries = "13.1.0"
 patrickgold-jetpref = "0.3.0"
 
 # Testing
-androidx-test-ext = "1.2.1"
-androidx-test-espresso = "3.6.1"
 junit-jupiter-params = "5.13.3"
 
 
@@ -66,8 +64,6 @@ patrickgold-jetpref-datastore-ui = { module = "dev.patrickgold.jetpref:jetpref-d
 patrickgold-jetpref-material-ui = { module = "dev.patrickgold.jetpref:jetpref-material-ui", version.ref = "patrickgold-jetpref" }
 
 # Testing
-androidx-test-ext = { module = "androidx.test.ext:junit", version.ref = "androidx-test-ext" }
-androidx-test-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "androidx-test-espresso" }
 junit-jupiter-params = { module = "org.junit.jupiter:junit-jupiter-params", version.ref = "junit-jupiter-params" }
 kotlin-test-junit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5", version.ref = "kotlin" }
 

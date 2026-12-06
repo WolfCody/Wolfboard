@@ -72,7 +72,6 @@ android {
         versionCode = projectVersionCode.toInt()
         versionName = projectVersionName.substringBefore("-")
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "BUILD_COMMIT_HASH", "\"${getGitCommitHash().get()}\"")
         
@@ -216,8 +215,6 @@ dependencies {
     implementation(projects.lib.snygg)
 
     testImplementation(libs.kotlin.test.junit5)
-    androidTestImplementation(libs.androidx.test.ext)
-    androidTestImplementation(libs.androidx.test.espresso.core)
 }
 
 fun getGitCommitHash(short: Boolean = false): Provider<String> {
