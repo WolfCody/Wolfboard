@@ -102,13 +102,9 @@
     <string name="snygg__property_value__rectangle_shape">Forma rectangular</string>
     <string name="snygg__property_value__circle_shape">Forma circular</string>
     <string name="snygg__property_value__percentage_size">Tamañu (%)</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Soníos y vibración</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Soníos</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Rempuesta auditiva / Soníos</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Activar la rempuesta auditiva</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Activar la rempuesta háptica</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Mou de la vibración</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Duración de la vibración</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Intensidá de la vibración</string>
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Tecláu</string>
     <string name="pref__keyboard__number_row__label" comment="Preference title">Filera de númberos</string>
     <string name="pref__keyboard__number_row__summary" comment="Preference summary">Amuesa la filera de númberos enriba de la distribución de tecles</string>
@@ -252,10 +248,8 @@
     <string name="ext__validation__enter_title">Introduz un títulu</string>
     <string name="ext__validation__enter_valid_number">Introduz nun númberu válidu</string>
     <string name="ext__validation__enter_positive_number">Introduz un númberu positivu (&gt;=0)</string>
-    <string name="ext__update_box__search_for_updates">Buscar anovamientos</string>
     <string name="ext__addon_management_box__addon_manager_info">Pues remanar toles xeres rellacionaes cola importación, esportación, creación, personalización y desaniciu d\'estensiones pente\'l xestor de complementos centralizáu.</string>
     <string name="ext__addon_management_box__go_to_page">Dir a «{ext_home_title}»</string>
-    <string name="ext__home__visit_store">Visitar la tienda de complementos</string>
     <!-- Action strings -->
     <string name="action__add">Amestar</string>
     <string name="action__apply">Aplicar</string>

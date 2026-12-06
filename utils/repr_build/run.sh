@@ -1,12 +1,12 @@
 #!/bin/bash
 
-IMAGE_NAME="fl-repr-build"
+IMAGE_NAME="wolfboard-repr-build"
 IMAGE_TAG="default"
 IMAGE="$IMAGE_NAME:$IMAGE_TAG"
 
 USER_NAME="runner"
-REPO_MOUNT="/home/$USER_NAME/florisboard"
-GRADLE_CACHE_VOLUME_NAME="fl-repr-build-gradle-cache"
+REPO_MOUNT="/home/$USER_NAME/wolfboard"
+GRADLE_CACHE_VOLUME_NAME="wolfboard-repr-build-gradle-cache"
 GRADLE_CACHE_VOLUME_BIND="$GRADLE_CACHE_VOLUME_NAME:/home/$USER_NAME/.gradle"
 
 read_property() {
@@ -89,7 +89,7 @@ docker_run() {
 
 docker_run_assemble() {
   local container
-  container="fl-build-$(uuidgen)" || {
+  container="wolfboard-build-$(uuidgen)" || {
     echo "fatal: uuidgen not available, aborting"
     exit 1
   }

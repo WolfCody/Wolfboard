@@ -362,7 +362,7 @@
     <string name="snygg__property_value__text_max_lines">Maksymalna ilość linii tekstu</string>
     <string name="snygg__property_value__text_overflow">Nadmiar tekstu</string>
     <string name="snygg__property_value__uri">Odnośnik URI</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Dźwięki &amp; Wibracje</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Dźwięki</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Feedback audio / Dźwięki</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Włącz feedback audio</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Nigdy nie odtwarzaj dźwięku dla zdarzeń wejściowych, niezależnie od ustawień systemowych</string>
@@ -372,19 +372,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Dźwięki powtórzonego wciśnięcia klawisza</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Dźwięki przesuwania gestami</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Dźwięk przesuwania gestami</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Feedback dotyku / Wibracje</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Włącz feedback dotyku</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Nigdy nie wibruj dla zdarzeń wejściowych, niezależnie od ustawień systemowych</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Tryb Wibracji</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Czas trwania wibracji</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Siła wibracji</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Ta funkcja wymaga fizycznego wibratora, którego to urządzenie nie posiada</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Ta funkcja wymaga obsługi sprzętowej kontroli amplitudy, której brakuje na Twoim urządzeniu</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Wibracja po naciśnięciu klawisza</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Wibracje przy długim naciśnięciu klawisza</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Wibracja powtórzonego wciśnięcia klawisza</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Wibracja machnięcia gestem</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Wibracja machnięcia gestem</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">np. klawisze, przyciski, zakładki emoji</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">np. menu podręczne</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">np. klawisz delete</string>
@@ -787,16 +774,12 @@
     <string name="ext__validation__enter_percent_size">Wprowadź rozmiar procentowy</string>
     <string name="ext__validation__enter_number_between_0_100">Wprowadź liczbę dodatnią z przedziału od 0 do 100</string>
     <string name="ext__validation__hint_value_above_50_percent">Każda wartość powyżej 50% będzie zachowywać się tak, jakby ustawić 50%, rozważ obniżenie rozmiaru procentowego</string>
-    <string name="ext__update_box__internet_permission_hint">Ponieważ ta aplikacja nie ma dostępu do Internetu, aktualizacje zainstalowanych rozszerzeń muszą być sprawdzane ręcznie.</string>
-    <string name="ext__update_box__search_for_updates">Szukaj aktualizacji</string>
     <string name="ext__addon_management_box__managing_placeholder">Zarządzanie {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">Wszystkie zadania związane z importowaniem, eksportowaniem, tworzeniem, dostosowywaniem i usuwaniem rozszerzeń mogą być obsługiwane za pośrednictwem scentralizowanego menedżera dodatków.</string>
     <string name="ext__addon_management_box__go_to_page">Przejdź do {ext_home_title}</string>
-    <string name="ext__home__info">Możesz pobrać i zainstalować rozszerzenia ze sklepu dodatków WolfBoard lub zaimportować dowolny plik rozszerzenia pobrany z Internetu.</string>
-    <string name="ext__home__visit_store">Odwiedź sklep z dodatkami</string>
+    <string name="ext__home__info">Zaimportuj zgodny plik rozszerzenia z urządzenia. Sprawdź plik przed zaimportowaniem.</string>
     <string name="ext__home__manage_extensions">Zarządzaj zainstalowanymi rozszerzeniami</string>
     <string name="ext__list__view_details">Pokaż szczegóły</string>
-    <string name="ext__check_updates__title">Sprawdź aktualizacje</string>
     <!-- Action strings -->
     <string name="action__add">Dodaj</string>
     <string name="action__apply">Zastosuj</string>
@@ -911,10 +894,6 @@
     <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">Umieszcza wiersz rozszerzonych działań pomiędzy wierszem kandydata a klawiaturą tekstową</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">Nakładka interfejsu aplikacji</string>
     <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">Umieszcza rząd rozszerzonych działań jako nakładkę nad interfejsem aplikacji, bez wpływu na wynikową wysokość interfejsu klawiatury. Zauważ, że to umieszczenie może spowodować, że pole wejściowe aplikacji będzie częściowo przesłonięte</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">Użyj wibratora bezpośrednio</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name} bezpośrednio kontroluje domyślny fizyczny wibrator. Daje to możliwość większej kontroli nad długością i siłą wibracji, ale wibracje mogą nie być tak samo gładkie i zoptymalizowane pod to fizyczne urządzenie</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">Użyj interfejsu z haptycznym sprzężeniem zwrotnym</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name} używa interfejsu z haptycznym sprzężeniem zwrotnym, aby wyzwolić predefiniowaną sekwencję wibracji na naciśnięcie klawisza. To może działać bardzo dobrze na niektórych urządzeniach, a na innych bardzo źle</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">Akcent ma priorytet</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">Początkowy znak wybrany po długim naciśnięciu jest zawsze głównym akcentem lub symbolem podpowiedzi, jeśli nie ma akcentu</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">Podpowiedź ma priorytet</string>
@@ -931,8 +910,6 @@
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Zalecana opcja. Tryb incognito będzie dynamicznie włączany lub wyłączany za pomocą przekazanych opcji aplikacji docelowej, albo poprzez ręczne przełączanie go jako szybkie działanie incognito w Inteligentnym pasku.</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Dynamicznie odtwarzaj dźwięki dla zdarzeń wejściowych, w zależności od ustawień systemu</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Zawsze odtwarzaj dźwięk dla zdarzeń wejściowych, niezależnie od ustawień systemowych</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Dynamicznie wibruj dla zdarzeń wejściowych, w zależności od ustawień systemu</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Zawsze wibruj dla zdarzeń wejściowych, niezależnie od ustawień systemowych</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">Bez shiftu</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Shift (ręczny)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">Shift (automatyczny)</string>

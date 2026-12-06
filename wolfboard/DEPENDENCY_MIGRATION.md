@@ -4,13 +4,13 @@ This document tracks the removal of legacy third-party integrations without dest
 
 ## Safe removal completed
 
-- The legacy FlorisBoard Addons Store entry point and its hard-coded beta store URL were removed. Local extension import remains available; the existing user-triggered update lookup is kept for now.
-- The `dev.patrickgold.compose.tooltip` library was used only by the Smartbar quick-action button. Its tooltip presentation is being moved to the AndroidX Compose Material 3 tooltip API, after which the Patrickgold tooltip dependency can be removed.
+- The legacy FlorisBoard Addons Store entry point, remote extension-update lookup, and hard-coded beta store URL were removed. Local extension import, export, listing, and editing remain available.
+- The `dev.patrickgold.compose.tooltip` library was used only by the Smartbar quick-action button. Its tooltip presentation has been replaced with the AndroidX Compose Material 3 tooltip API, and the Patrickgold tooltip dependency has been removed.
 - The old haptic helper and vibration enum were removed as part of the FEEL stage. The manifest retains a merge-removal rule for `android.permission.VIBRATE`.
 
 ## Reproducible build pin
 
-The source line originally referenced the unpublished snapshot `20251119T222500Z-SNAPSHOT`. A clean GitHub Actions runner could not resolve the JetPref modules from Google Maven, Maven Central, or the Sonatype snapshot repository, so the build failed before Kotlin compilation. The current cleanup branch pins JetPref temporarily to the published Maven Central release `0.3.1` to restore dependency reproducibility while the full WolfBoard-owned replacement is implemented. The later `0.3.1` release pulls AndroidX 1.12 components that require AGP 9.1/compileSdk 37; this branch remains on AGP 8.12/compileSdk 36, so the compatibility pin is set to `0.3.0` pending a tested toolchain migration. This pin does **not** mean the JetPref migration is complete.
+The source line originally referenced the unpublished snapshot `20251119T222500Z-SNAPSHOT`, which a clean GitHub Actions runner could not resolve. Pinning JetPref to the published `0.3.1` release made the artifacts resolvable, but that release pulls AndroidX 1.12 components requiring AGP 9.1 and compileSdk 37. This project currently uses AGP 8.12 and compileSdk 36, so the cleanup branch temporarily pins JetPref to the compatible published `0.3.0` release. This is only a reproducible-build compatibility pin; the JetPref migration is not complete.
 
 ## JetPref: do not remove until replaced
 

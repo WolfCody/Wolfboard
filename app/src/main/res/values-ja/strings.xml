@@ -347,7 +347,7 @@
     <string name="snygg__property_value__text_max_lines">テキスト最大行数</string>
     <string name="snygg__property_value__text_overflow">テキストオーバーフロー</string>
     <string name="snygg__property_value__uri">URIリファレンス</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">音とバイブレーション</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">サウンド</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">音声フィードバック</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">音声フィードバックを有効にする</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">システム設定に関わらず、入力イベントの音を再生しない</string>
@@ -357,19 +357,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">キーリピート時のサウンド</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">ジェスチャースワイプ時のサウンド</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">ジェスチャームービングスワイプ時のサウンド</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">触覚フィードバック（バイブレーション）</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">触覚フィードバックを有効にする</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">システム設定に関わらず、入力イベントで振動しない</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">振動モード</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">振動時間</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">振動の強さ</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">この機能にはハードウェアバイブレータが必要ですが、このデバイスには搭載されていないようです</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">この機能にはハードウェア振幅制御のサポートが必要ですが、このデバイスにはありません</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">キー押下時のバイブレーション</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">キー長押し時のバイブレーション</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">キーリピート時のバイブレーション</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">ジェスチャースワイプ時のバイブレーション</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">ジェスチャームービングスワイプ時のバイブレーション</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">例：キー、ボタン、絵文字タブ</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">例：ポップアップメニュー</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">例：削除キー</string>
@@ -755,16 +742,12 @@
     <string name="ext__validation__enter_percent_size">パーセントサイズを入力してください</string>
     <string name="ext__validation__enter_number_between_0_100">0から100の間の正の数を入力してください</string>
     <string name="ext__validation__hint_value_above_50_percent">50%を超える値は50%に設定した場合と同様に動作します。パーセントサイズを小さくすることを検討してください</string>
-    <string name="ext__update_box__internet_permission_hint">このアプリにはインターネットアクセス許可がないため、インストールされている拡張機能の更新は手動で確認する必要があります。</string>
-    <string name="ext__update_box__search_for_updates">更新を確認</string>
     <string name="ext__addon_management_box__managing_placeholder">{extensions}を管理中</string>
     <string name="ext__addon_management_box__addon_manager_info">拡張機能のインポート、エクスポート、作成、カスタマイズ、削除に関連するすべてのタスクは、集中管理されたアドオンマネージャーを通じて処理できます。</string>
     <string name="ext__addon_management_box__go_to_page">{ext_home_title} に移動</string>
-    <string name="ext__home__info">WolfBoardアドオンストアから拡張機能をダウンロードしてインストールしたり、インターネットからダウンロードした拡張機能ファイルをインポートしたりできます。</string>
-    <string name="ext__home__visit_store">アドオンストアにアクセス</string>
+    <string name="ext__home__info">お使いの端末から互換性のある拡張ファイルをインポートできます。インポートする前にファイルを確認してください。</string>
     <string name="ext__home__manage_extensions">インストール済み拡張機能を管理</string>
     <string name="ext__list__view_details">詳細を表示</string>
-    <string name="ext__check_updates__title">更新を確認</string>
     <!-- Action strings -->
     <string name="action__add">追加</string>
     <string name="action__apply">適用</string>
@@ -870,10 +853,6 @@
     <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">拡張アクション行を候補行とテキストキーボードの間に配置します</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">アプリUIにオーバーレイ</string>
     <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">キーボードUIの高さに影響を与えずに、拡張アクションをアプリUIの上にオーバーレイとして配置します。この配置により、アプリの入力フィールドが部分的に隠れる可能性があることに注意してください</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">バイブレーターを直接使用</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name}はデフォルトのハードウェアバイブレーターと直接やり取りします。これにより、振動の持続時間と強さをより詳細に制御できますが、振動は触覚フィードバックインターフェースを使用するほど滑らかで最適化されない場合があります。</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">触覚フィードバックインターフェースを使用</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name}は触覚フィードバックインターフェースを使用して、キーを押すと定義済みの振動シーケンスをトリガーします。これは、一部のデバイスでは非常にうまく動作する場合がありますが、他のデバイスでは動作しないか、パフォーマンスが非常に低くなります。</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">アクセント優先</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">長押し後に最初に選択される文字は常にプライマリアクセント、またはプライマリアクセントが利用できない場合はヒントシンボルです</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">ヒント優先</string>
@@ -890,8 +869,6 @@
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">推奨オプション。シークレットモードは、ターゲットアプリのオプションを使用するか、スマートバーのシークレットクイックアクションを介して手動で切り替えることにより、動的に有効または無効になります。</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">システム設定に応じて、入力イベントのサウンドを動的に再生</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">システム設定に関わらず、入力イベントのサウンドを常に再生</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">システム設定に応じて、入力イベントで動的に振動</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">システム設定に関わらず、入力イベントで常に振動</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">シフトなし</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">シフト（手動）</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">シフト（自動）</string>

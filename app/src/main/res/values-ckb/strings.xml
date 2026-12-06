@@ -246,7 +246,7 @@
     <string name="snygg__property_value__dp_size">قەبارە (dp)</string>
     <string name="snygg__property_value__sp_size">قەبارە (sp)</string>
     <string name="snygg__property_value__percentage_size">قەبارە (٪)</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">ڕێکخستنی دەنگ و لەرزین</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">دەنگەکان</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">کاریگەری دەنگ / دەستلێدان</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">چالاککردنی کاریگەری دەنگی</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">نا چالاککردنی دەنگ لەکاتی نووسین</string>
@@ -256,19 +256,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">دەنگ لەکاتی فرمانە دووبارەکان</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">دەنگ لەکاتی ئاماژەکان</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">دەنگ لەکاتی جوڵانی ئاماژەکان</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">کاریگەری لەرزین / دەستلێدان</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">چالاککردنی کاریگەری لەرزین</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">نا چالاککردنی لەرزین لەکاتی نووسین</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">دۆخی لەرینەوە</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">ماوەی لەرزین</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">هێزی لەرزین</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">ئەم تایبەتمەندییە پێویستی بە هاردوێری لەرینەوەیە کە لە ئامێرەکەتدا بوونی نییە</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">مۆبایلەکەت پشتگری ئەم تایبەتمەندییە ناکات</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">لەرزین لەکاتی نووسین</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">لەرزین لەکاتی دەست ڕاگرتن</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">لەرزین لەکاتی فرمانە دووبارەکان</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">لەرزین لەکاتی ئاماژەکان</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">لەرزین لەکاتی جوڵانی ئاماژەکان</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">نمونە: دوگمەکان، بەشی ئیمۆجی</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">نمونە: پیتە لاوەکییەکان</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">نمونە: دوگمەی سڕینەوە</string>
@@ -657,10 +644,6 @@
     <string name="enum__emoji_hair_style__curly_hair" comment="Enum value label">{emoji} لوول</string>
     <string name="enum__emoji_hair_style__white_hair" comment="Enum value label">{emoji} سپی</string>
     <string name="enum__emoji_hair_style__bald" comment="Enum value label">{emoji} کەچەڵ</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">لەرینەوەی ڕاستەوخۆ</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name} ڕاستەوخۆ هەستەوەری لەرینەوەی ئامێر بەکاردێت لەکاتی نووسین، بەڵام لەوانەیە لە هەندێ مۆبایلدا بەردەست نەبێت</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">لەرینەوەی ئاسایی</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name} لەرینەوەی ئاسایی ڕێکخراو بەکاردێت لەکاتی نووسین، ئەم هەڵبژاردنە لە زۆربەی مۆبایلەکاندا بەباشی کاردەکات و لەوانەیە لەهەندێکیشیان کار نەکات</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">پیتەکان لەپێشدا</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">پیشاندانی یەکەم پیتی خانەی دووەم لەکاتی دەست راگرتن</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">هێماکان لەپێشدا</string>
@@ -669,8 +652,6 @@
     <string name="enum__key_hint_mode__smart_priority__description" comment="Enum value description">پیشاندانی یەکەم پیت یان هێمای خانەی دووەم لەکاتی دەست راگرتن بەخۆکاری بەپێی زمانی هەڵبژێردراو</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">کاریگەری دەنگی ئاسایی بەپێی ڕێکخستنی سیستەم</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">دەنگی هەمیشەیی بەپێی ڕێکخستنی بەرنامەکە</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">لەرینەوەی ئاسایی بەپێی ڕێکخستنی سیستەم</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">لەرینەوەی هەمیشەیی بەپێی ڕێکخستنی بەرنامەکە</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">ئاسایی</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">شێفت (دەستی)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">شێفت (خۆکاری)</string>

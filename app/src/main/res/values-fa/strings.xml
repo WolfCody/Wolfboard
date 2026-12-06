@@ -144,7 +144,7 @@
     <string name="snygg__rule_element__smartbar">اسمارت‌بار</string>
     <string name="snygg__property_name__font_size">اندازه نوشته</string>
     <string name="snygg__property_name__font_style">شکل نوشته</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">صداها &amp; لرزش</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">صداها</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">صدای بازخورد / صداها</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">فعالسازی صدای بازخورد</string>
     <string name="pref__input_feedback__audio_volume__label" comment="Preference title">میزان صدا برای رویداد های ورودی</string>

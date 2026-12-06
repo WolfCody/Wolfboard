@@ -361,7 +361,7 @@
     <string name="snygg__property_value__text_max_lines">Ограничение на броя редове</string>
     <string name="snygg__property_value__text_overflow">Преливане на текста</string>
     <string name="snygg__property_value__uri">Адрес в интернет</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Звук и вибрация</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Звуци</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Звукова обратна връзка / звуци</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Звукова обратна връзка</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Не се изпълняват звуци при събития на въвеждане, независимо от системните настройки</string>
@@ -371,19 +371,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Звук при продължително задържане на клавиш</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Звук при жестове</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Звук при движение на жест</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Тактилна обратна връзка / вибрация</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Тактилна обратна връзка</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Без вибриране при събития на въвеждане, независимо от системните настройки</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Режим на вибриране</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Продължителност на вибрацията</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Сила на вибрацията</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Тази възможност изисква модул за вибрации, какъвто изглежда липсва на устройството</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Тази възможност изисква поддръжка на апаратен контрол на амплитудата, каквато липсва на устройството</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Вибрация при докосване на клавиш</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Вибрация при задържане на клавиш</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Вибрация при продължително задържане на клавиш</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Вибриране при жестове</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Вибриране при движение на жест</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">пример: клавиши, бутони, раздели на емоции</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">пример: изскачаща подсказка</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">пример: клавиш за изтриване</string>
@@ -783,16 +770,12 @@
     <string name="ext__validation__enter_percent_size">Въведете размер в проценти</string>
     <string name="ext__validation__enter_number_between_0_100">Въведете положително число между 0 и 100</string>
     <string name="ext__validation__hint_value_above_50_percent">Стойности над 50% ще бъдат приравнени на 50%, така че намалете стойността</string>
-    <string name="ext__update_box__internet_permission_hint">Понеже приложението няма достъп до интернет, проверката за обновяване на инсталираните разширения се извършва ръчно.</string>
-    <string name="ext__update_box__search_for_updates">Проверка за обновяване</string>
     <string name="ext__addon_management_box__managing_placeholder">Управление на {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">Всички дейности, свързани с внасяне, изнасяне, създаване, промяна и премахване на разширения могат да бъдат извършване през Управление на разширения.</string>
     <string name="ext__addon_management_box__go_to_page">Към {ext_home_title}</string>
-    <string name="ext__home__info">Можете да изтегляте и инсталирате разширения от магазина за добавки на WolfBoard или да внесете файл на разширение, който сте изтеглили от интернет.</string>
-    <string name="ext__home__visit_store">Магазин за добавки</string>
+    <string name="ext__home__info">Импортирайте съвместим файл с разширение от устройството си. Проверете файла, преди да го импортирате.</string>
     <string name="ext__home__manage_extensions">Управление на инсталирани разширения</string>
     <string name="ext__list__view_details">Подробности</string>
-    <string name="ext__check_updates__title">Проверка за обновяване</string>
     <!-- Action strings -->
     <string name="action__add">Добавяне</string>
     <string name="action__apply">Прилагане</string>
@@ -907,10 +890,6 @@
     <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">Добавя се реда с допълнителни действия между реда с кандидати и клавиатурата</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">Слой върху приложението</string>
     <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">Добавя се реда с допълнителни действия като плаващ слой над клавиатурата без да увеличава височината ѝ. Имайте предвид, че по този начин полето за въвеждане може частично да бъде закрито</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">Директно управление на вибрация</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name} директно управлява модула за вибрация. Това дава по-голям контрол върху продължителността и силата, но вибрацията може да не е толкова плавна и оптимизирана, колкото при използването на интерфейс за тактилна обратна връзка</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">Интерфейс за тактилна обратна връзка</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name} използва интерфейса за тактилна обратна връзка, за да задейства предварително зададени последователности от вибрации за натискане на клавиши. Може да работи изключително добре на някои устройства, но да е напълно неприемливо или да работи много лошо на други</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">Акцентът е с приоритет</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">Първоначално избраният знак след задържане на клавиш винаги е основния акцент или знака от подсказката ако няма акцент</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">Посдсазката е с приоритет</string>
@@ -927,8 +906,6 @@
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Препоръчително. Режим „инкогнито“ ще бъде динамично включван и изключван, или от настройките на целевото приложение, или от клавиша за действието в интелигентната лента.</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Динамично се изпълняват звуци при събития на въвеждане, зависи от системните настройки</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Изпълняват се звуци при събития на въвеждане, независимо от системните настройки</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Динамична вибрация при събития на въвеждане, зависи от системните натройки</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Вибриране при събития на въвеждане, независимо от системните настройки</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">Без Shift</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Shift (ръчно)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">Shift (автоматично)</string>

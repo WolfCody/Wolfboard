@@ -210,14 +210,9 @@
     <string name="snygg__property_value__dp_size">크기(dp)</string>
     <string name="snygg__property_value__sp_size">크기(sp)</string>
     <string name="snygg__property_value__percentage_size">크기(%)</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">소리 및 진동</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">소리</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">오디오 피드백 / 소리</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">오디오 피드백 사용</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">햅틱 반응 / 진동</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">햅틱 반응 사용</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">진동 모드</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">진동 길이</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">진동 세기</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">예) 키, 버튼, 이모지 탭</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">예) 팝업 메뉴</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">예) 삭제 키</string>
@@ -430,7 +425,6 @@
     <string name="ext__import__file_skip" comment="Label when a file cannot be imported in the current context. The actual reason string is in a separate text view below this string.">파일을 가져올 수 없습니다. 사유:</string>
     <string name="ext__import__file_skip_unsupported" comment="Reason string when file is unsupported">지원하지 않거나 알 수 없는 파일 형식입니다.</string>
     <string name="ext__home__manage_extensions">설치한 확장 기능 관리</string>
-    <string name="ext__check_updates__title">업데이트 확인</string>
     <!-- Action strings -->
     <string name="action__add">추가</string>
     <string name="action__apply">적용</string>
@@ -497,14 +491,10 @@
     <string name="enum__emoji_hair_style__curly_hair" comment="Enum value label">{emoji} 펌</string>
     <string name="enum__emoji_hair_style__white_hair" comment="Enum value label">{emoji} 흰 머리</string>
     <string name="enum__emoji_hair_style__bald" comment="Enum value label">{emoji} 대머리</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">하드웨어 진동 직접 사용</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">햅틱 반응 인터페이스 사용</string>
     <string name="enum__incognito_mode__force_off" comment="Enum value label">항상 끄기</string>
     <string name="enum__incognito_mode__force_on" comment="Enum value label">항상 켜기</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">입력 이벤트가 발생하면 시스템 설정에 따라 소리를 재생합니다.</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">입력 이벤트가 발생하면 시스템 설정에 관계없이 항상 소리를 재생합니다.</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">입력 이벤트가 발생하면 시스템 설정에 따라 진동합니다.</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">입력 이벤트가 발생하면 시스템 설정에 관계없이 항상 진동합니다.</string>
     <string name="enum__input_shift_state__caps_lock" comment="Enum value label">캡스락</string>
     <string name="enum__one_handed_mode__start" comment="Enum value label">왼손 모드</string>
     <string name="enum__one_handed_mode__end" comment="Enum value label">오른손 모드</string>

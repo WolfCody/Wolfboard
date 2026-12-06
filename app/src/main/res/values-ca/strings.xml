@@ -279,7 +279,7 @@
     <string name="snygg__property_name__font_family">Tipus de lletra</string>
     <string name="snygg__property_name__font_size">Mida de la lletra</string>
     <string name="snygg__property_name__font_style">Estil de tipus de lletra</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Sons &amp; vibracions</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Sons</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Retroacció hàptica / Sons</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Habilita la retroacció hàptica</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Sense so per als esdeveniments d\'entrada, independentment de la configuració del sistema</string>
@@ -289,19 +289,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Sons d\'acció repetida de la tecla</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Sons del gest arrossegar</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Sons en fer el gest d\'arrossegar</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Resposta tàctil / Vibració</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Habilita la resposta tàctil</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Sense vibració per als esdeveniments d\'entrada, independentment de la configuració del sistema</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Mode de vibració</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Durada de la vibració</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Intensitat de la vibració</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">A aquesta funció li cal un maquinari de vibració, però sembla que el vostre dispositiu no en té cap</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">A aquesta funció li cal un maquinari de suport de control d\'amplificació, però sembla que el vostre dispositiu no en té cap</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Vibració en pitjar la tecla</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Vibració de toc llarg de la tecla</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Vibració d\'acció repetida de la tecla</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Vibració del gest arrossegar</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Vibració en fer el gest d\'arrossegar</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">p. e. tecles, botons, pestanyes d\'emojis</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">p. e. menú emergent</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">p. e. tecla de supressió</string>
@@ -692,16 +679,12 @@
     <string name="ext__validation__enter_percent_size">Introdueix un percentatge</string>
     <string name="ext__validation__enter_number_between_0_100">Introdueix un nombre positiu entre 0 i 100</string>
     <string name="ext__validation__hint_value_above_50_percent">Qualsevol valor superior al 50% es comportarà com si fos el 50%, considera de disminuir-ne el percentatge</string>
-    <string name="ext__update_box__internet_permission_hint">Com que aquesta aplicació no té permisos per accedir a internet, les actualitzacions de les extensions instal·lades s\'han de comprovar manualment.</string>
-    <string name="ext__update_box__search_for_updates">Cerca actualitzacions</string>
     <string name="ext__addon_management_box__managing_placeholder">Gestionant {extensions}</string>
     <string name="ext__addon_management_box__addon_manager_info">Totes les tasques referides a la importació, exportació, creació, personalització i supressió d\'extensions es poden gestionar a través de l\'administrador de complements centralitzat.</string>
     <string name="ext__addon_management_box__go_to_page">Ves a {ext_home_title}</string>
-    <string name="ext__home__info">Pots descarregar i instal·lar les extensions des de la botiga de complements de WolfBoard o importar qualsevol fitxer d\'extensió que hagis descarregat d\'internet.</string>
-    <string name="ext__home__visit_store">Visita la botiga de complements</string>
+    <string name="ext__home__info">Importa un fitxer d’extensió compatible des del dispositiu. Revisa’l abans d’importar-lo.</string>
     <string name="ext__home__manage_extensions">Administra les extensions instal·lades</string>
     <string name="ext__list__view_details">Visualitza els detalls</string>
-    <string name="ext__check_updates__title">Comprova les actualitzacions</string>
     <!-- Action strings -->
     <string name="action__add">Afegeix</string>
     <string name="action__apply">Aplica</string>
@@ -808,10 +791,6 @@
     <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">Situa la fila ampliada d\'accions entre la fila de suggeriments i el teclat</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">Superposa la interfície d\'usuari de l\'aplicació</string>
     <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">Situa la fila ampliada d\'accions com una superposició sobre la interfície d\'usuari de l\'aplicació per tal de no afectar l\'alçada resultant del teclat. Tingues present que aquesta ubicació pot fer que el camp d\'entrada de l\'aplicació sigui parcialment superposat</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">Usa el vibrador directament</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name} interacciona directament amb el maquinari de vibració per defecte. Això dona més control sobre la durada i la força de la vibració, però pot no ser tan suau ni optimitzada com si s\'usa la interfície de resposta tàctil</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">Usa la interfície de resposta tàctil</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name} usa la interfície de resposta tàctil per activar una seqüència predeterminada de vibració en tocar les tecles. Això funciona de forma excepcional en alguns dispositius, però falla completament o funciona malament en d\'altres</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">Accent prioritzat</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">El caràcter inicial escollit després d\'un toc llarg serà sempre l\'accent principal, o el símbol si no hi ha cap accent principal disponible</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">Símbol suggerit prioritzat</string>
@@ -828,8 +807,6 @@
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Opció recomanada. El mode incògnit s\'habilitarà o inhabilitarà dinàmicament a través de les opcions anteriors de l\'aplicació de destí o commutant-lo manualment amb l\'acció ràpida d\'incògnit a la barra intel·ligent.</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Reproducció dinàmica dels sons per als esdeveniments d\'entrada, segons la configuració del sistema</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Reprodueix sempre els sons per als esdeveniments d\'entrada, independentment de la configuració del sistema</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Vibració dinàmica per als esdeveniments d\'entrada, segons la configuració del sistema</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Vibra sempre en els esdeveniments d\'entrada, independentment de la configuració del sistema</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">Sense desplaçament</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Desplaçament (manual)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">Desplaçament (automàtic)</string>

@@ -360,7 +360,7 @@
     <string name="snygg__property_value__text_max_lines">Maksimum metin satırı</string>
     <string name="snygg__property_value__text_overflow">Metin taşması</string>
     <string name="snygg__property_value__uri">URI referansı</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Sesler ve Titreşim</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Sesler</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Sesli geri bildirim / Sesler</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Sesli geri bildirimi etkinleştir</string>
     <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Sistem ayarlarından bağımsız olarak giriş etkinlikleri için asla ses çalma</string>
@@ -370,19 +370,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Tekrarlanan tuş eylemi sesleri</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Kaydırma hareketi sesleri</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Hareketli kaydırma hareketi sesleri</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Dokunsal geri bildirim / Titreşim</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Dokunsal geri bildirimi etkinleştir</string>
-    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Sistem ayarlarından bağımsız olarak giriş etkinlikleri için asla titretme</string>
-    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Titreşim modu</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Titreşim süresi</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Titreşim gücü</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Bu özellik bir donanım titreşimi gerektirir, bu cihazda eksik görünüyor</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Bu özellik, cihazınızda eksik olan donanım genlik kontrolü desteği gerektirir</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Tuşa basma titreşimi</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Tuşa uzun basma titreşimi</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Tekrarlanan tuş eylemi titreşimi</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Kaydırma hareketi titreşimi</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Hareketli kaydırma hareketi titreşimi</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">ör. tuşlar, düğmeler, emoji sekmeleri</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">ör. açılır menü</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">ör. silme tuşu</string>
@@ -778,16 +765,12 @@
     <string name="ext__validation__enter_percent_size">Lütfen bir yüzde boyutu girin</string>
     <string name="ext__validation__enter_number_between_0_100">Lütfen 0 ile 100 arasında pozitif bir sayı girin</string>
     <string name="ext__validation__hint_value_above_50_percent">%50\'nin üzerindeki herhangi bir değer %50 olarak ayarlanmış gibi davranacaktır, yüzde boyutunuzu düşürmeyi düşünün</string>
-    <string name="ext__update_box__internet_permission_hint">Bu uygulama İnternet iznine sahip olmadığı için, yüklü eklentilerin güncellemeleri manuel olarak kontrol edilmelidir.</string>
-    <string name="ext__update_box__search_for_updates">Güncellemeleri Ara</string>
     <string name="ext__addon_management_box__managing_placeholder">{extensions} Yönetiliyor</string>
     <string name="ext__addon_management_box__addon_manager_info">Eklentileri içe aktarma, dışa aktarma, oluşturma, özelleştirme ve kaldırma ile ilgili tüm görevler merkezi eklenti yöneticisi aracılığıyla halledilebilir.</string>
     <string name="ext__addon_management_box__go_to_page">{ext_home_title} sayfasına git</string>
-    <string name="ext__home__info">WolfBoard Eklenti Mağazası\'ndan eklentiler indirebilir ve yükleyebilir veya internetten indirdiğiniz herhangi bir eklenti dosyasını içe aktarabilirsiniz.</string>
-    <string name="ext__home__visit_store">Eklenti Mağazasını Ziyaret Et</string>
+    <string name="ext__home__info">Cihazınızdan uyumlu bir uzantı dosyasını içe aktarın. İçe aktarmadan önce dosyayı inceleyin.</string>
     <string name="ext__home__manage_extensions">Yüklü eklentileri yönet</string>
     <string name="ext__list__view_details">Ayrıntıları görüntüle</string>
-    <string name="ext__check_updates__title">Güncellemeleri Kontrol Et</string>
     <!-- Action strings -->
     <string name="action__add">Ekle</string>
     <string name="action__apply">Uygula</string>
@@ -894,10 +877,6 @@
     <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">Genişletilmiş eylem satırını aday satırı ile metin klavyesi arasına yerleştirir</string>
     <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">Uygulama arayüzünün üzerine kapla</string>
     <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">Genişletilmiş eylem satırını uygulama arayüzünün üzerine bir kaplama olarak yerleştirir, sonuçta ortaya çıkan klavye arayüzü yüksekliğini etkilemez. Bu yerleşimin uygulama giriş alanının kısmen üzerine yazılmasına neden olabileceğini unutmayın</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">Titreşimi doğrudan kullan</string>
-    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name} doğrudan varsayılan donanım titreşimi ile etkileşime girer. Bu, bir titreşimin süresi ve gücü üzerinde daha fazla kontrol sağlar, ancak titreşim dokunsal geri bildirim arayüzünü kullanmak kadar pürüzsüz ve optimize olmayabilir</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">Dokunsal geri bildirim arayüzünü kullan</string>
-    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name}, tuşa basmalar için önceden tanımlanmış bir titreşim dizisini tetiklemek için dokunsal geri bildirim arayüzünü kullanır. Bu, bazı cihazlarda son derece iyi çalışabilir, ancak diğerlerinde tamamen başarısız olabilir veya çok kötü performans gösterebilir</string>
     <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">Aksan önceliklidir</string>
     <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">Uzun basıştan sonra seçilen ilk karakter her zaman birincil aksandır veya birincil aksan yoksa ipucu sembolüdür</string>
     <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">İpucu önceliklidir</string>
@@ -914,8 +893,6 @@
     <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Önerilen seçenek. Gizli mod, hedef uygulamanın ilettiği seçeneklerle veya Akıllı Çubuk\'taki gizli hızlı eylem aracılığıyla manuel olarak açılıp kapatılarak dinamik olarak etkinleştirilecek veya devre dışı bırakılacaktır.</string>
     <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Sistem ayarlarına bağlı olarak giriş olayları için dinamik olarak ses çal</string>
     <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Sistem ayarlarından bağımsız olarak giriş olayları için her zaman ses çal</string>
-    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Sistem ayarlarına bağlı olarak giriş olayları için dinamik olarak titret</string>
-    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Sistem ayarlarından bağımsız olarak giriş olayları için her zaman titret</string>
     <string name="enum__input_shift_state__unshifted" comment="Enum value label">Shift\'siz</string>
     <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Shift\'li (manuel)</string>
     <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">Shift\'li (otomatik)</string>

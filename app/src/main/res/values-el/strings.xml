@@ -81,7 +81,7 @@
     <string name="snygg__rule_selector__disabled">Απενεργοποιημένο</string>
     <string name="snygg__property_name__var_primary">Πρωτεύον χρώμα</string>
     <string name="snygg__property_name__var_secondary">Δευτερεύον χρώμα</string>
-    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Ήχος &amp; Δόνηση</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Ήχοι</string>
     <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Ηχητική ανάδραση / Ήχοι</string>
     <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Ενεργοποίηση ηχητικής ανάδρασης</string>
     <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Ένταση ήχου για ενέργειες εισαγωγής</string>
@@ -90,16 +90,6 @@
     <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Ήχοι επαναλαμβανόμενης ενέργειας πλήκτρου</string>
     <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Ήχοι χειρονομιών ολίσθησης</string>
     <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Ήχοι χειρονομιών ολίσθησης μετακίνησης</string>
-    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Απτική ανάδραση / Δόνηση</string>
-    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Ενεργοποίηση απτικής ανάδρασης</string>
-    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Διάρκεια δόνησης</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Ένταση δόνησης</string>
-    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Αυτό το χαρακτηριστικό απαιτεί υποστήριξη ελέγχου εύρους στο υλισμικό, η οποία απουσιάζει από τη συσκευή σας</string>
-    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Δόνηση πατήματος πλήκτρου</string>
-    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Δόνηση παρατεταμένου πατήματος πλήκτρου</string>
-    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Δόνηση επαναλαμβανόμενης ενέργειας πλήκτρου</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Δόνηση χειρονομιών ολίσθησης</string>
-    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Δόνηση χειρονομιών ολίσθησης μετακίνησης</string>
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">π.χ. πλήκτρα, κουμπιά, καρτέλες emoji</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">π.χ. αναδυόμενο μενού</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">π.χ. πλήκτρο διαγραφής</string>
