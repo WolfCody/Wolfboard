@@ -128,20 +128,20 @@ fun TypingScreen() = FlorisScreen {
 
         PreferenceGroup(title = stringRes(R.string.pref__spelling__title)) {
             val spellCheckerEnabled = remember { mutableStateOf(false) }
-            SpellCheckerServiceSelector(florisSpellCheckerEnabled)
+            SpellCheckerServiceSelector(spellCheckerEnabled)
             ListPreference(
                 prefs.spelling.languageMode,
                 icon = Icons.Default.Language,
                 title = stringRes(R.string.pref__spelling__language_mode__label),
                 entries = enumDisplayEntriesOf(SpellingLanguageMode::class),
-                enabledIf = { florisSpellCheckerEnabled.value },
+                enabledIf = { spellCheckerEnabled.value },
             )
             SwitchPreference(
                 prefs.spelling.useContacts,
                 icon = Icons.Default.Contacts,
                 title = stringRes(R.string.pref__spelling__use_contacts__label),
                 summary = stringRes(R.string.pref__spelling__use_contacts__summary),
-                enabledIf = { florisSpellCheckerEnabled.value },
+                enabledIf = { spellCheckerEnabled.value },
                 visibleIf = { false }, // For now
             )
             SwitchPreference(
@@ -149,7 +149,7 @@ fun TypingScreen() = FlorisScreen {
                 icon = Icons.AutoMirrored.Filled.LibraryBooks,
                 title = stringRes(R.string.pref__spelling__use_udm_entries__label),
                 summary = stringRes(R.string.pref__spelling__use_udm_entries__summary),
-                enabledIf = { florisSpellCheckerEnabled.value },
+                enabledIf = { spellCheckerEnabled.value },
                 visibleIf = { false }, // For now
             )
         }
