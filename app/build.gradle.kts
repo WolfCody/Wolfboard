@@ -213,7 +213,6 @@ dependencies {
     // androidTestImplementation(composeBom)
 
     implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.autofill)
     implementation(libs.androidx.collection.ktx)
     implementation(libs.androidx.compose.material.icons)
