@@ -170,6 +170,44 @@ android {
     }
 }
 
+
+// WolfBoard's bundled Chinese shape-based pack is intentionally reduced to the
+// Simplified Chinese Zhengma table. The full upstream SQLite source is archived
+// outside the APK assets; this task creates a compact runtime database.
+val generatedWolfBoardAssetsDir = layout.buildDirectory.dir("generated/wolfboard-assets")
+val generatedHanDatabase = generatedWolfBoardAssetsDir.map {
+    it.file("ime/languagepack/org.florisboard.hanshapebasedbasicpack/han.sqlite3")
+}
+val sourceHanDatabase = rootProject.layout.projectDirectory.file(
+    "wolfboard/reference/base-apk/han-full.sqlite3",
+)
+val pruneSimplifiedChineseHanDatabase = tasks.register<Exec>("pruneSimplifiedChineseHanDatabase") {
+    val script = rootProject.layout.projectDirectory.file("utils/prune_han_dictionary.py")
+    inputs.file(sourceHanDatabase)
+    inputs.file(script)
+    outputs.file(generatedHanDatabase)
+
+    doFirst {
+        generatedHanDatabase.get().asFile.parentFile.mkdirs()
+    }
+
+    commandLine(
+        if (System.getProperty("os.name").lowercase().contains("windows")) "python" else "python3",
+        script.asFile.absolutePath,
+        sourceHanDatabase.asFile.absolutePath,
+        generatedHanDatabase.get().asFile.absolutePath,
+        "zhengma",
+    )
+}
+
+android.sourceSets.getByName("main").assets.srcDir(generatedWolfBoardAssetsDir)
+tasks.named("preBuild").configure { dependsOn(pruneSimplifiedChineseHanDatabase) }
+tasks.configureEach {
+    if (name.matches(Regex("merge.*Assets"))) {
+        dependsOn(pruneSimplifiedChineseHanDatabase)
+    }
+}
+
 tasks.withType<Test> {
     useJUnitPlatform()
 }
