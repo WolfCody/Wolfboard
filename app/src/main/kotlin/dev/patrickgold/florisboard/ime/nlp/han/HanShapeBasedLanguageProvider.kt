@@ -19,7 +19,6 @@ package dev.patrickgold.florisboard.ime.nlp.han
 import android.content.Context
 import android.database.sqlite.SQLiteException
 import android.icu.text.BreakIterator
-import dev.patrickgold.florisboard.appContext
 import dev.patrickgold.florisboard.extensionManager
 import dev.patrickgold.florisboard.ime.core.Subtype
 import dev.patrickgold.florisboard.ime.editor.EditorContent
@@ -40,6 +39,28 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.lang.Character
+import java.util.Locale
+
+/**
+ * Returns the exclusive upper bound for all strings beginning with [prefix]
+ * in Unicode code-point order. The Han code alphabet is normally ASCII, but
+ * this also handles supplementary code points and carries across the end.
+ */
+internal fun nextCodePrefix(prefix: String): String? {
+    var end = prefix.length
+    while (end > 0) {
+        val codePoint = Character.codePointBefore(prefix, end)
+        val start = end - Character.charCount(codePoint)
+        if (codePoint in 0xD800..0xDFFF) return null
+        if (codePoint < Character.MAX_CODE_POINT) {
+            val nextCodePoint = if (codePoint == 0xD7FF) 0xE000 else codePoint + 1
+            return prefix.substring(0, start) + String(Character.toChars(nextCodePoint))
+        }
+        end = start
+    }
+    return null
+}
 
 class HanShapeBasedLanguageProvider(val context: Context) : SpellingProvider, SuggestionProvider {
     companion object {
@@ -47,13 +68,9 @@ class HanShapeBasedLanguageProvider(val context: Context) : SpellingProvider, Su
         // See `ime/core/Subtype.kt` Line 210 and 211 for the default usage
         const val ProviderId = "org.florisboard.nlp.providers.han.shape"
 
-        const val DB_PATH = "han.sqlite3";
     }
 
 
-    private val appContext by context.appContext()
-
-    private val maxFreqBySubType = mutableMapOf<String, Int>();
     private val extensionManager by context.extensionManager()
     private val subtypeManager by context.subtypeManager()
     private val allLanguagePacks: List<LanguagePackExtension>
@@ -120,22 +137,8 @@ class HanShapeBasedLanguageProvider(val context: Context) : SpellingProvider, Su
         __connectedActiveLanguagePacks = activeLanguagePacks
     }
 
-    override suspend fun preload(subtype: Subtype) = withContext(Dispatchers.IO) {
-        // Here we have the chance to preload dictionaries and prepare a neural network for a specific language.
-        // Is kept in sync with the active keyboard subtype of the user, however a new preload does not necessary mean
-        // the previous language is not needed anymore (e.g. if the user constantly switches between two subtypes)
-
-        // To read a file from the APK assets the following methods can be used:
-        // appContext.assets.open()
-        // appContext.assets.reader()
-        // appContext.assets.bufferedReader()
-        // appContext.assets.readText()
-        // To copy an APK file/dir to the file system cache (appContext.cacheDir), the following methods are available:
-        // appContext.assets.copy()
-        // appContext.assets.copyRecursively()
-
-        // The subtype we get here contains a lot of data, however we are only interested in subtype.primaryLocale and
-        // subtype.secondaryLocales.
+    override suspend fun preload(subtype: Subtype) {
+        // Active Han language packs are loaded in create(); no per-subtype work is required here.
     }
 
     override suspend fun spell(
@@ -147,15 +150,9 @@ class HanShapeBasedLanguageProvider(val context: Context) : SpellingProvider, Su
         allowPossiblyOffensive: Boolean,
         isPrivateSession: Boolean,
     ): SpellingResult {
-        return when (word.lowercase()) {
-            // Use typo for typing errors
-            "typo" -> SpellingResult.typo(arrayOf("typo1", "typo2", "typo3"))
-            // Use grammar error if the algorithm can detect this. On Android 11 and lower grammar errors are visually
-            // marked as typos due to a lack of support
-            "gerror" -> SpellingResult.grammarError(arrayOf("grammar1", "grammar2", "grammar3"))
-            // Use valid word for valid input
-            else -> SpellingResult.validWord()
-        }
+        // Zhengma is an input-method dictionary, not a spell-check dictionary.
+        // It has no word-level correction data, so do not mark arbitrary Han text as verified.
+        return SpellingResult.unspecified()
     }
 
     override suspend fun suggest(
@@ -169,39 +166,64 @@ class HanShapeBasedLanguageProvider(val context: Context) : SpellingProvider, Su
             // FIXME: hack for not able to observe extensionManager.languagePacks
             refreshLanguagePacks()
         }
-        if (content.composingText.isEmpty()) {
-            return emptyList();
+        if (content.composingText.isEmpty() || maxCandidateCount <= 0) {
+            return emptyList()
         }
-        val (languagePackItem, languagePackExtension) = getLanguagePack(subtype) ?: return emptyList();
+        val (languagePackItem, languagePackExtension) = getLanguagePack(subtype) ?: return emptyList()
         val layout: String = languagePackItem.hanShapeBasedTable
+        val codePrefix = content.composingText.lowercase(Locale.ROOT)
+        val upperBound = nextCodePrefix(codePrefix)
+        val selection = if (upperBound != null) {
+            "code >= ? AND code < ?"
+        } else {
+            // Correctness-preserving fallback for the maximum-Unicode edge case.
+            "code LIKE ? || '%'"
+        }
+        val selectionArgs = if (upperBound != null) {
+            arrayOf(codePrefix, upperBound)
+        } else {
+            arrayOf(codePrefix)
+        }
+
         try {
             val database = languagePackExtension.hanShapeBasedSQLiteDatabase
-            val cur = database.query(layout, arrayOf ( "code", "text" ), "code LIKE ? || '%'", arrayOf(content.composingText), "", "", "code ASC, weight DESC", "$maxCandidateCount");
-            cur.moveToFirst();
-            val rowCount = cur.getCount();
-            flogDebug { "Query was '${content.composingText}'" }
-            val suggestions = buildList {
-                for (n in 0 until rowCount) {
-                    val code = cur.getString(0);
-                    val word = cur.getString(1);
-                    cur.moveToNext();
-                    add(WordSuggestionCandidate(
-                        text = "$word",
-                        secondaryText = code,
-                        confidence = 0.5,
-                        isEligibleForAutoCommit = n == 0,
-                        // We set ourselves as the source provider so we can get notify events for our candidate
-                        sourceProvider = this@HanShapeBasedLanguageProvider,
-                    ))
+            flogDebug { "Query was '$codePrefix'" }
+            return withContext(Dispatchers.IO) {
+                database.query(
+                    layout,
+                    arrayOf("code", "text"),
+                    selection,
+                    selectionArgs,
+                    "",
+                    "",
+                    "code ASC, weight DESC",
+                    maxCandidateCount.toString(),
+                ).use { cursor ->
+                    buildList {
+                        if (cursor.moveToFirst()) {
+                            do {
+                                val code = cursor.getString(0)
+                                val word = cursor.getString(1)
+                                add(
+                                    WordSuggestionCandidate(
+                                        text = word,
+                                        secondaryText = code,
+                                        confidence = 0.5,
+                                        isEligibleForAutoCommit = size == 0,
+                                        sourceProvider = this@HanShapeBasedLanguageProvider,
+                                    ),
+                                )
+                            } while (cursor.moveToNext())
+                        }
+                    }
                 }
             }
-            return suggestions
         } catch (e: IllegalStateException) {
-            flogError { "Invalid layout '${layout}' not found" }
-            return emptyList();
+            flogError { "Invalid layout '$layout' not found" }
+            return emptyList()
         } catch (e: SQLiteException) {
-            flogError { "SQLiteException: layout=$layout, composing=${content.composingText}, error='${e}'" }
-            return emptyList();
+            flogError { "SQLiteException: layout=$layout, composing=$codePrefix, error='$e'" }
+            return emptyList()
         }
     }
 
