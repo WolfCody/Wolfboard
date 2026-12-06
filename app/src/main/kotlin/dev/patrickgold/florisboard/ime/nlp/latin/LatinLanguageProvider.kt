@@ -27,6 +27,8 @@ import dev.patrickgold.florisboard.ime.nlp.SuggestionProvider
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import org.florisboard.lib.android.readText
 import org.florisboard.lib.kotlin.guardedByLock
@@ -36,6 +38,15 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         // Default user ID used for all subtypes, unless otherwise specified.
         // See `ime/core/Subtype.kt` Line 210 and 211 for the default usage
         const val ProviderId = "org.florisboard.nlp.providers.latin"
+
+        // This conservative list prevents the most common profanity from being
+        // offered when the user has disabled potentially offensive suggestions.
+        // It is intentionally not presented as a comprehensive language filter.
+        val COMMON_OFFENSIVE_WORDS = setOf(
+            "asshole", "assholes", "bastard", "bastards", "bitch", "bitches",
+            "bitchy", "damn", "damned", "dammit", "cunt", "cunts", "fuck",
+            "fucked", "fucker", "fuckers", "fucking", "shit", "shits", "shitty",
+        )
     }
 
     private val appContext by context.appContext()
@@ -59,9 +70,9 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
                 val isLoaded = wordData.withLock { it.containsKey(language) }
                 if (!isLoaded) {
                     val dictionary = loadDictionary(language)
-                    wordData.withLock {
-                        if (!containsKey(language)) {
-                            this[language] = dictionary
+                    wordData.withLock { cache ->
+                        if (!cache.containsKey(language)) {
+                            cache[language] = dictionary
                         }
                     }
                 }
@@ -72,11 +83,10 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         return when (language) {
             "en" -> {
                 val rawData = appContext.assets.readText("ime/dict/data.json")
-                val serializer = kotlinx.serialization.builtins.MapSerializer(
-                    kotlinx.serialization.builtins.serializer<String>(),
-                    kotlinx.serialization.builtins.serializer<Int>(),
+                val words = Json.decodeFromString(
+                    MapSerializer(String.serializer(), Int.serializer()),
+                    rawData,
                 )
-                val words = Json.decodeFromString(serializer, rawData)
                 LatinWordDictionary(words)
             }
             "ru" -> {
@@ -171,17 +181,6 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
                 word.replaceFirstChar { it.titlecase(locale) }
             else -> word
         }
-    }
-
-    private companion object {
-        // This conservative list prevents the most common profanity from being
-        // offered when the user has disabled potentially offensive suggestions.
-        // It is intentionally not presented as a comprehensive language filter.
-        val COMMON_OFFENSIVE_WORDS = setOf(
-            "asshole", "assholes", "bastard", "bastards", "bitch", "bitches",
-            "bitchy", "damn", "damned", "dammit", "cunt", "cunts", "fuck",
-            "fucked", "fucker", "fuckers", "fucking", "shit", "shits", "shitty",
-        )
     }
 
     override suspend fun notifySuggestionAccepted(subtype: Subtype, candidate: SuggestionCandidate) {
