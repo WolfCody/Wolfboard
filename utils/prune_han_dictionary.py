@@ -82,6 +82,15 @@ def main() -> int:
             for (name,) in objects:
                 db.execute(f"DROP {object_type.upper()} {quote_identifier(name)}")
 
+        # Prefix suggestions query the table by code and order by code/weight.
+        # This composite index avoids a full-table scan and a temporary sort on
+        # every keystroke in the Zhengma input method.
+        index_name = "idx_zhengma_code_weight"
+        db.execute(
+            f"CREATE INDEX IF NOT EXISTS {quote_identifier(index_name)} "
+            f"ON {quote_identifier(args.table)} (code ASC, weight DESC)"
+        )
+
         db.commit()
         db.execute("VACUUM")
 
@@ -100,6 +109,22 @@ def main() -> int:
         ).fetchone()[0]
         if row_count <= 0:
             raise SystemExit("The retained Zhengma table is empty")
+
+        # Fail the build rather than silently packaging a database which would
+        # make the Han provider fall back to a full table scan.
+        query_plan = db.execute(
+            f"EXPLAIN QUERY PLAN "
+            f"SELECT code, text FROM {quote_identifier(args.table)} "
+            "WHERE code >= ? AND code < ? "
+            "ORDER BY code ASC, weight DESC LIMIT ?",
+            ("a", "b", 8),
+        ).fetchall()
+        plan_details = " ".join(str(row[3]) for row in query_plan)
+        if "SEARCH" not in plan_details.upper() or index_name not in plan_details:
+            raise SystemExit(
+                "Zhengma prefix query is not using the expected index: "
+                + plan_details
+            )
 
         page_count = db.execute("PRAGMA page_count").fetchone()[0]
         page_size = db.execute("PRAGMA page_size").fetchone()[0]
