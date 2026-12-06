@@ -1,6 +1,6 @@
 # WolfBoard
 
-**WolfBoard** is an Android keyboard project in active development. It is based on the open-source FlorisBoard v0.5.2 codebase and is being developed as a separate project with its own design, features, roadmap, and release process.
+**WolfBoard** is an Android keyboard project in active development, with its own design, features, roadmap, and release process.
 
 The repository is currently a development project. A stable public APK release has not been announced.
 
