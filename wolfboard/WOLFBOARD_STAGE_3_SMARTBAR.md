@@ -38,7 +38,7 @@ The candidate path rejects raw editors, non-text input classes, password variati
 
 ## Implementation
 
-- `SmartbarModePolicy.kt` holds pure state-to-mode rules without Android dependencies.
+- `SmartbarModePolicy.kt` holds pure state-to-mode rules and a testable manual-override state machine without Android dependencies.
 - `NlpManager.kt` builds the typed-word chip, filters current candidates, applies the mode policy, and tracks a manual override per editor situation.
 - `SuggestionCandidate.isCurrentWordChip` marks the active composing word without changing normal candidate behavior.
 - `CandidatesRow.kt` anchors that chip at the leading edge.
@@ -48,7 +48,7 @@ The candidate path rejects raw editors, non-text input classes, password variati
 
 ## Automated tests
 
-`SmartbarModePolicyTest.kt` covers:
+`SmartbarModePolicyTest.kt` covers 16 pure JVM cases:
 1. Composing word displays candidates.
 2. Current-word mode remains collapsed.
 3. Empty editor displays the toolbar.
@@ -61,6 +61,10 @@ The candidate path rejects raw editors, non-text input classes, password variati
 10. Inline suggestions display candidates.
 11. Disabled suggestions suppress inline mode.
 12. Selection has priority over inline suggestions.
+13. Manual choice survives keystrokes while the situation remains the same.
+14. Manual choice resets when the situation changes.
+15. Manual choice resets when a new editor field starts.
+16. An explicit reset clears the manual override.
 
 ## Device acceptance checklist
 
