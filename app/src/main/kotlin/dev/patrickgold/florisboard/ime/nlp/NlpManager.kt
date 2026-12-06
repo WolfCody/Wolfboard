@@ -28,9 +28,14 @@ import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
 import dev.patrickgold.florisboard.ime.core.Subtype
 import dev.patrickgold.florisboard.ime.editor.EditorContent
 import dev.patrickgold.florisboard.ime.editor.EditorRange
+import dev.patrickgold.florisboard.ime.editor.InputAttributes
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiSuggestionProvider
 import dev.patrickgold.florisboard.ime.nlp.han.HanShapeBasedLanguageProvider
 import dev.patrickgold.florisboard.ime.nlp.latin.LatinLanguageProvider
+import dev.patrickgold.florisboard.ime.smartbar.SmartbarModeInput
+import dev.patrickgold.florisboard.ime.smartbar.SmartbarModePolicy
+import dev.patrickgold.florisboard.ime.smartbar.SmartbarModeSituation
+import dev.patrickgold.florisboard.ime.text.key.KeyVariation
 import dev.patrickgold.florisboard.keyboardManager
 import dev.patrickgold.florisboard.lib.util.NetworkUtils
 import dev.patrickgold.florisboard.subtypeManager
@@ -72,6 +77,16 @@ class NlpManager(context: Context) {
     // lock unnecessary because values constant
     private val providersForceSuggestionOn = mutableMapOf<String, Boolean>()
 
+    private data class SmartbarModeKey(
+        val editorPackage: String?,
+        val inputType: Int,
+        val situation: SmartbarModeSituation,
+    )
+
+    private val smartbarModeGuard = Any()
+    private var lastSmartbarModeKey: SmartbarModeKey? = null
+    private var manualSharedActionsExpanded: Boolean? = null
+
     private val internalSuggestionsGuard = Mutex()
     private var internalSuggestions by Delegates.observable(SystemClock.uptimeMillis() to listOf<SuggestionCandidate>()) { _, _, _ ->
         scope.launch { assembleCandidates() }
@@ -101,6 +116,16 @@ class NlpManager(context: Context) {
         }
         prefs.emoji.suggestionEnabled.asFlow().collectLatestIn(scope) {
             assembleCandidates()
+        }
+        prefs.smartbar.sharedActionsAutoExpandCollapse.asFlow().collectLatestIn(scope) { enabled ->
+            synchronized(smartbarModeGuard) {
+                lastSmartbarModeKey = null
+                manualSharedActionsExpanded = null
+            }
+            if (enabled) assembleCandidates()
+        }
+        prefs.smartbar.enabled.asFlow().collectLatestIn(scope) { enabled ->
+            if (enabled) assembleCandidates()
         }
         subtypeManager.activeSubtypeFlow.collectLatestIn(scope) { subtype ->
             preload(subtype)
@@ -191,14 +216,51 @@ class NlpManager(context: Context) {
         }
     }
 
-    fun isSuggestionOn(): Boolean =
-        prefs.suggestion.enabled.get()
+    /**
+     * Suggestions must never inspect or expose text from password, numeric,
+     * phone, raw, autocomplete-owned, or explicitly no-suggestions fields.
+     */
+    fun isSuggestionInputAllowed(): Boolean {
+        val info = editorInstance.activeInfo
+        val attributes = info.inputAttributes
+        if (info.isRawInputEditor || attributes.type != InputAttributes.Type.TEXT) return false
+        if (attributes.variation == InputAttributes.Variation.PASSWORD ||
+            attributes.variation == InputAttributes.Variation.VISIBLE_PASSWORD ||
+            attributes.variation == InputAttributes.Variation.WEB_PASSWORD
+        ) {
+            return false
+        }
+        if (attributes.flagTextAutoComplete || attributes.flagTextNoSuggestions) return false
+        return keyboardManager.activeState.keyVariation != KeyVariation.PASSWORD
+    }
+
+    private fun wordSuggestionsEnabled(subtype: Subtype): Boolean {
+        return prefs.suggestion.enabled.get() || providerForcesSuggestionOn(subtype)
+    }
+
+    fun isSuggestionOn(): Boolean {
+        if (!isSuggestionInputAllowed()) return false
+        return prefs.suggestion.enabled.get()
+            || prefs.clipboard.suggestionEnabled.get()
             || prefs.emoji.suggestionEnabled.get()
             || providerForcesSuggestionOn(subtypeManager.activeSubtype)
+    }
 
     fun suggest(subtype: Subtype, content: EditorContent) {
         val reqTime = SystemClock.uptimeMillis()
+        if (!isSuggestionInputAllowed() || !isSuggestionOn()) {
+            clearSuggestions()
+            return
+        }
         scope.launch {
+            // Clear older completions immediately. The current-word chip remains
+            // available while the new dictionary query is being calculated.
+            internalSuggestionsGuard.withLock {
+                if (internalSuggestions.first < reqTime) {
+                    internalSuggestions = reqTime to emptyList()
+                }
+            }
+
             val emojiSuggestions = when {
                 prefs.emoji.suggestionEnabled.get() -> {
                     emojiSuggestionProvider.suggest(
@@ -212,6 +274,7 @@ class NlpManager(context: Context) {
                 else -> emptyList()
             }
             val suggestions = when {
+                !wordSuggestionsEnabled(subtype) -> emptyList()
                 emojiSuggestions.isNotEmpty() && prefs.emoji.suggestionType.get().prefix.isNotEmpty() -> {
                     emptyList()
                 }
@@ -226,7 +289,7 @@ class NlpManager(context: Context) {
                 }
             }
             internalSuggestionsGuard.withLock {
-                if (internalSuggestions.first < reqTime) {
+                if (internalSuggestions.first <= reqTime) {
                     internalSuggestions = reqTime to buildList {
                         addAll(emojiSuggestions)
                         addAll(suggestions)
@@ -277,23 +340,59 @@ class NlpManager(context: Context) {
         return runBlocking { getSuggestionProvider(subtype).getFrequencyForWord(subtype, word) }
     }
 
+    private fun createCurrentWordChip(content: EditorContent): WordSuggestionCandidate? {
+        if (!isSuggestionInputAllowed() || !wordSuggestionsEnabled(subtypeManager.activeSubtype)) {
+            return null
+        }
+        val word = content.composingText
+        if (word.isBlank() || word.any { !it.isLetter() && it != '\'' && it != '’' }) {
+            return null
+        }
+        return WordSuggestionCandidate(
+            text = word,
+            confidence = 1.0,
+            isEligibleForAutoCommit = false,
+            isEligibleForUserRemoval = false,
+            sourceProvider = null,
+            isCurrentWordChip = true,
+        )
+    }
+
     private fun assembleCandidates() {
         runBlocking {
+            val content = editorInstance.activeContent
+            val suggestionInputAllowed = isSuggestionInputAllowed()
             val candidates = if (isSuggestionOn()) {
-                val clipboardCandidates = clipboardSuggestionProvider.suggest(
-                    subtype = Subtype.DEFAULT,
-                    content = editorInstance.activeContent,
-                    maxCandidateCount = 8,
-                    allowPossiblyOffensive = !prefs.suggestion.blockPossiblyOffensive.get(),
-                    isPrivateSession = keyboardManager.activeState.isIncognitoMode,
-                )
-                val wordAndEmojiCandidates = internalSuggestionsGuard.withLock {
-                    internalSuggestions.second
+                val clipboardCandidates = if (
+                    suggestionInputAllowed &&
+                    !keyboardManager.activeState.isIncognitoMode &&
+                    prefs.clipboard.suggestionEnabled.get()
+                ) {
+                    clipboardSuggestionProvider.suggest(
+                        subtype = Subtype.DEFAULT,
+                        content = content,
+                        maxCandidateCount = 8,
+                        allowPossiblyOffensive = !prefs.suggestion.blockPossiblyOffensive.get(),
+                        isPrivateSession = false,
+                    )
+                } else {
+                    emptyList()
                 }
-                // Clipboard suggestions should not hide the active word completions.
-                (clipboardCandidates + wordAndEmojiCandidates)
-                    .distinctBy { it.text.toString() }
-                    .take(8)
+                val wordAndEmojiCandidates = internalSuggestionsGuard.withLock {
+                    internalSuggestions.second.filter { candidate ->
+                        when (candidate) {
+                            is WordSuggestionCandidate -> wordSuggestionsEnabled(subtypeManager.activeSubtype)
+                            is EmojiSuggestionCandidate -> prefs.emoji.suggestionEnabled.get()
+                            else -> true
+                        }
+                    }
+                }
+                val currentWordChip = createCurrentWordChip(content)
+                buildList {
+                    currentWordChip?.let(::add)
+                    addAll(clipboardCandidates)
+                    addAll(wordAndEmojiCandidates)
+                }.distinctBy { it.text.toString() }.take(8)
             } else {
                 emptyList()
             }
@@ -302,25 +401,78 @@ class NlpManager(context: Context) {
         }
     }
 
+    private fun resolveSmartbarModeKey(
+        candidates: List<*>,
+        inlineSuggestions: List<*>?,
+    ): Pair<SmartbarModeKey, Boolean> {
+        val info = editorInstance.activeInfo
+        val content = editorInstance.activeContent
+        val inputAllowed = isSuggestionInputAllowed()
+        val wordsEnabled = wordSuggestionsEnabled(subtypeManager.activeSubtype)
+        val suggestionsEnabled = wordsEnabled || prefs.emoji.suggestionEnabled.get()
+        val hasWordOrEmojiCandidate = candidates.any { candidate ->
+            candidate !is ClipboardSuggestionCandidate
+        }
+        val input = SmartbarModeInput(
+            hasSelection = content.selection.isSelectionMode,
+            supportsSuggestions = inputAllowed,
+            suggestionsEnabled = suggestionsEnabled,
+            hasComposingWord = inputAllowed && (
+                (content.composingText.isNotBlank() && wordsEnabled) || hasWordOrEmojiCandidate
+            ),
+            hasClipboardSuggestion = inputAllowed &&
+                !keyboardManager.activeState.isIncognitoMode &&
+                candidates.any { it is ClipboardSuggestionCandidate },
+            hasInlineSuggestions = inputAllowed && suggestionsEnabled && !inlineSuggestions.isNullOrEmpty(),
+        )
+        val situation = SmartbarModePolicy.resolve(input)
+        val key = SmartbarModeKey(
+            editorPackage = info.packageName,
+            inputType = info.inputAttributes.raw,
+            situation = situation,
+        )
+        return key to SmartbarModePolicy.shouldExpand(situation)
+    }
+
+    private fun applySharedActionsExpanded(expanded: Boolean) {
+        scope.launch {
+            if (prefs.smartbar.sharedActionsExpanded.get() != expanded) {
+                prefs.smartbar.sharedActionsExpandWithAnimation.set(false)
+                prefs.smartbar.sharedActionsExpanded.set(expanded)
+                prefs.smartbar.sharedActionsExpandWithAnimation.set(true)
+            }
+        }
+    }
+
+    fun setSharedActionsExpandedManually(expanded: Boolean) {
+        val (key, _) = resolveSmartbarModeKey(
+            candidates = activeCandidatesFlow.value,
+            inlineSuggestions = NlpInlineAutofill.suggestions.value,
+        )
+        synchronized(smartbarModeGuard) {
+            if (lastSmartbarModeKey != key) {
+                lastSmartbarModeKey = key
+                manualSharedActionsExpanded = null
+            }
+            manualSharedActionsExpanded = expanded
+        }
+        applySharedActionsExpanded(expanded)
+    }
+
     fun autoExpandCollapseSmartbarActions(list1: List<*>?, list2: List<*>?) {
-        if (!prefs.smartbar.enabled.get()) {// || !prefs.smartbar.sharedActionsAutoExpandCollapse.get()) {
+        if (!prefs.smartbar.enabled.get() || !prefs.smartbar.sharedActionsAutoExpandCollapse.get()) {
             return
         }
-        // TODO: this is a mess and needs to be cleaned up in v0.5 with the NLP development
-        /*if (keyboardManager.inputEventDispatcher.isRepeatableCodeLastDown()
-            && !keyboardManager.inputEventDispatcher.isPressed(KeyCode.DELETE)
-            && !keyboardManager.inputEventDispatcher.isPressed(KeyCode.FORWARD_DELETE)
-            || keyboardManager.activeState.isActionsOverflowVisible
-        ) {
-            return // We do not auto switch if a repeatable action key was last pressed or if the actions overflow
-                   // menu is visible to prevent annoying UI changes
-        }*/
-        val isSelection = editorInstance.activeContent.selection.isSelectionMode
-        val isExpanded = list1.isNullOrEmpty() && list2.isNullOrEmpty() || isSelection
-        scope.launch {
-            prefs.smartbar.sharedActionsExpandWithAnimation.set(false)
-            prefs.smartbar.sharedActionsExpanded.set(isExpanded)
+        val candidates = list1 ?: activeCandidatesFlow.value
+        val (key, defaultExpanded) = resolveSmartbarModeKey(candidates, list2)
+        val targetExpanded = synchronized(smartbarModeGuard) {
+            if (lastSmartbarModeKey != key) {
+                lastSmartbarModeKey = key
+                manualSharedActionsExpanded = null
+            }
+            manualSharedActionsExpanded ?: defaultExpanded
         }
+        applySharedActionsExpanded(targetExpanded)
     }
 
     fun addToDebugOverlay(word: String, info: SpellingResult) {
