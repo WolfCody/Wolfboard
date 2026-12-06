@@ -308,7 +308,7 @@ internal fun HellWolfHomeContent(
             )
         }
 
-        WolfPetCompanion()
+        WolfPetCompanion(auraPulse = framePulse)
 
         Text(
             text = "SETTINGS // SELECT MODULE",
@@ -546,20 +546,19 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawHudFrame(
         close()
     }
     drawPath(path, fillColor)
-    drawPath(
-        path,
-        color.copy(alpha = color.alpha * (0.62f + pulse.coerceIn(0f, 1f) * 0.38f)),
-        style = Stroke(width = strokeWidth, cap = StrokeCap.Square),
+    val pulseColor = color.copy(
+        alpha = color.alpha * (0.62f + pulse.coerceIn(0f, 1f) * 0.38f),
     )
+    drawPath(path, pulseColor, style = Stroke(width = strokeWidth, cap = StrokeCap.Square))
 
     val tick = 7.dp.toPx()
     val tickWidth = strokeWidth * 1.8f
-    drawLine(color, androidx.compose.ui.geometry.Offset(right - tick, top + strokeWidth),
-        androidx.compose.ui.geometry.Offset(right - strokeWidth, top + strokeWidth), tickWidth)
-    drawLine(color, androidx.compose.ui.geometry.Offset(right - strokeWidth, top + strokeWidth),
-        androidx.compose.ui.geometry.Offset(right - strokeWidth, top + tick), tickWidth)
-    drawLine(color, androidx.compose.ui.geometry.Offset(left + strokeWidth, bottom - strokeWidth),
-        androidx.compose.ui.geometry.Offset(left + tick, bottom - strokeWidth), tickWidth)
-    drawLine(color, androidx.compose.ui.geometry.Offset(left + strokeWidth, bottom - strokeWidth),
-        androidx.compose.ui.geometry.Offset(left + strokeWidth, bottom - tick), tickWidth)
+    drawLine(pulseColor, Offset(right - tick, top + strokeWidth),
+        Offset(right - strokeWidth, top + strokeWidth), tickWidth)
+    drawLine(pulseColor, Offset(right - strokeWidth, top + strokeWidth),
+        Offset(right - strokeWidth, top + tick), tickWidth)
+    drawLine(pulseColor, Offset(left + strokeWidth, bottom - strokeWidth),
+        Offset(left + tick, bottom - strokeWidth), tickWidth)
+    drawLine(pulseColor, Offset(left + strokeWidth, bottom - strokeWidth),
+        Offset(left + strokeWidth, bottom - tick), tickWidth)
 }
