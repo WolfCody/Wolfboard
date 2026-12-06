@@ -27,8 +27,6 @@ import dev.patrickgold.florisboard.ime.nlp.SuggestionProvider
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.builtins.MapSerializer
-import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import org.florisboard.lib.android.readText
 import org.florisboard.lib.kotlin.guardedByLock
@@ -42,8 +40,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
 
     private val appContext by context.appContext()
 
-    private val wordData = guardedByLock { mutableMapOf<String, Int>() }
-    private val wordDataSerializer = MapSerializer(String.serializer(), Int.serializer())
+    private val wordData = guardedByLock { mutableMapOf<String, LatinWordDictionary>() }
 
     override val providerId = ProviderId
 
@@ -52,29 +49,49 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
     }
 
     override suspend fun preload(subtype: Subtype) = withContext(Dispatchers.IO) {
-        // Here we have the chance to preload dictionaries and prepare a neural network for a specific language.
-        // Is kept in sync with the active keyboard subtype of the user, however a new preload does not necessary mean
-        // the previous language is not needed anymore (e.g. if the user constantly switches between two subtypes)
-
-        // To read a file from the APK assets the following methods can be used:
-        // appContext.assets.open()
-        // appContext.assets.reader()
-        // appContext.assets.bufferedReader()
-        // appContext.assets.readText()
-        // To copy an APK file/dir to the file system cache (appContext.cacheDir), the following methods are available:
-        // appContext.assets.copy()
-        // appContext.assets.copyRecursively()
-
-        // The subtype we get here contains a lot of data, however we are only interested in subtype.primaryLocale and
-        // subtype.secondaryLocales.
-
-        wordData.withLock { wordData ->
-            if (wordData.isEmpty()) {
-                // Here we use readText() because the test dictionary is a json dictionary
-                val rawData = appContext.assets.readText("ime/dict/data.json")
-                val jsonData = Json.decodeFromString(wordDataSerializer, rawData)
-                wordData.putAll(jsonData)
+        // Load only dictionaries relevant to this keyboard subtype. The built-in
+        // English and Russian dictionaries are bundled with WolfBoard.
+        subtype.locales()
+            .map { it.language.lowercase() }
+            .distinct()
+            .filter { it == "en" || it == "ru" }
+            .forEach { language ->
+                val isLoaded = wordData.withLock { it.containsKey(language) }
+                if (!isLoaded) {
+                    val dictionary = loadDictionary(language)
+                    wordData.withLock {
+                        if (!containsKey(language)) {
+                            this[language] = dictionary
+                        }
+                    }
+                }
             }
+    }
+
+    private fun loadDictionary(language: String): LatinWordDictionary {
+        return when (language) {
+            "en" -> {
+                val rawData = appContext.assets.readText("ime/dict/data.json")
+                val serializer = kotlinx.serialization.builtins.MapSerializer(
+                    kotlinx.serialization.builtins.serializer<String>(),
+                    kotlinx.serialization.builtins.serializer<Int>(),
+                )
+                val words = Json.decodeFromString(serializer, rawData)
+                LatinWordDictionary(words)
+            }
+            "ru" -> {
+                val rawData = appContext.assets.readText("ime/dict/ru.tsv")
+                val words = rawData.lineSequence()
+                    .mapNotNull { line ->
+                        val columns = line.split('\t')
+                        val word = columns.getOrNull(0)?.trim()?.lowercase().orEmpty()
+                        val frequency = columns.getOrNull(1)?.toIntOrNull()
+                        if (word.isBlank() || frequency == null) null else word to frequency
+                    }
+                    .toMap()
+                LatinWordDictionary(words)
+            }
+            else -> LatinWordDictionary(emptyMap())
         }
     }
 
@@ -105,21 +122,66 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         allowPossiblyOffensive: Boolean,
         isPrivateSession: Boolean,
     ): List<SuggestionCandidate> {
-        return emptyList()
-        /*val word = content.composingText.ifBlank { "next" }
-        val suggestions = buildList {
-            for (n in 0 until maxCandidateCount) {
-                add(WordSuggestionCandidate(
-                    text = "$word$n",
-                    secondaryText = if (n % 2 == 1) "secondary" else null,
-                    confidence = 0.5,
-                    isEligibleForAutoCommit = false,//n == 0 && word.startsWith("auto"),
-                    // We set ourselves as the source provider so we can get notify events for our candidate
-                    sourceProvider = this@LatinLanguageProvider,
-                ))
+        if (maxCandidateCount <= 0) return emptyList()
+
+        val composingText = content.composingText
+        if (composingText.isBlank() || composingText.any {
+                !it.isLetter() && it != '\'' && it != '’'
+            }
+        ) {
+            return emptyList()
+        }
+
+        val prefix = composingText.lowercase(subtype.primaryLocale.base)
+        val dictionaries = subtype.locales().mapNotNull { locale ->
+            wordData.withLock { it[locale.language.lowercase()] }
+        }
+        if (dictionaries.isEmpty()) return emptyList()
+
+        val matches = linkedMapOf<String, Int>()
+        for (dictionary in dictionaries) {
+            for ((word, frequency) in dictionary.suggest(prefix, maxCandidateCount * 8)) {
+                if (!allowPossiblyOffensive && word in COMMON_OFFENSIVE_WORDS) continue
+                matches[word] = maxOf(matches[word] ?: Int.MIN_VALUE, frequency)
             }
         }
-        return suggestions*/
+
+        return matches.entries
+            .sortedWith(
+                compareByDescending<Map.Entry<String, Int>> { it.value }
+                    .thenBy { it.key.length }
+                    .thenBy { it.key },
+            )
+            .take(maxCandidateCount)
+            .map { (word, frequency) ->
+                WordSuggestionCandidate(
+                    text = applyInputCase(word, composingText, subtype.primaryLocale.base),
+                    confidence = (frequency / 255.0).coerceIn(0.0, 1.0),
+                    isEligibleForAutoCommit = false,
+                    sourceProvider = this,
+                )
+            }
+    }
+
+    private fun applyInputCase(word: String, input: String, locale: java.util.Locale): String {
+        return when {
+            input.isNotEmpty() && input.all { !it.isLetter() || it.isUpperCase() } ->
+                word.uppercase(locale)
+            input.firstOrNull()?.isUpperCase() == true ->
+                word.replaceFirstChar { it.titlecase(locale) }
+            else -> word
+        }
+    }
+
+    private companion object {
+        // This conservative list prevents the most common profanity from being
+        // offered when the user has disabled potentially offensive suggestions.
+        // It is intentionally not presented as a comprehensive language filter.
+        val COMMON_OFFENSIVE_WORDS = setOf(
+            "asshole", "assholes", "bastard", "bastards", "bitch", "bitches",
+            "bitchy", "damn", "damned", "dammit", "cunt", "cunts", "fuck",
+            "fucked", "fucker", "fuckers", "fucking", "shit", "shits", "shitty",
+        )
     }
 
     override suspend fun notifySuggestionAccepted(subtype: Subtype, candidate: SuggestionCandidate) {
@@ -137,11 +199,15 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
     }
 
     override suspend fun getListOfWords(subtype: Subtype): List<String> {
-        return wordData.withLock { it.keys.toList() }
+        return subtype.locales().flatMap { locale ->
+            wordData.withLock { it[locale.language.lowercase()]?.words.orEmpty() }
+        }.distinct()
     }
 
     override suspend fun getFrequencyForWord(subtype: Subtype, word: String): Double {
-        return wordData.withLock { it.getOrDefault(word, 0) / 255.0 }
+        return subtype.locales().maxOfOrNull { locale ->
+            wordData.withLock { it[locale.language.lowercase()]?.frequency(word.lowercase()) ?: 0 } / 255.0
+        } ?: 0.0
     }
 
     override suspend fun destroy() {
