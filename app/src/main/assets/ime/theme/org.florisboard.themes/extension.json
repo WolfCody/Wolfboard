@@ -3,7 +3,7 @@
   "meta": {
     "id": "org.florisboard.themes",
     "version": "0.2.0",
-    "title": "FlorisBoard default themes",
+    "title": "WolfBoard themes",
     "description": "Default themes (both day and night) for the keyboard UI",
     "maintainers": [ "patrickgold <patrick@patrickgold.dev>", "lm41 <lm41@lm41.xyz>" ],
     "license": "apache-2.0"
@@ -36,37 +36,37 @@
     },
     {
       "id": "floris_day",
-      "label": "Floris Day",
+      "label": "Classic Light",
       "authors": [ "patrickgold" ],
       "isNight": false
     },
     {
       "id": "floris_day_borderless",
-      "label": "Floris Day (Borderless)",
+      "label": "Classic Light (Borderless)",
       "authors": [ "patrickgold" ],
       "isNight": false
     },
     {
       "id": "floris_night",
-      "label": "Floris Night",
+      "label": "Classic Dark",
       "authors": [ "patrickgold" ],
       "isNight": true
     },
     {
       "id": "floris_night_borderless",
-      "label": "Floris Night (Borderless)",
+      "label": "Classic Dark (Borderless)",
       "authors": [ "patrickgold" ],
       "isNight": true
     },
     {
       "id": "floris_pure_night",
-      "label": "Floris Pure Night",
+      "label": "Pure Dark",
       "authors": [ "serebit" ],
       "isNight": true
     },
     {
       "id": "floris_pure_night_borderless",
-      "label": "Floris Pure Night (Borderless)",
+      "label": "Pure Dark (Borderless)",
       "authors": [ "serebit" ],
       "isNight": true
     }

@@ -17,6 +17,12 @@
 package dev.patrickgold.florisboard.ime.smartbar.quickaction
 
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.Text
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -34,7 +40,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import dev.patrickgold.compose.tooltip.PlainTooltip
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.ime.keyboard.ComputingEvaluator
 import dev.patrickgold.florisboard.ime.keyboard.computeImageVector
@@ -52,6 +57,7 @@ enum class QuickActionBarType {
     EDITOR_TILE;
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QuickActionButton(
     action: QuickAction,
@@ -87,7 +93,12 @@ fun QuickActionButton(
         }
     }
 
-    PlainTooltip(action.computeTooltip(evaluator), enabled = type == QuickActionBarType.INTERACTIVE_BUTTON) {
+    TooltipBox(
+        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+        tooltip = { PlainTooltip { Text(action.computeTooltip(evaluator)) } },
+        state = rememberTooltipState(),
+        enableUserInput = type == QuickActionBarType.INTERACTIVE_BUTTON,
+    ) {
         SnyggBox(
             elementName = elementName,
             attributes = attributes,
