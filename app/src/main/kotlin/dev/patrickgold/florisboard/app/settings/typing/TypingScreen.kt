@@ -103,14 +103,13 @@ fun TypingScreen() = FlorisScreen {
                     Column(modifier = Modifier.padding(8.dp)) {
                         Text(
                             text = """
-                                Auto-space after punctuation is an experimental feature which may break or behave
-                                unexpectedly. If you want, please give feedback about it in below linked feedback
-                                thread. This helps a lot in improving this feature. Thanks!
+                                Auto-space after punctuation is experimental and may behave unexpectedly.
+                                Please share feedback or report problems through WolfBoard's issue tracker.
                             """.trimIndent().replace('\n', ' '),
                         )
                         FlorisHyperlinkText(
-                            text = "Feedback thread (GitHub)",
-                            url = "https://github.com/florisboard/florisboard/discussions/1935",
+                            text = "WolfBoard feedback and bug reports (GitHub Issues)",
+                            url = "https://github.com/WolfCody/Wolfboard/issues",
                         )
                     }
                 }
@@ -128,7 +127,7 @@ fun TypingScreen() = FlorisScreen {
         }
 
         PreferenceGroup(title = stringRes(R.string.pref__spelling__title)) {
-            val florisSpellCheckerEnabled = remember { mutableStateOf(false) }
+            val spellCheckerEnabled = remember { mutableStateOf(false) }
             SpellCheckerServiceSelector(florisSpellCheckerEnabled)
             ListPreference(
                 prefs.spelling.languageMode,
