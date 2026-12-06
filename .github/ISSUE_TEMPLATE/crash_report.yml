@@ -1,51 +1,40 @@
-name: 💥 Crash report
-description: Create a report with a generated crash log attached to help FlorisBoard improve
+name: "💥 WolfBoard crash report"
+description: Report a WolfBoard crash with a redacted diagnostic log
 labels:
-  - "bug"
+  - bug
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for your help in making FlorisBoard better!
-        Guide to a good crash-report:
-        • Please search existing bug/crash reports to avoid creating duplicates.
-        • Give your crash report a good name (no generics like "Error" or "Crash"), so others can easily identify the topic of your issue.
-        • Describe what you were doing what could've led to the crash and whether the crash is random or reproducible.
+        Thank you for reporting the crash. Diagnostic logs may contain information about your device or activity. Review and redact them before posting; never include passwords, private messages, tokens, or other sensitive content.
   - type: textarea
-    id: description
+    id: summary
     attributes:
-      label: Short description
-      description: Describe the bug in a short but concise way.
+      label: What were you doing when the crash happened?
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
       label: Steps to reproduce
-      value: |
-        1. Go to '…'
-        2. Click on '…'
-        3. Scroll down to '…'
-        4. See crash
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: WolfBoard version or commit
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device model and Android version
     validations:
       required: true
   - type: textarea
     id: crashlog
     attributes:
-      label: Crash log
-      description: Paste the generated crash log below
+      label: Redacted crash log
+      description: Paste only the relevant, reviewed log output.
     validations:
       required: true
-  - type: checkboxes
-    id: checklist
-    attributes:
-      label: "Checklist"
-      options:
-        - label: "I made sure that there are *no existing issues* - [open](https://github.com/florisboard/florisboard/issues) or [closed](https://github.com/florisboard/florisboard/issues?q=is%3Aissue+is%3Aclosed) - which I could contribute my information to."
-          required: true
-        - label: "I have read and understood the [contribution guidelines](https://github.com/florisboard/florisboard/blob/main/CONTRIBUTING.md)."
-          required: true
-        - label: "I have read and understood the [AI policy](https://github.com/florisboard/florisboard/blob/main/AI_POLICY.md)."
-          required: true
-        - label: "I have taken the time to fill in all the required details. I understand that the crash report will be dismissed otherwise."
-          required: true

@@ -1,78 +1,60 @@
-name: 🐛 Bug Report
-description: Create a report to help FlorisBoard improve
+name: "🐛 WolfBoard bug report"
+description: Report a reproducible problem in WolfBoard
 labels:
-  - "bug"
+  - bug
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for your help in making FlorisBoard better!
-        Guide to a good bug-report:
-        • Please search existing bug/crash reports reports to avoid creating duplicates.
-        • Give your bug report a good name (no generics like "Error" or "Crash"), so others can easily identify the topic of your issue.
-        • Describe the bug in a short but concise way.
-        • If you have a screenshot or screen recording of the bug, link them at the end of this issue.
-        • Also make sure to fill out the environment information. This info is valuable when trying to fix your described bug.
+        Thank you for helping improve WolfBoard.
+        Please remove passwords, personal messages, access tokens, and other sensitive information from logs or screenshots.
   - type: textarea
-    id: description
+    id: summary
     attributes:
-      label: Short description
-      description: Describe the bug in a short but concise way.
+      label: What happened?
+      description: Describe the problem clearly.
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
       label: Steps to reproduce
-      value: |
-        1. Go to '…'
-        2. Click on '…'
-        3. Scroll down to '…'
-        4. See error
+      placeholder: |
+        1. Open …
+        2. Enable …
+        3. Type …
+        4. Observe …
     validations:
       required: true
   - type: input
-    id: florisversion
+    id: version
     attributes:
-      label: FlorisBoard Version
-      placeholder: e.g. 0.X.X
-    validations:
-      required: true
-  - type: dropdown
-    id: installsource
-    attributes:
-      label: Install Source
-      options:
-        - Google PlayStore
-        - F-Droid (F-Droid Main)
-        - F-Droid (IzzyOnDroid)
-        - GitHub
+      label: WolfBoard version or commit
+      placeholder: e.g. development commit ec77730
     validations:
       required: true
   - type: input
     id: device
     attributes:
-      label: Device
-      placeholder: e.g. OnePlus 7T
+      label: Device model
     validations:
       required: true
   - type: input
-    id: androidversion
+    id: android
     attributes:
-      label: Android
-      placeholder: e.g. 10, Stock
+      label: Android version
     validations:
       required: true
-  - type: checkboxes
-    id: checklist
+  - type: textarea
+    id: expected
     attributes:
-      label: "Checklist"
-      options:
-        - label: "I made sure that there are *no existing issues* - [open](https://github.com/florisboard/florisboard/issues) or [closed](https://github.com/florisboard/florisboard/issues?q=is%3Aissue+is%3Aclosed) - which I could contribute my information to."
-          required: true
-        - label: "I have read and understood the [contribution guidelines](https://github.com/florisboard/florisboard/blob/main/CONTRIBUTING.md)."
-          required: true
-        - label: "I have read and understood the [AI policy](https://github.com/florisboard/florisboard/blob/main/AI_POLICY.md)."
-          required: true
-        - label: "I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise."
-          required: true
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs (redacted)
+      description: Remove personal data and secrets before posting.
+    validations:
+      required: false
