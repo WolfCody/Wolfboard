@@ -68,7 +68,7 @@ No application ID change, database migration, extension format change, user pref
 
 ## Follow-up — first WolfBoard-owned namespace boundary (2026-12-06)
 
-The incremental namespace migration begins with the code authored specifically for WolfBoard. PR #17 moves the in-app wolf companion, paw-sound bank, and bundled Latin dictionary index/correction model into:
+The incremental namespace migration begins with the code authored specifically for WolfBoard. This change moves the in-app wolf companion, paw-sound bank, and bundled Latin dictionary index/correction model into:
 
 `dev.patrickgold.dzekiwolf.*`
 
