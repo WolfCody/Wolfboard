@@ -140,7 +140,7 @@ private class WolfPetView(context: Context) : View(context) {
     private var lastFrameNanos = 0L
     private var frameLoopRunning = false
 
-    private val frameCallback = Choreographer.FrameCallback { frameTimeNanos ->
+    private val frameCallback: Choreographer.FrameCallback = Choreographer.FrameCallback { frameTimeNanos ->
         if (!frameLoopRunning || !isAttachedToWindow || windowVisibility != VISIBLE) {
             stopFrameLoop()
         } else {
