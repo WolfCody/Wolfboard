@@ -97,6 +97,14 @@ interface SuggestionCandidate {
      * callbacks.
      */
     val sourceProvider: SuggestionProvider?
+
+    /**
+     * True only for the non-destructive chip representing the exact word
+     * currently being composed. It is rendered first and anchored to the row's
+     * leading edge instead of being treated as an ordinary completion.
+     */
+    val isCurrentWordChip: Boolean
+        get() = false
 }
 
 /**
@@ -111,6 +119,7 @@ data class WordSuggestionCandidate(
     override val isEligibleForAutoCommit: Boolean = false,
     override val isEligibleForUserRemoval: Boolean = true,
     override val sourceProvider: SuggestionProvider? = null,
+    override val isCurrentWordChip: Boolean = false,
 ) : SuggestionCandidate {
     override val icon: ImageVector? = null
 }
