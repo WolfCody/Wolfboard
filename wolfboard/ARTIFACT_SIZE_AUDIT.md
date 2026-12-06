@@ -39,7 +39,7 @@ Removing this test-only module:
 - Emoji locale data: consumed by the emoji suggestion UI and kept.
 - Localized Android string resources: used by the settings UI.
 - `baseline-prof.txt` and ProfileInstaller: performance assets, not dead debug logs.
-- The separate `benchmark/` directory is not included in the APK. Its module is currently disabled in `settings.gradle.kts`; it is not responsible for APK size.
+- The standalone `benchmark/` module and directory were removed in PR #20; they were not APK inputs. The leftover app-level `benchmark` build type was unused after that removal and is removed by the follow-up cleanup. Neither change removes runtime keyboard code or assets, and neither should be counted as an APK-size reduction.
 - Files under `wolfboard/reference/` are outside the Android asset source set and are not packaged into the APK.
 
 ## Next measurement
