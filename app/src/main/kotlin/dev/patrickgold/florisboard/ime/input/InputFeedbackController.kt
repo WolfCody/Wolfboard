@@ -21,6 +21,7 @@ import android.media.AudioManager
 import android.provider.Settings
 import androidx.compose.runtime.staticCompositionLocalOf
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
+import dev.patrickgold.dzekiwolf.ime.input.PawSoundBank
 import dev.patrickgold.florisboard.ime.keyboard.KeyData
 import dev.patrickgold.florisboard.ime.text.key.KeyCode
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData

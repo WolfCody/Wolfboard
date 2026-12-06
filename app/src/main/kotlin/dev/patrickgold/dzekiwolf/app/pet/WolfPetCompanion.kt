@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package dev.patrickgold.florisboard.app.pet
+package dev.patrickgold.dzekiwolf.app.pet
 
 import android.content.Context
 import android.graphics.Bitmap
