@@ -147,6 +147,12 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             return SpellingResult.validWord()
         }
 
+        // The bundled Russian list is intentionally small (1,964 entries). Until
+        // it is expanded, do not mark every unlisted Russian word as a typo.
+        if (subtype.primaryLocale.language.equals("ru", ignoreCase = true)) {
+            return SpellingResult.unspecified()
+        }
+
         if (maxSuggestionCount <= 0) {
             return SpellingResult.typo(emptyArray())
         }

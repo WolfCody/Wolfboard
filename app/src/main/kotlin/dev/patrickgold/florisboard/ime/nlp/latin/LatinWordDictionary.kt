@@ -17,7 +17,6 @@
 package dev.patrickgold.florisboard.ime.nlp.latin
 
 import java.util.Locale
-import kotlin.math.abs
 
 /**
  * A correction produced by the bundled dictionary. Distance is used before
@@ -128,10 +127,6 @@ internal class LatinWordDictionary(words: Map<String, Int>) {
 
     private fun optimalStringAlignmentDistance(left: String, right: String): Int {
         if (left == right) return 0
-        if (abs(left.length - right.length) > maxOf(left.length, right.length)) {
-            return maxOf(left.length, right.length)
-        }
-
         var previousPrevious = IntArray(right.length + 1)
         var previous = IntArray(right.length + 1) { it }
 
