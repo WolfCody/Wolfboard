@@ -350,7 +350,14 @@ private fun TextKeyButton(
             SnyggText(
                 modifier = Modifier
                     .wrapContentSize()
-                    .align(if (isTelPadKey) BiasAlignment(-0.5f, 0f) else Alignment.Center),
+                    .align(
+                        when {
+                            isTelPadKey -> BiasAlignment(-0.5f, 0f)
+                            // WolfBoard: leave room for the hint centered above the letter
+                            key.hintedLabel != null -> BiasAlignment(0f, 0.4f)
+                            else -> Alignment.Center
+                        }
+                    ),
                 text = customLabel,
             )
         }
@@ -361,7 +368,7 @@ private fun TextKeyButton(
                 selector = selector,
                 modifier = Modifier
                     .wrapContentSize()
-                    .align(if (isTelPadKey) BiasAlignment(0.5f, 0f) else Alignment.TopEnd),
+                    .align(if (isTelPadKey) BiasAlignment(0.5f, 0f) else Alignment.TopCenter),
                 text = hintedLabel,
             )
         }

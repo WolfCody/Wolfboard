@@ -1,86 +1,68 @@
-# WolfBoard roadmap
+# Roadmap
 
-WolfBoard is developed in focused stages. This roadmap describes the intended project direction; planned items are not promises of a release date.
+This feature roadmap intents to provide transparency to what is planned to be added to FlorisBoard in the foreseeable future. Note that there are no ETAs for any version milestones down below, experience has shown these won't hold anyway.
 
-## Status at a glance
+Each major milestone has associated alpha/beta releases, so if you are interested in previewing features quicker, keep an eye out! Each major 0.x release has also patch releases after the initial major release, which will be published on both the stable and preview tracks.
 
-| Stage | Focus | Status |
-| --- | --- | --- |
-| 1 — LOOK | Theme, key appearance, hints, one-handed panel | Implemented; static review complete |
-| 2 — FEEL | Sound, haptics, popups, input responsiveness | Next |
-| 3 — SMARTBAR | Typing candidates and quick actions | Planned |
-| 4 — TRANSLATOR | Manually triggered text translation | Planned |
-| 5 — BRAND & RELEASE | App identity, signing, CI, release packaging | Planned |
+## 0.5 (currently in development)
 
-> **Validation note:** Stage 1 has been statically reviewed, but a successful Gradle build and real-device validation have not yet been confirmed for this revision. A stage must not be described as release-ready until its build and device checks pass.
+> [!NOTE]
+> The milestone 0.5 was split, thus the word suggestions now come with version 0.6. The old version 0.6 has been moved down and is now 0.7. The time it takes to implement word suggestions will not change, but we can now release the new theme editor earlier, which would otherwise lie dormant.
 
-## Stage 1 — LOOK
+- [x] Theme rework part II / Snygg v2
+  - [x] See https://github.com/florisboard/florisboard/pull/2855
+  - [x] Spaces in URI bug (See https://github.com/florisboard/florisboard/issues/2898)
+  - [x] Re-add time based theme switching (See https://github.com/florisboard/florisboard/pull/2977)
+- [x] Add support for any remaining new features introduced with Android 13 / 14
+- [x] Raise minimum required Android version from Android 7 (SDK level 24) to Android 8 (SDK level 26)
 
-**Goal:** establish the WolfBoard visual identity while preserving the underlying keyboard behavior.
+## 0.6
 
-- [x] Add the Wolf Red theme with an AMOLED-black background and red accents.
-- [x] Introduce capsule-style key surfaces, outlines, and pressed states.
-- [x] Improve the visibility and spacing of digit and punctuation hints.
-- [x] Refine the one-handed panel with a slimmer, dark-gray appearance.
-- [x] Set the long-press default to 200 ms.
-- [x] Disable haptic feedback by default.
-- [x] Keep the original red theme variants available.
-- [x] Perform static stylesheet and configuration checks.
-- [ ] Build the debug APK successfully.
-- [ ] Verify keyboard behavior and layout on a physical Android device.
+- [ ] Implement predictive text support / spell checking
+- [ ] Add new extension type: Language Pack
+    - Basically groups all locale-relevant data (predictive base model, emoji suggestion data, ...)
+      in a dynamically importable extension file
+- [ ] Proper physical keyboard support (See https://github.com/florisboard/florisboard/issues/1972)
+- [ ] Rework cache manager (See https://github.com/florisboard/florisboard/issues/2870)
 
-Implementation details and the device checklist are in [WOLFBOARD_STAGE_1_LOOK.md](wolfboard/WOLFBOARD_STAGE_1_LOOK.md).
+## k3lp
 
-## Stage 2 — FEEL
+> [!NOTE]
+> The development of k3lp is not tied to a florisboard version and takes place on [codeberg.org](https://codeberg.org/k3lp/k3lp) simultaneously.
 
-**Goal:** make key interaction feel responsive and consistent.
+- [ ] New keyboard layout engine + file syntax based on the upcoming Unicode Keyboard v3 standard
+- [ ] Add Tablet mode / Optimizations for landscape input based on new keyboard layout engine
 
-- [ ] Integrate the available paw-style key sounds through a managed audio playback component.
-- [ ] Respect the user's audio-feedback preference and configured volume.
-- [ ] Remove vibration behavior and its permission rather than relying only on a disabled default.
-- [ ] Improve long-press popup information and alternative-key visibility.
-- [ ] Review touch timing, key spacing, and gesture thresholds.
-- [ ] Test audio loading, fallback behavior, and cleanup on service shutdown.
-- [ ] Validate that no vibration occurs during normal typing or special-key actions.
+## 0.7+
 
-## Stage 3 — SMARTBAR
+> [!NOTE]
+> From 0.6 onwards we plan to have more stable 0.X releases but with at most one large feature per release, thus having a much quicker iteration of new features on the stable track, which is a benefit for everyone involved.
 
-**Goal:** make the smartbar useful in both typing and editing states.
+- [ ] Add floating keyboard mode
+- [ ] New text processing logic
+- [ ] Complete rework of the Emoji panel
+  - [ ] Emoji search
+  - [ ] Fully scrollable emoji list (soft category borders)
+  - [ ] Side scrollable emoji list (swipe for next category)
+  - [ ] More granular theming options
+  - [ ] Layout customization (e.g. placement of category buttons)
+  - [ ] Maybe: consider upgrading to emoji2 for better unified system-wide emoji styles
+- [ ] Reimplementation of glide typing with the new layout engine and predictive text core
+- [ ] Prepare FlorisBoard repository and app store presence for public beta release on Google Play (will go live with stable 0.7)
+- [ ] Rework branding images and texts of FlorisBoard for the app stores
+- [ ] Focus on stability and experience improvements of the app and keyboard
+- [ ] Add support for new features introduced with Android 15 / 16
 
-- [ ] Show the candidate row while text is being entered.
-- [ ] Restore quick-edit actions when the editor is empty or the user is not actively typing.
-- [ ] Avoid blank candidate areas and unnecessary layout flicker.
-- [ ] Preserve the existing animation and respect the relevant user preferences.
+## Backlog / Planned (unassigned)
 
-## Stage 4 — TRANSLATOR
+**Features that MAY be added (even in versions mentioned above) or dismissed**
 
-**Goal:** provide a clear, manually controlled translation action from the keyboard.
-
-- [ ] Add a translation action to the smartbar.
-- [ ] Make translation user-triggered by default; any live preview must be optional and off by default.
-- [ ] Provide clear source/target language behavior and an editable result.
-- [ ] Never send text from password, visible-password, or incognito fields.
-- [ ] Explain when text will leave the device before the first translation request.
-- [ ] Handle network errors, timeouts, long text, and provider fallback without blocking the keyboard UI.
-
-## Stage 5 — BRAND & RELEASE
-
-**Goal:** make the application identity and release process consistent with the WolfBoard project.
-
-- [ ] Finalize the app name, icon, package/application ID, and in-app credits.
-- [ ] Decide how existing installations and user settings will be affected by any package ID change.
-- [ ] Configure a stable signing and release process.
-- [ ] Keep CI focused on workflows that are used by WolfBoard.
-- [ ] Verify license and third-party attribution notices in source and packaged builds.
-- [ ] Complete clean-install, upgrade, and real-device testing.
-- [ ] Publish a release only after build, signing, and device checks pass.
-
-## Release criteria
-
-A release should not be marked stable until all of the following are true:
-
-- The intended build variant completes successfully in CI.
-- The keyboard installs, enables, and works on supported Android devices.
-- Layouts, themes, one-handed mode, popups, and input feedback have been checked.
-- Sensitive-field handling and any network-dependent features have been reviewed.
-- Signing, package identity, versioning, and attribution are documented.
+- Full on-board layout editor which allows users to create their own layouts without writing a JSON file
+- Voice-to-text with Mozilla's open-source voice service (or any other oss voice provider)
+- Text translation
+- Stickers/GIFs
+- Kaomoji panel implementation
+- Implementing additional layouts
+- Support for Tasker/Automate/MacroDroid plugins
+- Support for WearOS/Smartwatches
+- Handwriting

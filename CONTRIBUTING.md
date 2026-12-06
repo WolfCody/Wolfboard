@@ -1,52 +1,72 @@
-# Contributing to WolfBoard
+# Contribution guidelines
 
-Thanks for taking the time to improve WolfBoard. The project is independently maintained, and every issue or pull request is reviewed on its own merits. A response or merge is not guaranteed.
+Thanks for considering contributing to FlorisBoard!
 
-## Before opening an issue
+There are several ways to contribute to FlorisBoard. This document provides some general guidelines for each type of contribution.
 
-- Search existing issues for the same problem or proposal.
-- Use the issue forms so important environment details are not missed.
-- Keep one bug or feature proposal per issue.
-- For bugs, include the exact steps to reproduce, expected behavior, actual behavior, device model, and Android version.
-- Remove passwords, private messages, personal data, and other sensitive content from screenshots and logs before posting.
+The FlorisBoard community is international, as such we require all contributions, including issues, pull requests, and participation in the Matrix chat to be in English and follow the [code of conduct](https://github.com/florisboard/florisboard/blob/main/CODE_OF_CONDUCT.md). Contributions not adhering to these requirements will be dismissed. Thanks for making the FlorisBoard community an inclusive and safe space for everyone!
 
-## Pull requests
+## Non-code contributions
 
-- Keep changes focused and explain the reason for the change.
-- Link the related issue when one exists.
-- Describe all user-visible behavior changes.
-- State which checks you ran: static review, Gradle build, and/or physical-device testing.
-- Do not claim a test passed unless you actually ran it.
-- Do not add APKs, generated build outputs, signing keys, credentials, local configuration files, or unredacted crash dumps.
-- Preserve upstream copyright headers, license files, and third-party notices when modifying derived code.
-- For significant changes to keyboard input, themes, or settings, include the affected device/API details and screenshots when practical.
+### Translations
 
-## Build locally
+To make FlorisBoard accessible in as many languages as possible, the platform [Crowdin](https://crowdin.florisboard.org) is used to crowdsource and manage translations.  The list of languages in Crowdin covers a good range of languages, but feel free to email [florisboard@patrickgold.dev](mailto:florisboard@patrickgold.dev) to request a new language.
 
-### Requirements
+> [!IMPORTANT]
+> This is the only source of translations - **PRs that add/update translations are not accepted.**
 
-- JDK 17
-- Android SDK with Android 36 platform/build tools
-- CMake and Ninja
+### Bug reporting
 
-### Debug build
+Allows us to see where FlorisBoard has flaws and should be improved to maximize stability and user experience. To make this process as smooth as possible, please use the pre-made [bug report template](https://github.com/florisboard/florisboard/issues/new?template=bug_report.yml). This makes it easy for us to understand what the bug is and how to solve it.
 
-~~~bash
-./gradlew clean assembleDebug
-~~~
+#### Capturing error logs
 
-The expected APK is written to:
+Logs are captured by FlorisBoard's crash handler, which gives you the ability to copy it to the clipboard and paste it in the crash report [issue template](https://github.com/florisboard/florisboard/issues/new?template=crash_report.yml). This is the preferred way to capture logs.
 
-~~~text
-app/build/outputs/apk/debug/app-debug.apk
-~~~
+Alternatively, you can also use ADB (Android Debug Bridge) to capture the error log. This is recommended for experienced users only.
 
-The repository's **WolfBoard Android CI** workflow runs this build for pull requests and pushes to the main branch.
+### Feature proposals
 
-## Project direction
+Use the feature proposal [issue template](https://github.com/florisboard/florisboard/issues/new?template=feature_request.yml) to suggest a new idea or improvement for this project.
 
-Check [ROADMAP.md](ROADMAP.md) before proposing a large feature. The development guide and stage notes are in the [wolfboard directory](wolfboard/).
+### Feedback
 
-## Licensing and attribution
+You can [give general feedback](https://github.com/florisboard/florisboard/discussions/new?category=feedback) directly here on GitHub. This is the preferred way to give feedback, as it allows not only for me to read and respond to feedback, but for everyone in this community.
 
-WolfBoard is based on FlorisBoard v0.5.2. Keep the upstream license and copyright notices intact. Read [LICENSE](LICENSE) and [the WolfBoard project notice](wolfboard/NOTICE-WOLFBOARD.md) before redistributing modified builds.
+## Code contributions
+
+You are always welcome to contribute new features or work on existing issues, there are a lot to choose from :) It is always best to quickly ask if someone is already working on this issue to avoid duplicate issues.
+
+> [!NOTE]
+> If you intend to implement a bigger feature please coordinate with us so we can prevent that there's a major difference in expected implementation.
+
+If you are overwhelmed by the code don't hesitate to ask for help in the [dev chat](https://matrix.to/#/#florisboard-dev:matrix.org) or the discussions tab! Some issues are also marked as good first issue, which are easy to do tasks.
+
+### System requirements for development
+
+- Desktop PC with Linux or WSL2 (Windows)
+  - MacOS and Windows without WSL2 probably works too however there's no official support
+- At least 16GB of RAM (because of Android Studio / IntelliJ)
+- The following tools must be installed:
+  - Android Studio (bundles SDK and NDK) or IntelliJ with Android and Compose plugin
+  - Java 17
+  - CMake 3.22+
+  - Clang 15+
+  - Git
+  - [Rust](https://www.rust-lang.org/tools/install)
+- Utilities (optional)
+  - Python 3.10+
+  - Bash, realpath, grep, ...
+
+### Manual build without Android Studio
+
+If you want to manually build the project without Android Studio you must ensure that the Android SDK and NDK are properly installed on your system. Then issue
+
+```./gradlew clean && ./gradlew assembleDebug```
+
+and Gradle should take care of every build task.
+
+## Donating
+
+You can also show your support by buying me a coffee, so I can stay up all night and chase away bugs or add new cool stuff :)
+See the `Sponsors` button for available options!

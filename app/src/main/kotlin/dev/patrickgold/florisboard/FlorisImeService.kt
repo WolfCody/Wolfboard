@@ -60,12 +60,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInteropFilter
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.AbstractComposeView
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
@@ -342,6 +345,7 @@ class FlorisImeService : LifecycleInputMethodService() {
     override fun onDestroy() {
         super.onDestroy()
         unregisterReceiver(wallpaperChangeReceiver)
+        inputFeedbackController.release()
         FlorisImeServiceReference = WeakReference(null)
         inputWindowView = null
     }
@@ -586,7 +590,10 @@ class FlorisImeService : LifecycleInputMethodService() {
             appName = R.string.app_name,
         ) {
             ProvideKeyboardRowBaseHeight {
-                CompositionLocalProvider(LocalInputFeedbackController provides inputFeedbackController) {
+                CompositionLocalProvider(
+                    LocalInputFeedbackController provides inputFeedbackController,
+                    LocalHapticFeedback provides NoHapticFeedback,
+                ) {
                     FlorisImeTheme {
                         // Do not apply system bar padding here yet, we want to draw it ourselves
                         Column(modifier = Modifier.fillMaxWidth()) {
@@ -703,7 +710,7 @@ class FlorisImeService : LifecycleInputMethodService() {
 
     private inner class ComposeInputView : AbstractComposeView(this) {
         init {
-            isHapticFeedbackEnabled = true
+            isHapticFeedbackEnabled = false // WolfBoard: no vibration
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
         }
 
@@ -724,7 +731,7 @@ class FlorisImeService : LifecycleInputMethodService() {
 
     private inner class FlorisBottomSheetHostUiView : AbstractComposeView(this) {
         init {
-            isHapticFeedbackEnabled = true
+            isHapticFeedbackEnabled = false // WolfBoard: no vibration
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
         }
 
@@ -772,7 +779,7 @@ class FlorisImeService : LifecycleInputMethodService() {
         val extractEditText: ExtractEditText
 
         init {
-            isHapticFeedbackEnabled = true
+            isHapticFeedbackEnabled = false // WolfBoard: no vibration
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
 
             extractEditText = (eet ?: ExtractEditText(context)).also {
@@ -868,4 +875,12 @@ class FlorisImeService : LifecycleInputMethodService() {
             }
         }
     }
+}
+
+/**
+ * WolfBoard: the keyboard never vibrates. Compose widgets inside the keyboard window (long press, sliders, ...)
+ * ask [LocalHapticFeedback] for a vibration; this one silently ignores every request.
+ */
+private object NoHapticFeedback : HapticFeedback {
+    override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) = Unit
 }

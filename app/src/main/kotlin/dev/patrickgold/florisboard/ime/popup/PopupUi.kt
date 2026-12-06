@@ -19,6 +19,7 @@ package dev.patrickgold.florisboard.ime.popup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -29,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.ime.keyboard.Key
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -49,6 +51,7 @@ fun PopupBaseBox(
     attributes: SnyggQueryAttributes,
     key: Key,
     shouldIndicateExtendedPopups: Boolean,
+    hintLabel: String? = null,
 ): Unit = with(LocalDensity.current) {
     DisposableEffect(key) {
         GlobalStateNumPopupsShowing.update { it + 1 }
@@ -73,6 +76,15 @@ fun PopupBaseBox(
                     modifier = Modifier.align(Alignment.Center),
                     text = label,
                 )
+                // WolfBoard: what a long press will type, in the same style as the hint on the key
+                if (hintLabel != null) {
+                    SnyggText(
+                        elementName = FlorisImeUi.KeyHint.elementName,
+                        attributes = attributes,
+                        modifier = Modifier.align(Alignment.TopEnd).padding(top = 3.dp, end = 5.dp),
+                        text = hintLabel,
+                    )
+                }
             }
         }
         if (shouldIndicateExtendedPopups) {

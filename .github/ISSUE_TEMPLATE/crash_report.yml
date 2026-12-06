@@ -1,18 +1,21 @@
 name: 💥 Crash report
-description: Report an app or keyboard crash
+description: Create a report with a generated crash log attached to help FlorisBoard improve
 labels:
-  - bug
+  - "bug"
 body:
   - type: markdown
     attributes:
       value: |
-        Please describe what was happening immediately before the crash.
-        **Before posting a crash log, remove typed text, private messages, account identifiers, file paths containing personal information, and other sensitive data.**
+        Thank you for your help in making FlorisBoard better!
+        Guide to a good crash-report:
+        • Please search existing bug/crash reports to avoid creating duplicates.
+        • Give your crash report a good name (no generics like "Error" or "Crash"), so others can easily identify the topic of your issue.
+        • Describe what you were doing what could've led to the crash and whether the crash is random or reproducible.
   - type: textarea
-    id: summary
+    id: description
     attributes:
-      label: What were you doing?
-      description: Explain what happened before the crash and whether it is reproducible.
+      label: Short description
+      description: Describe the bug in a short but concise way.
     validations:
       required: true
   - type: textarea
@@ -20,45 +23,29 @@ body:
     attributes:
       label: Steps to reproduce
       value: |
-        1. Open …
-        2. Go to …
-        3. Tap or type …
-        4. Observe the crash
-    validations:
-      required: true
-  - type: input
-    id: revision
-    attributes:
-      label: WolfBoard version or commit
-      placeholder: e.g. development build / commit SHA
-    validations:
-      required: true
-  - type: input
-    id: device
-    attributes:
-      label: Device model
-    validations:
-      required: true
-  - type: input
-    id: android
-    attributes:
-      label: Android version
+        1. Go to '…'
+        2. Click on '…'
+        3. Scroll down to '…'
+        4. See crash
     validations:
       required: true
   - type: textarea
     id: crashlog
     attributes:
-      label: Redacted crash log
-      description: Paste only the relevant, reviewed log excerpt. Do not attach unredacted logs.
-      render: text
+      label: Crash log
+      description: Paste the generated crash log below
     validations:
       required: true
   - type: checkboxes
     id: checklist
     attributes:
-      label: Checklist
+      label: "Checklist"
       options:
-        - label: I searched existing WolfBoard crash reports.
+        - label: "I made sure that there are *no existing issues* - [open](https://github.com/florisboard/florisboard/issues) or [closed](https://github.com/florisboard/florisboard/issues?q=is%3Aissue+is%3Aclosed) - which I could contribute my information to."
           required: true
-        - label: I checked the log and removed typed text and personal data.
+        - label: "I have read and understood the [contribution guidelines](https://github.com/florisboard/florisboard/blob/main/CONTRIBUTING.md)."
+          required: true
+        - label: "I have read and understood the [AI policy](https://github.com/florisboard/florisboard/blob/main/AI_POLICY.md)."
+          required: true
+        - label: "I have taken the time to fill in all the required details. I understand that the crash report will be dismissed otherwise."
           required: true
