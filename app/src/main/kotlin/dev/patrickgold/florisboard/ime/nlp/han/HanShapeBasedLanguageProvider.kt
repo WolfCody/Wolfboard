@@ -52,6 +52,7 @@ internal fun nextCodePrefix(prefix: String): String? {
     while (end > 0) {
         val codePoint = Character.codePointBefore(prefix, end)
         val start = end - Character.charCount(codePoint)
+        if (codePoint in 0xD800..0xDFFF) return null
         if (codePoint < Character.MAX_CODE_POINT) {
             val nextCodePoint = if (codePoint == 0xD7FF) 0xE000 else codePoint + 1
             return prefix.substring(0, start) + String(Character.toChars(nextCodePoint))
