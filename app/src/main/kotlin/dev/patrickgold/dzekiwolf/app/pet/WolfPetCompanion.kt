@@ -128,8 +128,7 @@ fun WolfPetCompanion(modifier: Modifier = Modifier) {
  * visible. Both characters are rendered at equal scale in fixed left/right slots.
  */
 private class WolfPetView(context: Context) : View(context) {
-    private val dzekiSprite: Bitmap? = BitmapFactory.decodeResource(resources, R.drawable.wolf_pet_dzeki)
-    private val companionSprite: Bitmap? = BitmapFactory.decodeResource(resources, R.drawable.wolf_pet_companion)
+    private val pairedSprite: Bitmap? = BitmapFactory.decodeResource(resources, R.drawable.wolf_pet_pair)
     private val spritePaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         shader = RadialGradient(
@@ -209,10 +208,21 @@ private class WolfPetView(context: Context) : View(context) {
         drawGlow(canvas, firstX, height * 0.54f, radius)
         drawGlow(canvas, secondX, height * 0.54f, radius)
 
-        val firstBob = sin(phase * 2.0f) * density * 1.8f
-        val secondBob = sin(phase * 2.0f + 1.1f) * density * 1.8f
-        dzekiSprite?.let { drawSprite(canvas, it, firstX, height * 0.51f - firstBob) }
-        companionSprite?.let { drawSprite(canvas, it, secondX, height * 0.51f - secondBob) }
+        val bob = sin(phase * 2.0f) * density * 1.8f
+        pairedSprite?.let { bitmap ->
+            val aspect = bitmap.width.toFloat() / bitmap.height.toFloat()
+            val maxHeight = height * 0.86f
+            val maxWidth = width * 0.94f
+            val spriteHeight = minOf(maxHeight, maxWidth / aspect)
+            val spriteWidth = spriteHeight * aspect
+            destination.set(
+                (width - spriteWidth) / 2f,
+                height * 0.51f - spriteHeight / 2f - bob,
+                (width + spriteWidth) / 2f,
+                height * 0.51f + spriteHeight / 2f - bob,
+            )
+            canvas.drawBitmap(bitmap, null, destination, spritePaint)
+        }
 
         canvas.drawLine(
             width * 0.08f,
@@ -231,18 +241,4 @@ private class WolfPetView(context: Context) : View(context) {
         canvas.restore()
     }
 
-    private fun drawSprite(canvas: Canvas, bitmap: Bitmap, centerX: Float, centerY: Float) {
-        val aspect = bitmap.width.toFloat() / bitmap.height.toFloat()
-        val maxHeight = height * 0.86f
-        val maxWidth = width * 0.46f
-        val spriteHeight = minOf(maxHeight, maxWidth / aspect)
-        val spriteWidth = spriteHeight * aspect
-        destination.set(
-            centerX - spriteWidth / 2f,
-            centerY - spriteHeight / 2f,
-            centerX + spriteWidth / 2f,
-            centerY + spriteHeight / 2f,
-        )
-        canvas.drawBitmap(bitmap, null, destination, spritePaint)
-    }
 }
