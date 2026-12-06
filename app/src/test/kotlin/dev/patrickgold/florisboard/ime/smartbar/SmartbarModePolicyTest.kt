@@ -134,8 +134,6 @@ class SmartbarModePolicyTest {
             SmartbarModePolicy.resolve(input(hasSelection = true, hasInlineSuggestions = true)),
         )
     }
-}
-
 
     @Test
     fun `manual choice survives changes to the current word in the same situation`() {
@@ -183,3 +181,4 @@ class SmartbarModePolicyTest {
 
         assertFalse(state.resolve(key, defaultExpanded = false))
     }
+}
