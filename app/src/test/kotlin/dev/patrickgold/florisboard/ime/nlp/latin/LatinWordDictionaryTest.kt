@@ -18,6 +18,8 @@ package dev.patrickgold.florisboard.ime.nlp.latin
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class LatinWordDictionaryTest {
     private val dictionary = LatinWordDictionary(
@@ -27,6 +29,8 @@ class LatinWordDictionaryTest {
             "helium" to 180,
             "world" to 255,
             "hero" to 190,
+            "there" to 230,
+            "their" to 210,
         ),
     )
 
@@ -50,7 +54,43 @@ class LatinWordDictionaryTest {
     }
 
     @Test
-    fun `frequency lookup is case neutral when caller normalizes input`() {
+    fun `contains exact words without case sensitivity`() {
+        assertTrue(dictionary.contains("HELLO"))
+        assertFalse(dictionary.contains("helloo"))
+    }
+
+    @Test
+    fun `ranks spelling corrections by edit distance before frequency`() {
+        assertEquals(
+            listOf("there", "their"),
+            dictionary.suggestCorrections("ther", limit = 2, maxEditDistance = 1).map { it.word },
+        )
+    }
+
+    @Test
+    fun `detects adjacent key transpositions`() {
+        assertEquals(
+            listOf("hello"),
+            dictionary.suggestCorrections("hlelo", limit = 3, maxEditDistance = 1).map { it.word },
+        )
+    }
+
+    @Test
+    fun `does not suggest corrections outside the edit distance`() {
+        assertEquals(
+            emptyList(),
+            dictionary.suggestCorrections("zzzz", limit = 3, maxEditDistance = 1),
+        )
+    }
+
+    @Test
+    fun `returns empty corrections for zero limit or distance`() {
+        assertEquals(emptyList(), dictionary.suggestCorrections("hellp", 0, 1))
+        assertEquals(emptyList(), dictionary.suggestCorrections("hellp", 3, 0))
+    }
+
+    @Test
+    fun `frequency lookup returns zero for missing entries`() {
         assertEquals(255, dictionary.frequency("world"))
         assertEquals(0, dictionary.frequency("missing"))
     }
