@@ -33,8 +33,10 @@ import dev.patrickgold.florisboard.ime.media.emoji.EmojiSuggestionProvider
 import dev.patrickgold.florisboard.ime.nlp.han.HanShapeBasedLanguageProvider
 import dev.patrickgold.florisboard.ime.nlp.latin.LatinLanguageProvider
 import dev.patrickgold.florisboard.ime.smartbar.SmartbarModeInput
+import dev.patrickgold.florisboard.ime.smartbar.SmartbarModeKey
 import dev.patrickgold.florisboard.ime.smartbar.SmartbarModePolicy
 import dev.patrickgold.florisboard.ime.smartbar.SmartbarModeSituation
+import dev.patrickgold.florisboard.ime.smartbar.SmartbarModeStateMachine
 import dev.patrickgold.florisboard.ime.text.key.KeyVariation
 import dev.patrickgold.florisboard.keyboardManager
 import dev.patrickgold.florisboard.lib.util.NetworkUtils
