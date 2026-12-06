@@ -27,7 +27,6 @@ See the root [ROADMAP.md](../ROADMAP.md) for the current status and acceptance e
 - `app/` — Android application and keyboard implementation.
 - `lib/` — shared Android, Compose, Kotlin, color, and theme infrastructure.
 - `libnative/` — native integration.
-- `benchmark/` — startup and performance benchmark sources.
 - `gradle/` — Gradle wrapper and version catalogs.
 - `wolfboard/` — WolfBoard-specific project documentation.
 

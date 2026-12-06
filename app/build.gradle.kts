@@ -142,11 +142,6 @@ android {
             resValue("string", "floris_app_name", "@string/app_name")
         }
 
-        create("benchmark") {
-            initWith(getByName("release"))
-            signingConfig = signingConfigs.getByName("debug")
-            matchingFallbacks += listOf("release")
-        }
     }
 
     aboutLibraries {

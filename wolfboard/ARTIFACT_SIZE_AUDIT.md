@@ -39,8 +39,22 @@ Removing this test-only module:
 - Emoji locale data: consumed by the emoji suggestion UI and kept.
 - Localized Android string resources: used by the settings UI.
 - `baseline-prof.txt` and ProfileInstaller: performance assets, not dead debug logs.
-- The separate `benchmark/` directory is not included in the APK. Its module is currently disabled in `settings.gradle.kts`; it is not responsible for APK size.
+- The standalone `benchmark/` module and directory were removed in PR #20; they were not APK inputs. The leftover app-level `benchmark` build type was unused after that removal and is removed by the follow-up cleanup. Neither change removes runtime keyboard code or assets, and neither should be counted as an APK-size reduction.
 - Files under `wolfboard/reference/` are outside the Android asset source set and are not packaged into the APK.
+
+
+## Follow-up measurement — HellWolfUi integration (2026-12-06)
+
+Two successful artifacts from the same GitHub Actions workflow were compared. Both are universal Debug APKs produced by `./gradlew clean :app:testDebugUnitTest :app:assembleDebug`.
+
+| Artifact | Workflow run | APK size |
+|---|---:|---:|
+| Before HellWolfUi | [47668915970](https://github.com/WolfCody/Wolfboard/actions/runs/47668915970) | 28,530,080 bytes |
+| After HellWolfUi | [47672385493](https://github.com/WolfCody/Wolfboard/actions/runs/47672385493) | 28,573,382 bytes |
+
+The HellWolfUi home screen and paired companion increased the Debug APK by **43,302 bytes** (about **0.152%**). The new paired WebP is 10,271 bytes in the APK. The remaining difference is primarily compiled DEX code, offset slightly by smaller classes in other DEX files.
+
+This comparison measures the UI change only; it is not evidence that the benchmark build-type cleanup reduces APK size. No keyboard feature, dictionary, layout, emoji dataset, or localization was removed for this measurement.
 
 ## Next measurement
 
