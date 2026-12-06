@@ -94,4 +94,66 @@ class LatinWordDictionaryTest {
         assertEquals(255, dictionary.frequency("world"))
         assertEquals(0, dictionary.frequency("missing"))
     }
+
+    @Test
+    fun `banded OSA returns the same bounded distances as the full reference matrix`() {
+        val words = buildList {
+            for (length in 1..4) {
+                for (mask in 0 until (1 shl length)) {
+                    add(buildString {
+                        for (bit in 0 until length) {
+                            append(if ((mask and (1 shl bit)) == 0) 'a' else 'b')
+                        }
+                    })
+                }
+            }
+        }
+        val testDictionary = LatinWordDictionary(words.associateWith { 100 })
+
+        for (source in words) {
+            for (maxDistance in 1..2) {
+                val expected = buildMap<String, Int> {
+                    for (candidate in words) {
+                        if (candidate == source) continue
+                        val distance = referenceOsaDistance(source, candidate)
+                        if (distance in 1..maxDistance) put(candidate, distance)
+                    }
+                }
+                val actual = testDictionary.suggestCorrections(
+                    word = source,
+                    limit = words.size,
+                    maxEditDistance = maxDistance,
+                ).associate { it.word to it.distance }
+
+                assertEquals(expected, actual, "source=$source, maxDistance=$maxDistance")
+            }
+        }
+    }
+
+    private fun referenceOsaDistance(left: String, right: String): Int {
+        val matrix = Array(left.length + 1) { IntArray(right.length + 1) }
+        for (i in 0..left.length) matrix[i][0] = i
+        for (j in 0..right.length) matrix[0][j] = j
+
+        for (i in 1..left.length) {
+            for (j in 1..right.length) {
+                val substitutionCost = if (left[i - 1] == right[j - 1]) 0 else 1
+                var distance = minOf(
+                    matrix[i - 1][j] + 1,
+                    matrix[i][j - 1] + 1,
+                    matrix[i - 1][j - 1] + substitutionCost,
+                )
+                if (
+                    i > 1 && j > 1 &&
+                    left[i - 1] == right[j - 2] &&
+                    left[i - 2] == right[j - 1]
+                ) {
+                    distance = minOf(distance, matrix[i - 2][j - 2] + 1)
+                }
+                matrix[i][j] = distance
+            }
+        }
+        return matrix[left.length][right.length]
+    }
+
 }
