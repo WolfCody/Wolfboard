@@ -99,7 +99,7 @@
     "font-family": "sans-serif",
     "font-size": "13sp",
     "font-weight": "bold",
-    "padding": "0dp 3dp 5dp 0dp",
+    "padding": "1dp 0dp 0dp 0dp",
     "text-max-lines": "1"
   },
   "key-popup-box": {

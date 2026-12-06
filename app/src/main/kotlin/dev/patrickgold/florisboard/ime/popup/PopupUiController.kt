@@ -112,6 +112,12 @@ class PopupUiController(
                 //is EmojiKey -> key.computedPopups.getPopupKeys(keyHintConfiguration).isNotEmpty()
                 else -> false
             },
+            // WolfBoard: tell the user what a long press will type (number, symbol or accent)
+            popupHint = when (key) {
+                is TextKey -> key.computedPopups.getPopupKeys(keyHintConfiguration).prioritized
+                    .firstOrNull()?.let { evaluator.computeLabel(it) }
+                else -> null
+            },
         )
     }
 
@@ -460,6 +466,7 @@ class PopupUiController(
                 attributes = attributes,
                 key = renderInfo.key,
                 shouldIndicateExtendedPopups = renderInfo.shouldIndicateExtendedPopups && extRenderInfo == null,
+                hintLabel = if (extRenderInfo == null) renderInfo.popupHint else null,
             )
         }
         extRenderInfo?.let { renderInfo ->
@@ -488,6 +495,7 @@ class PopupUiController(
         val key: Key,
         val bounds: FlorisRect,
         val shouldIndicateExtendedPopups: Boolean,
+        val popupHint: String? = null,
     )
 
     data class ExtRenderInfo(

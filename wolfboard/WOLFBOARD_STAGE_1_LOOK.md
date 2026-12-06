@@ -1,100 +1,55 @@
-# Stage 1 — LOOK
+# WolfBoard — Stage 1: LOOK (DONE, static-checked, not compiled)
 
-**Status:** implementation and static review complete; Gradle build and physical-device validation pending.
+## Result
+- New default theme **Wolf Red** (`wolf_red`, day slot `wolf_red_day`): AMOLED black window, **capsule keys**
+  (14 dp radius, `#1f1f24` fill, 1 dp `#3b3b43` outline, no shadow), function keys slightly lighter (`#2a2a30`), pill-shaped space + Enter,
+  red Enter, red backspace icon, **pressed key = dark-red fill + 2 dp red ring**, caps-lock = red outline.
+- **Hints** (digits/punctuation in the key corner): colour `#d2d2d8` (was `#888888`), 13 sp bold sans-serif (was 12 sp monospace), padded away from the corner.
+- Key popup preview: 26 sp, red outline, softer corners; focused alternative = red with white text.
+- **One-handed panel**: calm dark gray `#121214` with gray round buttons (`#222226`, icons `#b4b4ba`, pressed = dark red);
+  width 13 % → **9 %** (`one_handed_mode_scale_factor` 87 → 91, slider max 94). Keys get wider (and a bit taller).
+- The original red themes are kept 1:1 as `wolf_red_classic` and `wolf_red_borderless` and verbatim in `wolfboard/reference/base-apk/`.
+- Quick wins in defaults: **vibration off**, **long-press 300 → 200 ms**.
 
-## Objective
+## Changed / added files
+| File | Change |
+|---|---|
+| `app/src/main/assets/ime/theme/org.florisboard.themes/stylesheets/wolf_red.json` | NEW main theme (based on the red key-caps theme) |
+| `.../stylesheets/wolf_red_classic.json`, `wolf_red_borderless.json` | NEW, byte-identical copies of the APK's red themes |
+| `.../org.florisboard.themes/extension.json` | +4 theme entries (`wolf_red`, `wolf_red_day`, `wolf_red_classic`, `wolf_red_borderless`) |
+| `K/app/AppPrefs.kt` | theme defaults, haptic off, long-press 200, one-handed scale 91 |
+| `K/app/settings/keyboard/KeyboardScreen.kt` | one-handed scale slider max 90 → 94 |
+| `app/src/main/assets/ime/sfx/paw_*.wav` | NEW (copied from base.apk, used in Stage 2) |
+| `wolfboard/**` | docs, notice, saved reference files, `patches/stage1.patch` (text diff vs v0.5.2) |
 
-Establish the WolfBoard visual direction on the FlorisBoard v0.5.2 foundation without replacing the keyboard's underlying input architecture.
+## Palette
+| Variable | Original red | Wolf Red |
+|---|---|---|
+| `--primary` / `--primary-variant` / `--secondary` | `#e50914` / `#b0060f` / `#ff4b55` | same |
+| `--surface` / `--surface-variant` | `#181818` / `#3a0d11` | same |
+| `--on-surface-variant` | `#888888` | `#a6a6ab` |
+| `--one-hand-background` | `#b0060f` | `#121214` |
+| new: `--key-fill`, `--key-fill-fn`, `--key-border`, `--key-hint`, `--one-hand-button`, `--one-hand-foreground` | – | `#1f1f24`, `#2a2a30`, `#3b3b43`, `#d2d2d8`, `#222226`, `#b4b4ba` |
 
-## Implemented changes
+## Static checks performed
+- All three stylesheets: every rule key matches the Snygg grammar, every element exists in `FlorisImeUi`, every property is a Snygg property,
+  every `var(--x)` is defined; `extension.json` ids unique and all stylesheet paths exist. Kotlin diff is 6 constant changes.
+- NOT done: Gradle build, on-device test.
 
-### Wolf Red theme
+## Test checklist (on device)
+1. Build (see master §5), enable the keyboard, open any text field → keys show capsules, hints readable, Enter red.
+2. Hold a letter for ~0.2 s → popup appears sooner than before; popup has a red outline.
+3. Smartbar toolbar ▸ one-handed mode → slim dark-gray side panel, wider keys; panel buttons still tappable.
+4. Settings ▸ Theme: all four Wolf/Black&Red themes selectable. No vibration on key press.
 
-- Deep-black AMOLED-style background with red accent color.
-- Capsule key surfaces with 14 dp corner radius.
-- Standard key fill: **#1f1f24**.
-- Function key fill: **#2a2a30**.
-- Key outline: **#3b3b43**, 1 dp.
-- Pressed keys use a dark-red fill and a 2 dp red outline.
-- Space and Enter use pill-shaped surfaces; Enter uses the red accent.
-- Caps-lock state uses a red outline.
+## Tuning knobs (edit `wolf_red.json`)
+- Roundness: `key.shape` (14dp → 18dp = more capsule). Outline: `--key-border`. Pressed ring: `key:pressed` `border-width`.
+- Hints: `--key-hint`, `key-hint.font-size`. Panel: `--one-hand-background`, `one-handed-panel-button.margin` (3dp → 1dp if icons feel cramped).
+- Panel width: Settings ▸ Keyboard ▸ One-handed mode scale (70–94 %).
 
-### Key hints and popup
+## Known risks / notes
+- If a rule is ignored on-device (e.g. `one-handed-panel-button:pressed` if the icon button has no pressed state) the theme still loads; it just falls back.
+- Existing installs keep old preferences → clear app data or switch theme/settings manually.
+- 9 % panel ≈ 37 dp on a 411 dp-wide phone; raise the scale slider down to ~88 % if the buttons feel too small.
 
-- Digit and punctuation hints use **#d2d2d8**.
-- Hint typography is 13 sp, bold, sans-serif.
-- Hint placement includes additional spacing from the key corner.
-- Key popup preview uses 26 sp text with a red outline and softer corners.
-- The focused alternative uses a red background with white text.
-
-### One-handed panel
-
-- Panel background: **#121214**.
-- Button background: **#222226**.
-- Icon foreground: **#b4b4ba**.
-- Pressed button state uses a dark-red accent.
-- Default one-handed scale changed from 87 to 91, reducing the panel width and giving more room to the keyboard.
-- Slider maximum increased from 90 to 94.
-
-### Input defaults
-
-- Long-press delay changed from 300 ms to 200 ms.
-- Haptic-feedback preference is disabled by default.
-
-**Scope note:** Stage 1 changes the default haptic preference; it does not yet remove the vibration permission or eliminate all vibration code. That work belongs to Stage 2.
-
-### Theme availability
-
-The project registers four Wolf/Red theme entries:
-
-- **wolf_red**
-- **wolf_red_day**
-- **wolf_red_classic**
-- **wolf_red_borderless**
-
-The original red variants are retained alongside the new Wolf Red styling.
-
-## Main files touched
-
-| Area | Path |
-| --- | --- |
-| Theme registry and styles | **app/src/main/assets/ime/theme/org.florisboard.themes/** |
-| Application defaults | **app/src/main/kotlin/dev/patrickgold/florisboard/app/AppPrefs.kt** |
-| One-handed settings | **app/src/main/kotlin/dev/patrickgold/florisboard/app/settings/keyboard/KeyboardScreen.kt** |
-| Stage patch | **wolfboard/patches/stage1.patch** |
-
-## Static validation
-
-The Stage 1 review recorded the following checks:
-
-- Stylesheet rule keys checked against the Snygg grammar.
-- Theme element names checked against **FlorisImeUi**.
-- Style properties checked against supported Snygg properties.
-- Theme variables checked for definitions.
-- Theme registry IDs checked for uniqueness.
-- Referenced stylesheet paths checked for existence.
-- Kotlin changes reviewed as a small set of preference/default adjustments.
-
-These are static checks only. They do not prove successful compilation or correct behavior on a device.
-
-## Device validation checklist
-
-- [ ] Build the debug APK successfully.
-- [ ] Enable WolfBoard in Android keyboard settings and select it as the active keyboard.
-- [ ] Confirm capsule keys, hint readability, and red Enter styling.
-- [ ] Hold a key and confirm the revised long-press timing and popup appearance.
-- [ ] Open one-handed mode and confirm the panel is slim, legible, and fully tappable.
-- [ ] Confirm the four theme entries appear and can be selected.
-- [ ] Confirm haptic feedback is disabled by default.
-- [ ] Test both portrait and landscape layouts and more than one screen width.
-
-## Known limitations
-
-- Existing installations may retain previously saved preferences; defaults should be checked on a clean install as well as an upgrade.
-- Theme rules that are unsupported by a specific UI element may fall back to the base style.
-- The one-handed panel width should be judged on physical devices with different screen widths.
-- The current app namespace and application ID still use the upstream FlorisBoard identity.
-
-## Next stage
-
-Proceed to [Stage 2 — FEEL](../ROADMAP.md#stage-2--feel) after the Stage 1 build and device checks are completed.
+## Next: Stage 2 (FEEL) — see master §7.

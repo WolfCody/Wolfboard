@@ -29,7 +29,6 @@ import dev.patrickgold.florisboard.ime.clipboard.ClipboardSyncBehavior
 import dev.patrickgold.florisboard.ime.core.DisplayLanguageNamesIn
 import dev.patrickgold.florisboard.ime.core.Subtype
 import dev.patrickgold.florisboard.ime.input.CapitalizationBehavior
-import dev.patrickgold.florisboard.ime.input.HapticVibrationMode
 import dev.patrickgold.florisboard.ime.input.InputFeedbackActivationMode
 import dev.patrickgold.florisboard.ime.keyboard.IncognitoMode
 import dev.patrickgold.florisboard.ime.keyboard.SpaceBarMode
@@ -374,11 +373,11 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val audioActivationMode = enum(
             key = "input_feedback__audio_activation_mode",
-            default = InputFeedbackActivationMode.RESPECT_SYSTEM_SETTINGS,
+            default = InputFeedbackActivationMode.IGNORE_SYSTEM_SETTINGS, // WolfBoard: paw sounds always on
         )
         val audioVolume = int(
             key = "input_feedback__audio_volume",
-            default = 50,
+            default = 80, // WolfBoard: the paw sounds are soft, start louder
         )
         val audioFeatKeyPress = boolean(
             key = "input_feedback__audio_feat_key_press",
@@ -386,7 +385,7 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val audioFeatKeyLongPress = boolean(
             key = "input_feedback__audio_feat_key_long_press",
-            default = false,
+            default = true, // WolfBoard: the only "tick" when a long press fires (no vibration)
         )
         val audioFeatKeyRepeatedAction = boolean(
             key = "input_feedback__audio_feat_key_repeated_action",
@@ -399,47 +398,6 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         val audioFeatGestureMovingSwipe = boolean(
             key = "input_feedback__audio_feat_gesture_moving_swipe",
             default = false,
-        )
-
-        val hapticEnabled = boolean(
-            key = "input_feedback__haptic_enabled",
-            default = false, // WolfBoard: no vibration by default
-        )
-        val hapticActivationMode = enum(
-            key = "input_feedback__haptic_activation_mode",
-            default = InputFeedbackActivationMode.RESPECT_SYSTEM_SETTINGS,
-        )
-        val hapticVibrationMode = enum(
-            key = "input_feedback__haptic_vibration_mode",
-            default = HapticVibrationMode.USE_VIBRATOR_DIRECTLY,
-        )
-        val hapticVibrationDuration = int(
-            key = "input_feedback__haptic_vibration_duration",
-            default = 50,
-        )
-        val hapticVibrationStrength = int(
-            key = "input_feedback__haptic_vibration_strength",
-            default = 50,
-        )
-        val hapticFeatKeyPress = boolean(
-            key = "input_feedback__haptic_feat_key_press",
-            default = true,
-        )
-        val hapticFeatKeyLongPress = boolean(
-            key = "input_feedback__haptic_feat_key_long_press",
-            default = false,
-        )
-        val hapticFeatKeyRepeatedAction = boolean(
-            key = "input_feedback__haptic_feat_key_repeated_action",
-            default = true,
-        )
-        val hapticFeatGestureSwipe = boolean(
-            key = "input_feedback__haptic_feat_gesture_swipe",
-            default = false,
-        )
-        val hapticFeatGestureMovingSwipe = boolean(
-            key = "input_feedback__haptic_feat_gesture_moving_swipe",
-            default = true,
         )
     }
 
@@ -543,7 +501,7 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val keySpacingVertical = float(
             key = "keyboard__key_spacing_vertical",
-            default = 5.0f,
+            default = 3.0f, // WolfBoard: gap between rows = 2 x this value (6dp, like the Gboard-style reference)
         )
         val keySpacingHorizontal = float(
             key = "keyboard__key_spacing_horizontal",
