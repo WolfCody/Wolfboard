@@ -147,10 +147,14 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
 
     val inlineSuggestions by NlpInlineAutofill.suggestions.collectAsState()
-    LaunchedEffect(inlineSuggestions) {
+    val wordSuggestionsEnabled by prefs.suggestion.enabled.observeAsState()
+    LaunchedEffect(inlineSuggestions, wordSuggestionsEnabled) {
         nlpManager.autoExpandCollapseSmartbarActions(null, inlineSuggestions)
     }
-    val shouldShowInlineSuggestionsUi = AndroidVersion.ATLEAST_API30_R && inlineSuggestions.isNotEmpty()
+    val shouldShowInlineSuggestionsUi = AndroidVersion.ATLEAST_API30_R &&
+        inlineSuggestions.isNotEmpty() &&
+        wordSuggestionsEnabled &&
+        nlpManager.isSuggestionInputAllowed()
 
     val smartbarLayout by prefs.smartbar.layout.observeAsState()
     val flipToggles by prefs.smartbar.flipToggles.observeAsState()
@@ -167,9 +171,7 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
                 if (/* was */ sharedActionsExpanded) {
                     keyboardManager.activeState.isActionsOverflowVisible = false
                 }
-                scope.launch {
-                    prefs.smartbar.sharedActionsExpanded.set(!sharedActionsExpanded)
-                }
+                nlpManager.setSharedActionsExpandedManually(!sharedActionsExpanded)
             },
             modifier = Modifier.sizeIn(maxHeight = FlorisImeSizing.smartbarHeight).aspectRatio(1f)
         ) {
