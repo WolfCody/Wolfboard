@@ -1,0 +1,394 @@
+/*
+ * Copyright (C) 2026 WolfBoard
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package dev.patrickgold.dzekiwolf.app.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Assignment
+import androidx.compose.material.icons.filled.Extension
+import androidx.compose.material.icons.filled.Gesture
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.SentimentSatisfiedAlt
+import androidx.compose.material.icons.filled.SmartButton
+import androidx.compose.material.icons.filled.Spellcheck
+import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Keyboard
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import dev.patrickgold.florisboard.BuildConfig
+import dev.patrickgold.dzekiwolf.app.pet.WolfPetCompanion
+
+/**
+ * WolfBoard's home screen skin is adapted from the real DZW Wolfmeji/Hellbreaker
+ * HUD: black/red/white/grey, mono terminal labels, caution stripes and chamfered
+ * hardware-style frames. Only this screen is restyled; keyboard behavior and
+ * the other settings screens keep their existing implementations.
+ */
+internal enum class HellWolfHomeDestination {
+    LANGUAGES,
+    THEMES,
+    KEYBOARD,
+    SMARTBAR,
+    TYPING,
+    GESTURES,
+    CLIPBOARD,
+    EMOJI,
+    EXTENSIONS,
+    OTHER,
+    ABOUT,
+}
+
+private object HellWolfPalette {
+    val background = Color(0xFF050505)
+    val panel = Color(0xF2080808)
+    val red = Color(0xFFFF2020)
+    val redHot = Color(0xFFFF4A3A)
+    val redTag = Color(0xFFC8252B)
+    val redDark = Color(0xFF8A0F12)
+    val redDeep = Color(0xFF3A0608)
+    val white = Color(0xFFF2F2F2)
+    val gray = Color(0xFFA6A6A6)
+    val grayDim = Color(0xFF5A5A5A)
+    val grid = Color(0xFF171010)
+}
+
+private data class HomeEntry(
+    val title: String,
+    val icon: ImageVector,
+    val destination: HellWolfHomeDestination,
+)
+
+private val homeEntries = listOf(
+    HomeEntry("Языки и раскладки", Icons.Default.Language, HellWolfHomeDestination.LANGUAGES),
+    HomeEntry("Темы", Icons.Outlined.Palette, HellWolfHomeDestination.THEMES),
+    HomeEntry("Клавиатура", Icons.Outlined.Keyboard, HellWolfHomeDestination.KEYBOARD),
+    HomeEntry("Умная панель", Icons.Default.SmartButton, HellWolfHomeDestination.SMARTBAR),
+    HomeEntry("Набор текста", Icons.Default.Spellcheck, HellWolfHomeDestination.TYPING),
+    HomeEntry("Жесты и непрерывный ввод", Icons.Default.Gesture, HellWolfHomeDestination.GESTURES),
+    HomeEntry("Буфер обмена", Icons.AutoMirrored.Outlined.Assignment, HellWolfHomeDestination.CLIPBOARD),
+    HomeEntry("Эмодзи", Icons.Default.SentimentSatisfiedAlt, HellWolfHomeDestination.EMOJI),
+    HomeEntry("Расширения & Дополнения", Icons.Default.Extension, HellWolfHomeDestination.EXTENSIONS),
+    HomeEntry("Прочее", Icons.Outlined.Build, HellWolfHomeDestination.OTHER),
+    HomeEntry("О приложении", Icons.Outlined.Info, HellWolfHomeDestination.ABOUT),
+)
+
+@Composable
+internal fun HellWolfHomeContent(
+    isImeEnabled: Boolean,
+    isImeSelected: Boolean,
+    onEnableIme: () -> Unit,
+    onSelectIme: () -> Unit,
+    onNavigate: (HellWolfHomeDestination) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(HellWolfPalette.background)
+            .drawBehind {
+                // A restrained technical grid, matching the Wolfmeji terminal backdrop.
+                val step = 44.dp.toPx()
+                var x = 0f
+                while (x <= size.width) {
+                    drawLine(HellWolfPalette.grid, androidx.compose.ui.geometry.Offset(x, 0f),
+                        androidx.compose.ui.geometry.Offset(x, size.height), 1f)
+                    x += step
+                }
+                var y = 0f
+                while (y <= size.height) {
+                    drawLine(HellWolfPalette.grid, androidx.compose.ui.geometry.Offset(0f, y),
+                        androidx.compose.ui.geometry.Offset(size.width, y), 1f)
+                    y += step
+                }
+            }
+            .padding(horizontal = 14.dp, vertical = 9.dp),
+        verticalArrangement = Arrangement.spacedBy(9.dp),
+    ) {
+        CautionStripe()
+
+        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(
+                text = "DZW // WOLFBOARD",
+                color = HellWolfPalette.white,
+                fontFamily = FontFamily.Monospace,
+                fontWeight = FontWeight.Bold,
+                fontSize = 17.sp,
+            )
+            Text(
+                text = "KEYBOARD SYSTEM CONTROL TERMINAL",
+                color = HellWolfPalette.gray,
+                fontFamily = FontFamily.Monospace,
+                fontSize = 11.sp,
+                letterSpacing = 0.7.sp,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 5.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "BUILD ${BuildConfig.VERSION_NAME}",
+                    color = HellWolfPalette.gray,
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 10.sp,
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .padding(end = 6.dp)
+                            .size(7.dp)
+                            .background(if (isImeEnabled && isImeSelected) HellWolfPalette.red else HellWolfPalette.grayDim, CircleShape),
+                    )
+                    Text(
+                        text = if (!isImeEnabled) "IME NOT ENABLED" else if (!isImeSelected) "IME NOT SELECTED" else "SYSTEM READY",
+                        color = if (isImeEnabled && isImeSelected) HellWolfPalette.white else HellWolfPalette.redHot,
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 10.sp,
+                    )
+                }
+            }
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(HellWolfPalette.redDark),
+        )
+
+        if (!isImeEnabled) {
+            HudActionPanel(
+                label = "[ ENABLE WOLFBOARD KEYBOARD ]",
+                detail = "INPUT METHOD IS NOT ENABLED",
+                onClick = onEnableIme,
+            )
+        } else if (!isImeSelected) {
+            HudActionPanel(
+                label = "[ SELECT WOLFBOARD ]",
+                detail = "CHOOSE WOLFBOARD AS YOUR ACTIVE KEYBOARD",
+                onClick = onSelectIme,
+            )
+        }
+
+        WolfPetCompanion()
+
+        Text(
+            text = "SETTINGS // SELECT MODULE",
+            color = HellWolfPalette.gray,
+            fontFamily = FontFamily.Monospace,
+            fontSize = 11.sp,
+            letterSpacing = 0.8.sp,
+            modifier = Modifier.padding(start = 2.dp, top = 1.dp),
+        )
+
+        homeEntries.forEachIndexed { index, entry ->
+            HudMenuEntry(
+                title = entry.title,
+                icon = entry.icon,
+                accent = index == 0,
+                onClick = { onNavigate(entry.destination) },
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 2.dp)
+                .height(45.dp)
+                .drawBehind { drawHudFrame(HellWolfPalette.redDark, 1.3.dp.toPx(), 10.dp.toPx()) }
+                .semantics(mergeDescendants = true) { }
+                .padding(horizontal = 12.dp),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "//",
+                    color = HellWolfPalette.red,
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 17.sp,
+                )
+                Text(
+                    text = "  ПРОТЕСТИРУЙТЕ СВОИ НАСТРОЙКИ",
+                    color = HellWolfPalette.gray,
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 10.sp,
+                )
+                Spacer(Modifier.weight(1f))
+                Icon(Icons.Outlined.Keyboard, contentDescription = null, tint = HellWolfPalette.gray, modifier = Modifier.size(19.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun CautionStripe() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(8.dp)
+            .drawBehind {
+                val stripe = 10.dp.toPx()
+                val height = size.height
+                var start = -height
+                while (start < size.width) {
+                    val path = Path().apply {
+                        moveTo(start, height)
+                        lineTo(start + height * 0.8f, 0f)
+                        lineTo(start + height * 0.8f + stripe, 0f)
+                        lineTo(start + stripe, height)
+                        close()
+                    }
+                    drawPath(path, HellWolfPalette.redDark)
+                    start += stripe * 1.9f
+                }
+            },
+    )
+}
+
+@Composable
+private fun HudActionPanel(
+    label: String,
+    detail: String,
+    onClick: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .drawBehind { drawHudFrame(HellWolfPalette.red, 2.dp.toPx(), 13.dp.toPx()) }
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                role = Role.Button,
+                onClick = onClick,
+            )
+            .padding(horizontal = 13.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(label, color = HellWolfPalette.white, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+        Text(detail, color = HellWolfPalette.gray, fontFamily = FontFamily.Monospace, fontSize = 9.sp)
+    }
+}
+
+@Composable
+private fun HudMenuEntry(
+    title: String,
+    icon: ImageVector,
+    accent: Boolean,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(48.dp)
+            .drawBehind {
+                drawHudFrame(
+                    if (accent) HellWolfPalette.redTag else HellWolfPalette.grayDim.copy(alpha = 0.78f),
+                    if (accent) 1.55.dp.toPx() else 1.dp.toPx(),
+                    11.dp.toPx(),
+                )
+            }
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                role = Role.Button,
+                onClick = onClick,
+            )
+            .padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = if (accent) HellWolfPalette.red else HellWolfPalette.gray,
+            modifier = Modifier.height(22.dp),
+        )
+        Text(
+            text = title,
+            color = HellWolfPalette.white,
+            fontFamily = FontFamily.Monospace,
+            fontSize = 12.sp,
+            modifier = Modifier.padding(start = 13.dp).weight(1f),
+        )
+        Text("›", color = if (accent) HellWolfPalette.red else HellWolfPalette.grayDim, fontSize = 24.sp)
+    }
+}
+
+/** Draws the same cut-corner hardware frame and small corner brackets as Wolfmeji. */
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawHudFrame(
+    color: Color,
+    strokeWidth: Float,
+    chamfer: Float,
+) {
+    val c = chamfer.coerceAtMost(size.width / 3f).coerceAtMost(size.height / 2f)
+    val inset = strokeWidth / 2f
+    val left = inset
+    val top = inset
+    val right = size.width - inset
+    val bottom = size.height - inset
+    val path = Path().apply {
+        moveTo(left + c, top)
+        lineTo(right, top)
+        lineTo(right, bottom - c)
+        lineTo(right - c, bottom)
+        lineTo(left, bottom)
+        lineTo(left, top + c)
+        close()
+    }
+    drawPath(path, HellWolfPalette.panel)
+    drawPath(path, color, style = Stroke(width = strokeWidth, cap = StrokeCap.Square))
+
+    val tick = 7.dp.toPx()
+    val tickWidth = strokeWidth * 1.8f
+    drawLine(color, androidx.compose.ui.geometry.Offset(right - tick, top + strokeWidth),
+        androidx.compose.ui.geometry.Offset(right - strokeWidth, top + strokeWidth), tickWidth)
+    drawLine(color, androidx.compose.ui.geometry.Offset(right - strokeWidth, top + strokeWidth),
+        androidx.compose.ui.geometry.Offset(right - strokeWidth, top + tick), tickWidth)
+    drawLine(color, androidx.compose.ui.geometry.Offset(left + strokeWidth, bottom - strokeWidth),
+        androidx.compose.ui.geometry.Offset(left + tick, bottom - strokeWidth), tickWidth)
+    drawLine(color, androidx.compose.ui.geometry.Offset(left + strokeWidth, bottom - strokeWidth),
+        androidx.compose.ui.geometry.Offset(left + strokeWidth, bottom - tick), tickWidth)
+}
