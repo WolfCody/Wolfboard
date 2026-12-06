@@ -77,15 +77,7 @@ class NlpManager(context: Context) {
     // lock unnecessary because values constant
     private val providersForceSuggestionOn = mutableMapOf<String, Boolean>()
 
-    private data class SmartbarModeKey(
-        val editorPackage: String?,
-        val inputType: Int,
-        val situation: SmartbarModeSituation,
-    )
-
-    private val smartbarModeGuard = Any()
-    private var lastSmartbarModeKey: SmartbarModeKey? = null
-    private var manualSharedActionsExpanded: Boolean? = null
+    private val smartbarModeState = SmartbarModeStateMachine()
 
     private val internalSuggestionsGuard = Mutex()
     private var internalSuggestions by Delegates.observable(SystemClock.uptimeMillis() to listOf<SuggestionCandidate>()) { _, _, _ ->
@@ -118,10 +110,7 @@ class NlpManager(context: Context) {
             assembleCandidates()
         }
         prefs.smartbar.sharedActionsAutoExpandCollapse.asFlow().collectLatestIn(scope) { enabled ->
-            synchronized(smartbarModeGuard) {
-                lastSmartbarModeKey = null
-                manualSharedActionsExpanded = null
-            }
+            smartbarModeState.reset()
             if (enabled) assembleCandidates()
         }
         prefs.smartbar.enabled.asFlow().collectLatestIn(scope) { enabled ->
@@ -250,10 +239,7 @@ class NlpManager(context: Context) {
 
     /** Forget a manual Smartbar override when Android starts a new editor field. */
     fun resetSmartbarModeForNewInput() {
-        synchronized(smartbarModeGuard) {
-            lastSmartbarModeKey = null
-            manualSharedActionsExpanded = null
-        }
+        smartbarModeState.reset()
     }
 
     fun suggest(subtype: Subtype, content: EditorContent) {
@@ -462,13 +448,7 @@ class NlpManager(context: Context) {
             candidates = activeCandidatesFlow.value,
             inlineSuggestions = NlpInlineAutofill.suggestions.value,
         )
-        synchronized(smartbarModeGuard) {
-            if (lastSmartbarModeKey != key) {
-                lastSmartbarModeKey = key
-                manualSharedActionsExpanded = null
-            }
-            manualSharedActionsExpanded = expanded
-        }
+        smartbarModeState.setManual(key, expanded)
         applySharedActionsExpanded(expanded)
     }
 
@@ -478,13 +458,7 @@ class NlpManager(context: Context) {
         }
         val candidates = list1 ?: activeCandidatesFlow.value
         val (key, defaultExpanded) = resolveSmartbarModeKey(candidates, list2)
-        val targetExpanded = synchronized(smartbarModeGuard) {
-            if (lastSmartbarModeKey != key) {
-                lastSmartbarModeKey = key
-                manualSharedActionsExpanded = null
-            }
-            manualSharedActionsExpanded ?: defaultExpanded
-        }
+        val targetExpanded = smartbarModeState.resolve(key, defaultExpanded)
         applySharedActionsExpanded(targetExpanded)
     }
 
