@@ -1,6 +1,6 @@
 # WolfBoard APK size audit
 
-## Measurement
+## Historical measurement — pre-suggestion baseline
 
 A successful CI artifact from the pre-suggestion baseline build (run `47657029033`, commit `ba3cc29b76f87186c2e4489c6a0246b41e7008b6`) was inspected directly.
 
@@ -17,7 +17,7 @@ This measured artifact is the same universal Debug build type used by the reposi
 | `classes.dex` | 40.76 MiB | 10.44 MiB | Debug build is not minified |
 | `classes25.dex` | 15.02 MiB | 5.95 MiB | Debug build is not minified |
 | `classes26.dex` | 8.83 MiB | 3.31 MiB | Debug build is not minified |
-| Han shape language pack SQLite | 7.09 MiB | 3.15 MiB | Provides Zhengma, Boshiamy, and Cangjie basic tables |
+| Han shape language pack SQLite | 7.09 MiB | 3.15 MiB | Historical pre-pruning pack; later reduced to Simplified Zhengma only in PR #18 |
 | Four `libfl_native.so` files | 6.29 MiB total | stored | Native test module only called `dummyAdd(3,4)` |
 | `resources.arsc` | 2.29 MiB | stored | Android resource table/localizations |
 
@@ -70,6 +70,29 @@ The measured Debug APK is **16,965 bytes smaller** than the pre-cleanup HellWolf
 
 Compared with the pre-HellWolfUi Debug baseline (28,530,080 bytes), the current build is **26,337 bytes larger** overall. This remains a small net increase for the new home-screen code and paired companion, without removing keyboard functions or language support.
 
-## Next measurement
+## Current measurements — Stage 3 and engine optimization (2026-12-06)
 
-Build a Beta or Release APK after the cleanup and compare it with the original mod using the same ABI target. Do not remove language packs or locale resources solely to force a smaller number.
+All Debug measurements below are universal Debug APKs produced by the repository CI command `./gradlew clean :app:testDebugUnitTest :app:assembleDebug`.
+
+| Artifact | Workflow run | Exact APK size | Notes |
+|---|---:|---:|---|
+| Before HellWolfUi / after prior cleanup | [47668915970](https://github.com/WolfCody/Wolfboard/actions/runs/47668915970) | 28,530,080 bytes | Pre-motion home screen |
+| After paired-wolf asset repair | [47674411922](https://github.com/WolfCody/Wolfboard/actions/runs/47674411922) | 28,556,417 bytes | Verified 288×144 RGBA pair |
+| Before Zhengma index | [47689977958](https://github.com/WolfCody/Wolfboard/actions/runs/47689977958) | 28,572,801 bytes | Main after HellWolfUi compile fix |
+| After Zhengma index + Latin OSA optimization | [47694181574](https://github.com/WolfCody/Wolfboard/actions/runs/47694181574) | 29,435,021 bytes | Main after PR #33 and PR #35 |
+
+The indexed Zhengma database changes from 3,641,344 bytes / 1,759,099 compressed bytes to 6,381,568 bytes / 2,621,317 compressed bytes. The exact compressed asset increase is **862,218 bytes**, and the Debug APK total increases by the same amount between these two artifacts. The index is a deliberate runtime-performance tradeoff, not an APK-size optimization.
+
+### Release comparison
+
+The isolated minified Release build from [run 47693253426](https://github.com/WolfCody/Wolfboard/actions/runs/47693253426) produced an unsigned universal APK of **7,656,026 bytes**. This measurement is from the source before the Zhengma index was merged; it must not be presented as the post-index Release size.
+
+A repeat Release size audit is running against the current main SHA after PR #33 and PR #35. Record its exact APK size and SHA-256 here after the artifact is available. The Release APK has R8 minification and resource shrinking enabled; Debug APK size should not be used as a proxy for the distributable build.
+
+### Language-pack scope
+
+PR #18 reduced the built-in Chinese database to the Simplified Chinese Zhengma table. The current APK no longer bundles the earlier Boshiamy and Cangjie tables. The current Zhengma database contains 125,290 rows and passes SQLite integrity validation.
+
+## Remaining measurements
+
+Complete the post-index Release measurement and, separately, compare with the original mod using the same build type and ABI target. Do not remove language support or locale resources solely to force a smaller number.
