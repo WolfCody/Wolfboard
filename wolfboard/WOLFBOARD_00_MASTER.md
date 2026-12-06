@@ -16,7 +16,7 @@ WolfBoard is an Android keyboard project based on FlorisBoard v0.5.2. The goal i
 
 - **Stage 1 — LOOK:** WolfBoard visual theme, key presentation, hints, and one-handed panel.
 - **Stage 2 — FEEL:** PawSoundBank, key feedback sounds, no keyboard vibration, popup hints, and spacing adjustments.
-- **Stage 3 — SMARTBAR:** candidates while composing and actions when idle.
+- **Stage 3 — SMARTBAR:** implementation in review; active-word chip, context-aware candidates/actions switching, manual override, and sensitive-field guards are in `WOLFBOARD_STAGE_3_SMARTBAR.md`. CI and on-device acceptance are still pending.
 - **Stage 4 — TRANSLATOR:** an in-keyboard translator with explicit user action and privacy safeguards.
 - **Stage 5 — IDENTITY & RELEASE:** app branding, package identity decision, CI, signing, and release process.
 

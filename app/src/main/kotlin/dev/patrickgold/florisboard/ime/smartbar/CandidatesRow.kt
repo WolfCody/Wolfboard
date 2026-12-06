@@ -77,7 +77,7 @@ fun CandidatesRow(modifier: Modifier = Modifier) {
             .conditional(displayMode == CandidatesDisplayMode.DYNAMIC_SCROLLABLE && candidates.size > 1) {
                 florisHorizontalScroll(scrollbarHeight = CandidatesRowScrollbarHeight)
             },
-        horizontalArrangement = if (candidates.size > 1) {
+        horizontalArrangement = if (candidates.size > 1 || candidates.any { it.isCurrentWordChip }) {
             Arrangement.Start
         } else {
             Arrangement.Center
