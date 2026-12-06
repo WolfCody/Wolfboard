@@ -80,10 +80,6 @@ tasks.withType<Test> {
     useJUnitPlatform()
 }
 
-kover {
-    useJacoco()
-}
-
 dependencies {
     implementation(projects.lib.android)
     implementation(projects.lib.color)
