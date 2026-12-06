@@ -72,3 +72,49 @@ internal object SmartbarModePolicy {
         -> true
     }
 }
+
+
+/**
+ * Identity of the editor situation. The composing text itself is deliberately
+ * omitted, so changing "h" to "he" does not invalidate a manual choice.
+ */
+internal data class SmartbarModeKey(
+    val editorPackage: String?,
+    val inputType: Int,
+    val situation: SmartbarModeSituation,
+)
+
+/**
+ * Keeps a manual shared-row choice until the editor situation changes.
+ *
+ * The class is intentionally free of Android and persistence APIs so that its
+ * lifecycle rules can be tested independently from Compose and the IME service.
+ */
+internal class SmartbarModeStateMachine {
+    private var lastKey: SmartbarModeKey? = null
+    private var manualExpanded: Boolean? = null
+
+    @Synchronized
+    fun resolve(key: SmartbarModeKey, defaultExpanded: Boolean): Boolean {
+        if (lastKey != key) {
+            lastKey = key
+            manualExpanded = null
+        }
+        return manualExpanded ?: defaultExpanded
+    }
+
+    @Synchronized
+    fun setManual(key: SmartbarModeKey, expanded: Boolean) {
+        if (lastKey != key) {
+            lastKey = key
+            manualExpanded = null
+        }
+        manualExpanded = expanded
+    }
+
+    @Synchronized
+    fun reset() {
+        lastKey = null
+        manualExpanded = null
+    }
+}
