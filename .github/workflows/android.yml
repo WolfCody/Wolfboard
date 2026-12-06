@@ -33,7 +33,7 @@ jobs:
           java-version: 17
           distribution: temurin
       - name: Build WolfBoard
-        run: ./gradlew clean :app:assembleDebug
+        run: ./gradlew clean :app:testDebugUnitTest :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: wolfboard-debug-apk
