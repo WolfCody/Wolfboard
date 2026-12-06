@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -99,6 +100,7 @@ private object HellWolfPalette {
     val redHot = Color(0xFFFF4A3A)
     val redTag = Color(0xFFC8252B)
     val redDark = Color(0xFF8A0F12)
+    val redDeep = Color(0xFF2A0507)
     val white = Color(0xFFF2F2F2)
     val gray = Color(0xFFA6A6A6)
     val grayDim = Color(0xFF5A5A5A)
