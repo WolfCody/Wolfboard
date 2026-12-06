@@ -8,6 +8,10 @@ This document tracks the removal of legacy third-party integrations without dest
 - The `dev.patrickgold.compose.tooltip` library was used only by the Smartbar quick-action button. Its tooltip presentation is being moved to the AndroidX Compose Material 3 tooltip API, after which the Patrickgold tooltip dependency can be removed.
 - The old haptic helper and vibration enum were removed as part of the FEEL stage. The manifest retains a merge-removal rule for `android.permission.VIBRATE`.
 
+## Reproducible build pin
+
+The source line originally referenced the unpublished snapshot `20251119T222500Z-SNAPSHOT`. A clean GitHub Actions runner could not resolve the JetPref modules from Google Maven, Maven Central, or the Sonatype snapshot repository, so the build failed before Kotlin compilation. The current cleanup branch pins JetPref temporarily to the published Maven Central release `0.3.1` to restore dependency reproducibility while the full WolfBoard-owned replacement is implemented. This pin does **not** mean the JetPref migration is complete.
+
 ## JetPref: do not remove until replaced
 
 JetPref is not an isolated UI library. The current application uses it across the settings and preference architecture:
