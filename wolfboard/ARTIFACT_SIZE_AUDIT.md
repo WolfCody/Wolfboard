@@ -56,6 +56,20 @@ The HellWolfUi home screen and paired companion increased the Debug APK by **43,
 
 This comparison measures the UI change only; it is not evidence that the benchmark build-type cleanup reduces APK size. No keyboard feature, dictionary, layout, emoji dataset, or localization was removed for this measurement.
 
+
+## Follow-up measurement — paired companion asset cleanup (2026-12-06)
+
+A successful Debug artifact from the same workflow was inspected after removing the obsolete single-wolf sprite and replacing the malformed paired WebP with the verified balanced image.
+
+| Artifact | Workflow run | APK size |
+|---|---:|---:|
+| HellWolfUi before asset cleanup | [47672385493](https://github.com/WolfCody/Wolfboard/actions/runs/47672385493) | 28,573,382 bytes |
+| Paired asset repaired; old sprite removed | [47674411922](https://github.com/WolfCody/Wolfboard/actions/runs/47674411922) | 28,556,417 bytes |
+
+The measured Debug APK is **16,965 bytes smaller** than the pre-cleanup HellWolfUi artifact. The obsolete `wolf_pet.webp` (14,822 bytes) is no longer packaged. The new `wolf_pet_pair.webp` is 8,376 bytes, is RGBA 288×144, and was extracted from the APK and decoded successfully. The difference between APK totals also includes small DEX/build-output variations; do not treat the whole delta as the image-file saving.
+
+Compared with the pre-HellWolfUi Debug baseline (28,530,080 bytes), the current build is **26,337 bytes larger** overall. This remains a small net increase for the new home-screen code and paired companion, without removing keyboard functions or language support.
+
 ## Next measurement
 
 Build a Beta or Release APK after the cleanup and compare it with the original mod using the same ABI target. Do not remove language packs or locale resources solely to force a smaller number.

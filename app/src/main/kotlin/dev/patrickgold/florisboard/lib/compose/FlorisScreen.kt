@@ -68,6 +68,9 @@ interface FlorisScreenScope {
 
     var previewFieldVisible: Boolean
 
+    /** Render the preview keyboard field using the HellWolfUi terminal styling. */
+    var previewFieldHellWolfUi: Boolean
+
     /** Hide the standard app bar when a screen provides its own branded header. */
     var topBarVisible: Boolean
 
@@ -90,6 +93,7 @@ private class FlorisScreenScopeImpl : FlorisScreenScope {
     override var title: String by mutableStateOf("")
     override var navigationIconVisible: Boolean by mutableStateOf(true)
     override var previewFieldVisible: Boolean by mutableStateOf(false)
+    override var previewFieldHellWolfUi: Boolean by mutableStateOf(false)
     override var topBarVisible: Boolean by mutableStateOf(true)
     override var scrollable: Boolean by mutableStateOf(true)
     override var iconSpaceReserved: Boolean by mutableStateOf(true)
@@ -137,6 +141,7 @@ private class FlorisScreenScopeImpl : FlorisScreenScope {
         SideEffect {
             val window = (context as Activity).window
             previewFieldController?.isVisible = previewFieldVisible
+            previewFieldController?.useHellWolfUi = previewFieldHellWolfUi
             window.statusBarColor = Color.Transparent.toArgb()
             if (AndroidVersion.ATLEAST_API29_Q) {
                 window.navigationBarColor = Color.Transparent.toArgb()

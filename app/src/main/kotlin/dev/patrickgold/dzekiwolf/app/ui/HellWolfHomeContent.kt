@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -54,7 +53,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -89,7 +87,6 @@ private object HellWolfPalette {
     val redHot = Color(0xFFFF4A3A)
     val redTag = Color(0xFFC8252B)
     val redDark = Color(0xFF8A0F12)
-    val redDeep = Color(0xFF3A0608)
     val white = Color(0xFFF2F2F2)
     val gray = Color(0xFFA6A6A6)
     val grayDim = Color(0xFF5A5A5A)
@@ -233,34 +230,6 @@ internal fun HellWolfHomeContent(
             )
         }
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 2.dp)
-                .height(45.dp)
-                .drawBehind { drawHudFrame(HellWolfPalette.redDark, 1.3.dp.toPx(), 10.dp.toPx()) }
-                .semantics(mergeDescendants = true) { }
-                .padding(horizontal = 12.dp),
-            contentAlignment = Alignment.CenterStart,
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = "//",
-                    color = HellWolfPalette.red,
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 17.sp,
-                )
-                Text(
-                    text = "  ПРОТЕСТИРУЙТЕ СВОИ НАСТРОЙКИ",
-                    color = HellWolfPalette.gray,
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 10.sp,
-                )
-                Spacer(Modifier.weight(1f))
-                Icon(Icons.Outlined.Keyboard, contentDescription = null, tint = HellWolfPalette.gray, modifier = Modifier.size(19.dp))
-            }
-        }
     }
 }
 
