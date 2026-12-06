@@ -34,6 +34,7 @@ fun HomeScreen() = FlorisScreen {
     topBarVisible = false
     navigationIconVisible = false
     previewFieldVisible = true
+    previewFieldHellWolfUi = true
 
     val navController = LocalNavController.current
     val context = LocalContext.current
