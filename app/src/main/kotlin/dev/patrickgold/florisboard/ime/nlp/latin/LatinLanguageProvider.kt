@@ -106,6 +106,22 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         }
     }
 
+    private suspend fun dictionariesFor(subtype: Subtype): List<LatinWordDictionary> {
+        val supportedLanguages = subtype.locales()
+            .map { it.language.lowercase() }
+            .filter { it == "en" || it == "ru" }
+            .distinct()
+        val missingDictionary = supportedLanguages.any { language ->
+            wordData.withLock { !it.containsKey(language) }
+        }
+        if (missingDictionary) {
+            preload(subtype)
+        }
+        return supportedLanguages.mapNotNull { language ->
+            wordData.withLock { it[language] }
+        }
+    }
+
     override suspend fun spell(
         subtype: Subtype,
         word: String,
@@ -115,15 +131,68 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         allowPossiblyOffensive: Boolean,
         isPrivateSession: Boolean,
     ): SpellingResult {
-        return when (word.lowercase()) {
-            // Use typo for typing errors
-            "typo" -> SpellingResult.typo(arrayOf("typo1", "typo2", "typo3"))
-            // Use grammar error if the algorithm can detect this. On Android 11 and lower grammar errors are visually
-            // marked as typos due to a lack of support
-            "gerror" -> SpellingResult.grammarError(arrayOf("grammar1", "grammar2", "grammar3"))
-            // Use valid word for valid input
-            else -> SpellingResult.validWord()
+        if (word.isBlank() || word.any {
+                !it.isLetter() && it != '\'' && it != '’' && it != '-'
+            }
+        ) {
+            return SpellingResult.unspecified()
         }
+
+        val dictionaries = dictionariesFor(subtype)
+        if (dictionaries.isEmpty()) return SpellingResult.unspecified()
+
+        val locale = subtype.primaryLocale.base
+        val normalizedWord = word.lowercase(locale)
+        if (dictionaries.any { it.contains(normalizedWord) }) {
+            return SpellingResult.validWord()
+        }
+
+        // The bundled Russian list is intentionally small (1,964 entries). Until
+        // it is expanded, do not mark every unlisted Russian word as a typo.
+        if (subtype.primaryLocale.language.equals("ru", ignoreCase = true)) {
+            return SpellingResult.unspecified()
+        }
+
+        if (maxSuggestionCount <= 0) {
+            return SpellingResult.typo(emptyArray())
+        }
+
+        // One edit is enough for short words; longer words can reasonably tolerate
+        // two edits. Adjacent transpositions are handled by the OSA distance metric.
+        val maxEditDistance = if (normalizedWord.length <= 4) 1 else 2
+        val corrections = linkedMapOf<String, WordCorrection>()
+        for (dictionary in dictionaries) {
+            for (correction in dictionary.suggestCorrections(
+                word = normalizedWord,
+                limit = maxSuggestionCount * 8,
+                maxEditDistance = maxEditDistance,
+            )) {
+                if (!allowPossiblyOffensive && correction.word in COMMON_OFFENSIVE_WORDS) continue
+                val current = corrections[correction.word]
+                if (current == null ||
+                    correction.distance < current.distance ||
+                    (correction.distance == current.distance && correction.frequency > current.frequency)
+                ) {
+                    corrections[correction.word] = correction
+                }
+            }
+        }
+
+        val suggestions = corrections.values
+            .sortedWith(
+                compareBy<WordCorrection> { it.distance }
+                    .thenByDescending { it.frequency }
+                    .thenBy { it.word.length }
+                    .thenBy { it.word },
+            )
+            .take(maxSuggestionCount)
+            .map { correction -> applyInputCase(correction.word, word, locale) }
+            .toTypedArray()
+
+        return SpellingResult.typo(
+            suggestions = suggestions,
+            isHighConfidenceResult = suggestions.isNotEmpty(),
+        )
     }
 
     override suspend fun suggest(
@@ -144,9 +213,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         }
 
         val prefix = composingText.lowercase(subtype.primaryLocale.base)
-        val dictionaries = subtype.locales().mapNotNull { locale ->
-            wordData.withLock { it[locale.language.lowercase()] }
-        }
+        val dictionaries = dictionariesFor(subtype)
         if (dictionaries.isEmpty()) return emptyList()
 
         val matches = linkedMapOf<String, Int>()
