@@ -1,6 +1,6 @@
 # WolfBoard — Stage 2: FEEL (DONE — new sound code compile-checked, UI parts static-checked, not built)
 
-Base for this stage: `wolfboard-src-stage1.zip` (FlorisBoard v0.5.2 + Stage 1 look). Reference for comfort: owner's screenshot 1 (Gboard-style keyboard).
+Base for this stage: `wolfboard-src-stage1.zip` (FlorisBoard v0.5.2 + Stage 1 look). Visual reference: a compact, Gboard-style keyboard.
 
 ## Result
 - **Paw sounds** (`PawSoundBank.kt`, new): the 7 WAVs in `assets/ime/sfx/` play through a `SoundPool` at the moment the finger **touches** the key
