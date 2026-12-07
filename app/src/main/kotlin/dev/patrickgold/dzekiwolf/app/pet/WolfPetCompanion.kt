@@ -24,233 +24,186 @@ import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
-import android.view.Choreographer
+import android.view.MotionEvent
 import android.view.View
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
+import dev.patrickgold.dzekiwolf.app.ui.HudFrameDrawable
+import dev.patrickgold.dzekiwolf.app.ui.HudMono
+import dev.patrickgold.dzekiwolf.app.ui.HudMonoBold
+import dev.patrickgold.dzekiwolf.app.ui.HudPalette
+import dev.patrickgold.dzekiwolf.app.ui.hudDp
+import dev.patrickgold.dzekiwolf.app.ui.hudSp
 import dev.patrickgold.florisboard.R
 import kotlin.math.sin
 
 /**
- * WolfBoard's paired companion banner.
+ * WOLF // COMPANION card: Black Wolf Jack on a HUD panel, with the same red aura and glowing eyes
+ * as in the wolfmeji app. He breathes, looks around, hops from side to side, and jumps when tapped.
+ * Driven by the home screen's frame loop through [tick]; nothing runs while the screen is hidden.
  *
- * The original DzekiWolf sprite and the friendly companion sprite share the
- * same amount of visual space. The animation stays in this in-app view only:
- * it creates no overlay, service, notification, or extra permission.
+ * The existing paired artwork is cropped to its dark wolf half, avoiding a duplicate binary asset.
  */
-@Composable
-fun WolfPetCompanion(
-    modifier: Modifier = Modifier,
-    auraPulse: Float = 1f,
-) {
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = 3.dp)
-            .height(170.dp)
-            .drawBehind {
-                val stroke = 1.5.dp.toPx()
-                val cut = 12.dp.toPx()
-                val path = Path().apply {
-                    moveTo(cut, stroke / 2f)
-                    lineTo(size.width - stroke / 2f, stroke / 2f)
-                    lineTo(size.width - stroke / 2f, size.height - cut)
-                    lineTo(size.width - cut, size.height - stroke / 2f)
-                    lineTo(stroke / 2f, size.height - stroke / 2f)
-                    lineTo(stroke / 2f, cut)
-                    close()
-                }
-                drawPath(path, Color(0xF2080808))
-                drawPath(
-                    path,
-                    Color(0xFFC8252B).copy(alpha = 0.55f + auraPulse.coerceIn(0f, 1f) * 0.45f),
-                    style = Stroke(width = stroke),
-                )
-                // HellWolfUi corner brackets.
-                val tick = 9.dp.toPx()
-                val red = Color(0xFFFF2020)
-                drawLine(red, androidx.compose.ui.geometry.Offset(size.width - tick, stroke), androidx.compose.ui.geometry.Offset(size.width - stroke, stroke), 2.dp.toPx())
-                drawLine(red, androidx.compose.ui.geometry.Offset(size.width - stroke, stroke), androidx.compose.ui.geometry.Offset(size.width - stroke, tick), 2.dp.toPx())
-                drawLine(red, androidx.compose.ui.geometry.Offset(stroke, size.height - stroke), androidx.compose.ui.geometry.Offset(tick, size.height - stroke), 2.dp.toPx())
-                drawLine(red, androidx.compose.ui.geometry.Offset(stroke, size.height - tick), androidx.compose.ui.geometry.Offset(stroke, size.height - stroke), 2.dp.toPx())
-            }
-            .padding(horizontal = 12.dp, vertical = 9.dp),
-    ) {
-        Column {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "WOLF // COMPANION",
-                        color = Color(0xFFFF3038),
-                        fontFamily = FontFamily.Monospace,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 12.sp,
-                        letterSpacing = 1.0.sp,
-                    )
-                    Text(
-                        text = "YOUR TWO WOLVES ARE EXPLORING",
-                        color = Color(0xFFA6A6A6),
-                        fontFamily = FontFamily.Monospace,
-                        fontSize = 9.sp,
-                    )
-                }
-                Text(
-                    text = "PAIR 02/02",
-                    color = Color(0xFF5A5A5A),
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 9.sp,
-                )
-            }
-            AndroidView(
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                factory = { context -> WolfPetView(context).also { it.setAuraPulse(auraPulse) } },
-                update = { it.setAuraPulse(auraPulse) },
-            )
-        }
+internal class WolfCompanionView(context: Context) : View(context) {
+    private val sprite: Bitmap? = BitmapFactory.decodeResource(resources, R.drawable.wolf_pet_pair)?.let { source ->
+        val halfWidth = (source.width / 2).coerceAtLeast(1)
+        Bitmap.createBitmap(source, 0, 0, halfWidth, source.height)
     }
-}
-
-/**
- * A light breathing/bobbing loop, active only while this view is attached and
- * visible. Both characters are rendered at equal scale in fixed left/right slots.
- */
-private class WolfPetView(context: Context) : View(context) {
-    private val pairedSprite: Bitmap? = BitmapFactory.decodeResource(resources, R.drawable.wolf_pet_pair)
+    private val motion = JackMotion()
+    private val frame = HudFrameDrawable(
+        hudDp(12f), hudDp(1.5f), HudPalette.RED_TAG, HudPalette.PANEL, hudDp(9f),
+    )
+    private val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = HudMonoBold
+        color = 0xFFFF3038.toInt()
+        textSize = hudSp(12f)
+        letterSpacing = 0.08f
+    }
+    private val subPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = HudMono
+        color = HudPalette.GRAY
+        textSize = hudSp(9.5f)
+    }
+    private val tagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = HudMono
+        color = HudPalette.GRAY_DIM
+        textSize = hudSp(9.5f)
+        textAlign = Paint.Align.RIGHT
+    }
     private val spritePaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-    private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    private val auraPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         shader = RadialGradient(
-            0f, 0f, 1f,
-            intArrayOf(0x45FF2020, 0x18FF2020, 0x00FF2020),
-            floatArrayOf(0f, 0.58f, 1f),
-            Shader.TileMode.CLAMP,
+            0f, 0f, 1f, intArrayOf(0xFFFF1A1A.toInt(), 0x00FF1A1A), floatArrayOf(0f, 1f), Shader.TileMode.CLAMP,
         )
     }
-    private val floorPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    private val eyePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        shader = RadialGradient(
+            0f, 0f, 1f,
+            intArrayOf(0xFFFFE0D0.toInt(), 0xFFFF2020.toInt(), 0x00FF2020),
+            floatArrayOf(0f, 0.35f, 1f), Shader.TileMode.CLAMP,
+        )
+    }
+    private val floorPaint = Paint().apply {
         color = 0x553A0608
-        strokeWidth = resources.displayMetrics.density
+        strokeWidth = hudDp(1f)
         style = Paint.Style.STROKE
     }
-    private val destination = RectF()
-    private var phase = 0f
-    private var lastFrameNanos = 0L
-    private var frameLoopRunning = false
-
-    fun setAuraPulse(pulse: Float) {
-        glowPaint.alpha = (150 + 105 * pulse.coerceIn(0f, 1f)).toInt()
-        invalidate()
-    }
-
-    private val frameCallback: Choreographer.FrameCallback = Choreographer.FrameCallback { frameTimeNanos ->
-        if (!frameLoopRunning || !isAttachedToWindow || windowVisibility != VISIBLE) {
-            stopFrameLoop()
-        } else {
-            val dt = if (lastFrameNanos == 0L) 0.016f
-            else ((frameTimeNanos - lastFrameNanos) / 1_000_000_000f).coerceIn(0f, 0.05f)
-            lastFrameNanos = frameTimeNanos
-            phase += dt
-            postInvalidateOnAnimation()
-            Choreographer.getInstance().postFrameCallback(frameCallback)
-        }
-    }
+    private val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF000000.toInt() }
+    private val dst = RectF()
+    private val hit = RectF()
+    private var t = 0f
+    private var downInside = false
 
     init {
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-        isClickable = false
-        isFocusable = false
-        contentDescription = "Two WolfBoard wolf companions"
+        contentDescription = "Black Wolf Jack companion. Tap to make him jump."
     }
 
-    override fun onAttachedToWindow() {
-        super.onAttachedToWindow()
-        startFrameLoop()
+    fun tick(dtMs: Long) {
+        val dt = dtMs.coerceIn(0L, 100L) / 1000f
+        t += dt
+        motion.update(dt)
+        frame.setPulse(0.5f + 0.5f * sin(t * 1.9f))
+        invalidate()
     }
 
-    override fun onDetachedFromWindow() {
-        stopFrameLoop()
-        super.onDetachedFromWindow()
-    }
-
-    override fun onWindowVisibilityChanged(visibility: Int) {
-        super.onWindowVisibilityChanged(visibility)
-        if (visibility == VISIBLE) startFrameLoop() else stopFrameLoop()
-    }
-
-    private fun startFrameLoop() {
-        if (frameLoopRunning || !isAttachedToWindow || windowVisibility != VISIBLE) return
-        frameLoopRunning = true
-        lastFrameNanos = 0L
-        Choreographer.getInstance().postFrameCallback(frameCallback)
-    }
-
-    private fun stopFrameLoop() {
-        if (!frameLoopRunning) return
-        frameLoopRunning = false
-        Choreographer.getInstance().removeFrameCallback(frameCallback)
-        lastFrameNanos = 0L
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        frame.setBounds(0, 0, w, h)
     }
 
     override fun onDraw(canvas: Canvas) {
-        super.onDraw(canvas)
-        if (width <= 0 || height <= 0) return
+        val w = width.toFloat()
+        val h = height.toFloat()
+        frame.draw(canvas)
 
-        val density = resources.displayMetrics.density
-        val firstX = width * 0.27f
-        val secondX = width * 0.73f
-        val radius = minOf(width * 0.22f, height * 0.58f)
-        drawGlow(canvas, firstX, height * 0.54f, radius)
-        drawGlow(canvas, secondX, height * 0.54f, radius)
+        val padX = hudDp(12f)
+        canvas.drawText("WOLF // COMPANION", padX, hudDp(21f), titlePaint)
+        canvas.drawText("BLACK WOLF JACK // PATROL MODE", padX, hudDp(34f), subPaint)
+        canvas.drawText("UNIT 01/01", w - padX, hudDp(21f), tagPaint)
 
-        val bob = sin(phase * 2.0f) * density * 1.8f
-        pairedSprite?.let { bitmap ->
-            val aspect = bitmap.width.toFloat() / bitmap.height.toFloat()
-            val maxHeight = height * 0.90f
-            val maxWidth = width * 0.94f
-            val spriteHeight = minOf(maxHeight, maxWidth / aspect)
-            val spriteWidth = spriteHeight * aspect
-            destination.set(
-                (width - spriteWidth) / 2f,
-                height * 0.51f - spriteHeight / 2f - bob,
-                (width + spriteWidth) / 2f,
-                height * 0.51f + spriteHeight / 2f - bob,
-            )
-            canvas.drawBitmap(bitmap, null, destination, spritePaint)
-        }
+        val bmp = sprite ?: return
+        val top = hudDp(42f)
+        val floorY = h - hudDp(18f)
+        val hop = hudDp(14f)
+        val spriteH = (floorY - top - hop * 0.2f) * 0.98f
+        val spriteW = spriteH * bmp.width / bmp.height
+        val minC = padX + spriteW / 2f
+        val maxC = w - padX - spriteW / 2f
+        val cx = minC + (maxC - minC).coerceAtLeast(0f) * motion.x
+        val lift = motion.lift * hop
+        val pulse = 0.5f + 0.5f * sin(t * 2.6f)
 
-        canvas.drawLine(
-            width * 0.08f,
-            height * 0.94f,
-            width * 0.92f,
-            height * 0.94f,
-            floorPaint,
-        )
-    }
-
-    private fun drawGlow(canvas: Canvas, x: Float, y: Float, radius: Float) {
+        // Aura, clipped to the panel.
         canvas.save()
-        canvas.translate(x, y)
-        canvas.scale(radius, radius)
-        canvas.drawCircle(0f, 0f, 1f, glowPaint)
+        canvas.clipRect(hudDp(2f), hudDp(2f), w - hudDp(2f), h - hudDp(2f))
+        auraPaint.alpha = ((70f + 70f * pulse + 90f * motion.flash)).toInt().coerceIn(0, 255)
+        val auraR = spriteH * (0.95f + 0.06f * pulse + 0.30f * motion.flash)
+        canvas.translate(cx, floorY - lift - spriteH * 0.48f)
+        canvas.scale(auraR, auraR)
+        canvas.drawCircle(0f, 0f, 1f, auraPaint)
         canvas.restore()
+
+        // Floor line and hop shadow.
+        canvas.drawLine(padX, floorY + hudDp(3f), w - padX, floorY + hudDp(3f), floorPaint)
+        shadowPaint.alpha = (150f * (1f - 0.35f * motion.lift.coerceAtMost(1.5f))).toInt().coerceIn(0, 255)
+        val shadowRx = spriteW * 0.34f * (1f - 0.12f * motion.lift.coerceAtMost(1.5f))
+        canvas.drawOval(cx - shadowRx, floorY + hudDp(0.5f), cx + shadowRx, floorY + hudDp(5.5f), shadowPaint)
+
+        val breathe = 1f + 0.012f * sin(t * 2.2f)
+        val sx = 1f - 0.05f * motion.squash
+        val sy = (1f + 0.07f * motion.squash) * breathe
+        canvas.save()
+        canvas.translate(cx, floorY - lift)
+        canvas.rotate(motion.tilt)
+        canvas.scale(sx * motion.facing, sy)
+        dst.set(-spriteW / 2f, -spriteH, spriteW / 2f, 0f)
+        canvas.drawBitmap(bmp, null, dst, spritePaint)
+        // Eye glow approximates the original artwork's eye positions in the cropped left sprite.
+        val eyeAlpha = (150f + 105f * pulse + 100f * motion.flash).toInt().coerceIn(0, 255)
+        eyePaint.alpha = eyeAlpha
+        val eyeR = spriteH * (0.050f + 0.014f * pulse + 0.030f * motion.flash)
+        for (i in 0 until 2) {
+            val fx = if (i == 0) EYE_L_X else EYE_R_X
+            canvas.save()
+            canvas.translate((fx - 0.5f) * spriteW, -spriteH + EYE_Y * spriteH)
+            canvas.scale(eyeR, eyeR)
+            canvas.drawCircle(0f, 0f, 1f, eyePaint)
+            canvas.restore()
+        }
+        canvas.restore()
+
+        hit.set(cx - spriteW / 2f, floorY - lift - spriteH, cx + spriteW / 2f, floorY - lift)
     }
 
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                downInside = hit.contains(event.x, event.y)
+                return downInside
+            }
+            MotionEvent.ACTION_UP -> {
+                val was = downInside
+                downInside = false
+                if (was && hit.contains(event.x, event.y)) {
+                    motion.poke()
+                    performClick()
+                }
+                return was
+            }
+            MotionEvent.ACTION_CANCEL -> {
+                downInside = false
+                return false
+            }
+        }
+        return downInside
+    }
+
+    override fun performClick(): Boolean {
+        super.performClick()
+        return true
+    }
+
+    private companion object {
+        const val EYE_L_X = 0.42f
+        const val EYE_R_X = 0.58f
+        const val EYE_Y = 0.34f
+    }
 }
