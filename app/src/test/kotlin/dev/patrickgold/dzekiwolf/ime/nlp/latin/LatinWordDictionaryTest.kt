@@ -156,4 +156,48 @@ class LatinWordDictionaryTest {
         return matrix[left.length][right.length]
     }
 
+
+    @Test
+    fun `bounded prefix selection matches full ranking for several prefixes and limits`() {
+        val words = mapOf(
+            "al" to 255,
+            "all" to 40,
+            "also" to 255,
+            "alter" to 255,
+            "albatross" to 50,
+            "algebra" to 50,
+            "alpha" to 10,
+            "alps" to 10,
+            "beta" to 255,
+            "better" to 90,
+            "zebra" to 200,
+        )
+        val testDictionary = LatinWordDictionary(words)
+
+        for (prefix in listOf("a", "al", "alp", "b", "z", "missing")) {
+            for (limit in listOf(1, 2, 4, 8)) {
+                val expected = words.entries
+                    .filter { (word, _) -> word.startsWith(prefix) && word != prefix }
+                    .sortedWith(
+                        compareByDescending<Map.Entry<String, Int>> { it.value }
+                            .thenBy { it.key.length }
+                            .thenBy { it.key },
+                    )
+                    .take(limit)
+                    .map { it.key }
+
+                assertEquals(expected, testDictionary.suggest(prefix, limit).map { it.first },
+                    "prefix=$prefix, limit=$limit")
+            }
+        }
+    }
+
+    @Test
+    fun `bounded prefix selection excludes the exact typed word`() {
+        val testDictionary = LatinWordDictionary(
+            mapOf("a" to 255, "able" to 100, "about" to 200),
+        )
+        assertEquals(listOf("about", "able"), testDictionary.suggest("a", 5).map { it.first })
+    }
+
 }
