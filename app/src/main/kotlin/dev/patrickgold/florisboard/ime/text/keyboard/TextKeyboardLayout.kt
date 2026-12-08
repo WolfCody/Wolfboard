@@ -22,6 +22,17 @@ import android.content.Context
 import android.view.MotionEvent
 import android.view.animation.AccelerateInterpolator
 import androidx.compose.foundation.border
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material3.Text
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.draw.zIndex
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.absoluteOffset
@@ -296,6 +307,17 @@ fun TextKeyboardLayout(
         }
 
         popupUiController.RenderPopups()
+        if (controller.isCursorLensVisible) {
+            CursorMagnifierPreview(
+                before = controller.cursorLensBefore,
+                selected = controller.cursorLensSelected,
+                after = controller.cursorLensAfter,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .offset(y = (-46).dp)
+                    .zIndex(30f),
+            )
+        }
     }
 
     LaunchedEffect(Unit) {
@@ -406,6 +428,14 @@ private class TextKeyboardLayoutController(
 
     private var initSelectionStart: Int = 0
     private var initSelectionEnd: Int = 0
+    var isCursorLensVisible by mutableStateOf(false)
+        private set
+    var cursorLensBefore by mutableStateOf("")
+        private set
+    var cursorLensSelected by mutableStateOf("")
+        private set
+    var cursorLensAfter by mutableStateOf("")
+        private set
     var isGliding by mutableStateOf(false)
 
     val glideTypingDetector = GlideTypingGesture.Detector(context)
@@ -556,6 +586,7 @@ private class TextKeyboardLayoutController(
 
     private fun onTouchDownInternal(event: MotionEvent, pointer: TouchPointer) {
         flogDebug(LogTopic.TEXT_KEYBOARD_VIEW) { "pointer=$pointer" }
+        clearCursorLens()
 
         val key = keyboard.getKeyForPos(event.getX(pointer.index), event.getY(pointer.index))
         if (key != null && key.isEnabled) {
@@ -696,6 +727,11 @@ private class TextKeyboardLayoutController(
 
     private fun onTouchCancelInternal(event: MotionEvent, pointer: TouchPointer) {
         flogDebug(LogTopic.TEXT_KEYBOARD_VIEW) { "pointer=$pointer" }
+        if (pointer.initialKey?.computedData?.code == KeyCode.SPACE ||
+            pointer.initialKey?.computedData?.code == KeyCode.CJK_SPACE
+        ) {
+            clearCursorLens()
+        }
         pointer.pressedKeyInfo?.cancelJobs()
         pointer.pressedKeyInfo = null
 
@@ -831,6 +867,34 @@ private class TextKeyboardLayoutController(
         }
     }
 
+    private fun updateCursorLens() {
+        val state = keyboardManager.activeState
+        if (editorInstance.activeInfo.isRawInputEditor ||
+            state.keyVariation == KeyVariation.PASSWORD ||
+            state.isIncognitoMode
+        ) {
+            clearCursorLens()
+            return
+        }
+
+        val inputConnection = FlorisImeService.currentInputConnection() ?: return
+        val before = inputConnection.getTextBeforeCursor(10, 0)?.toString().orEmpty()
+        val selected = inputConnection.getSelectedText(0)?.toString().orEmpty()
+        val after = inputConnection.getTextAfterCursor(10, 0)?.toString().orEmpty()
+
+        cursorLensBefore = before.takeLast(8).replace('\n', ' ').replace('\r', ' ')
+        cursorLensSelected = selected.take(4).replace('\n', ' ').replace('\r', ' ')
+        cursorLensAfter = after.take(8).replace('\n', ' ').replace('\r', ' ')
+        isCursorLensVisible = true
+    }
+
+    private fun clearCursorLens() {
+        isCursorLensVisible = false
+        cursorLensBefore = ""
+        cursorLensSelected = ""
+        cursorLensAfter = ""
+    }
+
     private fun handleSpaceSwipe(event: SwipeGesture.Event): Boolean {
         val pointer = pointerMap.findById(event.pointerId) ?: return false
 
@@ -848,6 +912,7 @@ private class TextKeyboardLayoutController(
                                     editorInstance.massSelection.begin()
                                 }
                                 keyboardManager.handleArrow(KeyCode.ARROW_LEFT, count)
+                                updateCursorLens()
                             }
                         }
                         true
@@ -867,6 +932,7 @@ private class TextKeyboardLayoutController(
                                     editorInstance.massSelection.begin()
                                 }
                                 keyboardManager.handleArrow(KeyCode.ARROW_RIGHT, count)
+                                updateCursorLens()
                             }
                         }
                         true
@@ -876,7 +942,9 @@ private class TextKeyboardLayoutController(
                 }
                 else -> false
             }
-            SwipeGesture.Type.TOUCH_UP -> when (event.direction) {
+            SwipeGesture.Type.TOUCH_UP -> {
+                clearCursorLens()
+                when (event.direction) {
                 SwipeGesture.Direction.LEFT -> {
                     prefs.gestures.spaceBarSwipeLeft.get().let {
                         when {
@@ -1008,3 +1076,75 @@ private class TextKeyboardLayoutController(
         }
     }
 }
+
+@Composable
+private fun CursorMagnifierPreview(
+    before: String,
+    selected: String,
+    after: String,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(14.dp)
+    Column(
+        modifier = modifier
+            .background(Color(0xF51A0D11), shape)
+            .border(1.dp, Color(0xFFE50914), shape)
+            .padding(horizontal = 12.dp, vertical = 7.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = before.ifEmpty { " " },
+                color = Color(0xFFF5EFF0),
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+            )
+            if (selected.isNotEmpty()) {
+                Text(
+                    text = selected,
+                    color = Color(0xFFFFA4AC),
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                )
+            }
+            Spacer(modifier = Modifier.width(2.dp))
+            Box(
+                modifier = Modifier
+                    .width(2.dp)
+                    .height(24.dp)
+                    .background(Color(0xFFE50914), RoundedCornerShape(1.dp)),
+            )
+            Text(
+                text = after.ifEmpty { " " },
+                color = Color(0xFFF5EFF0),
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+            )
+        }
+        androidx.compose.foundation.Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(4.dp),
+        ) {
+            val centerX = size.width / 2f
+            drawLine(
+                color = Color(0xFFE50914),
+                start = Offset(0f, size.height / 2f),
+                end = Offset(size.width, size.height / 2f),
+                strokeWidth = 1.5.dp.toPx(),
+                cap = StrokeCap.Round,
+            )
+            drawLine(
+                color = Color(0xFFFF6973),
+                start = Offset(centerX, 0f),
+                end = Offset(centerX, size.height),
+                strokeWidth = 2.dp.toPx(),
+                cap = StrokeCap.Round,
+            )
+        }
+    }
+}
+
