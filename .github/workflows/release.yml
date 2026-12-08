@@ -108,7 +108,7 @@ jobs:
           files: app/build/outputs/apk/release/app-release.apk
           fail_on_unmatched_files: true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wolfboard-release-candidate-apk
           path: app/build/outputs/apk/release/app-release.apk
