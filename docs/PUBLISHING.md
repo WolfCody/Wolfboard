@@ -10,4 +10,4 @@ The responsive site is in `docs/index.html`. The workflow `.github/workflows/pub
 4. Merge the page and workflow changes into `main`, or manually run **Publish WolfBoard project page** from the Actions tab.
 5. Open the successful deployment run. Its environment section contains the exact `page_url`.
 
-The site is not considered published until that deployment succeeds. The page currently labels version `0.5.2-wolf1` as a release candidate and does not claim that a stable APK is available.
+The site is not considered published until that deployment succeeds. It labels version `0.5.2-wolf1` as a signed release draft pending physical-device acceptance; it does not claim that a public stable APK is available.
