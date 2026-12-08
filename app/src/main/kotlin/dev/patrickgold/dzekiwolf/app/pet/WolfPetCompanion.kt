@@ -43,12 +43,13 @@ import kotlin.math.sin
  * WolfBoard Stage 5: the glowing-eye overlay ("red lasers") was removed. It was drawn at guessed
  * positions that did not match the artwork; the red pupils are already part of the sprite itself.
  *
- * The existing paired artwork is cropped to its dark wolf half, avoiding a duplicate binary asset.
+ * The paired artwork's right half contains the clearly rendered Jack sprite. The old left-half
+ * silhouette blended into the near-black HUD and made the mascot appear missing.
  */
 internal class WolfCompanionView(context: Context) : View(context) {
     private val sprite: Bitmap? = BitmapFactory.decodeResource(resources, R.drawable.wolf_pet_pair)?.let { source ->
-        val halfWidth = (source.width / 2).coerceAtLeast(1)
-        Bitmap.createBitmap(source, 0, 0, halfWidth, source.height)
+        val splitX = (source.width / 2).coerceAtMost(source.width - 1)
+        Bitmap.createBitmap(source, splitX, 0, source.width - splitX, source.height)
     }
     private val motion = JackMotion()
     private val frame = HudFrameDrawable(
