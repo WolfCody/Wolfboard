@@ -18,7 +18,7 @@ WolfBoard is an Android keyboard project based on FlorisBoard v0.5.2. The goal i
 - **Stage 2 — FEEL:** PawSoundBank, key feedback sounds, no keyboard vibration, popup hints, and spacing adjustments.
 - **Stage 3 — SMARTBAR:** done and accepted on a device; active-word chip, context-aware candidates/actions switching, manual override, and sensitive-field guards are in `WOLFBOARD_STAGE_3_SMARTBAR.md`.
 - **Stage 4 — TRANSLATOR:** done, builds in CI and works on a device (translate bar, Google/MyMemory, settings, new red-blue icon); see `WOLFBOARD_STAGE_4_TRANSLATOR.md`.
-- **Stage 5 — IDENTITY & RELEASE:** implemented, awaiting CI and on-device acceptance; name, version `0.5.2-wolf1`, optional persistent signing key, manual release workflow, credits. The package ID decision is still open. See `WOLFBOARD_STAGE_5_RELEASE.md` and `SIGNING.md`.
+- **Stage 5 — IDENTITY & RELEASE:** WolfBoard name, version `0.5.2-wolf1`, in-app credits, and persistent signing are implemented. Release ID is `com.dzekiwolf.wolfboard`; a successful main CI run prepares a draft stable release that stays unpublished until device acceptance. See `WOLFBOARD_STAGE_5_RELEASE.md` and `SIGNING.md`.
 
 See the root [ROADMAP.md](../ROADMAP.md) for the current status and acceptance expectations.
 
@@ -29,6 +29,10 @@ See the root [ROADMAP.md](../ROADMAP.md) for the current status and acceptance e
 - `gradle/` — Gradle wrapper and version catalogs.
 - `wolfboard/` — WolfBoard-specific project documentation.
 
-## Important migration note
+## Android application identity
 
-The Android namespace and application ID still use the upstream package identity in this development line. Changing them is a separate migration because it affects Android component names, upgrades, stored preferences, providers, database schemas, and extension identifiers. Do not perform a global text replacement without a migration plan and tests.
+The release application ID is `com.dzekiwolf.wolfboard`; debug and beta use `.debug` and `.beta` suffixes. The internal Gradle namespace and source package paths remain upstream-compatible for now.
+
+This is a separate Android install identity from the previous `dev.patrickgold.florisboard` app, so it does not update that installation in place. Export a backup from the old app, install WolfBoard, enable it again in Android keyboard settings, and import the backup. Restore accepts archives from both package families.
+
+Keep upstream source namespaces, legacy extension identifiers, provider compatibility, and Room database schema history intact unless a separately planned migration and tests cover them.

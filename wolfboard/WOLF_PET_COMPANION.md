@@ -3,7 +3,7 @@
 WolfBoard's in-app home screen includes a small animated companion based on the owner's supplied DZW wolfmeji v1.2 project and original wolf artwork.
 
 ## Included
-- The owner's supplied wolf sprite, cropped to its non-transparent bounds and optimized to a 384 px WebP while preserving the original drawing and tail signature.
+- The owner's supplied paired wolf artwork, using the **left near-black Jack panel** (not the lighter right-hand variation), cropped to its non-transparent bounds and optimized to WebP while preserving the original drawing.
 - An in-app-only Compose card styled with Wolfmeji's black, red, and monospace visual language.
 - A lightweight Android View that animates walking, turning, bobbing, and a soft red aura behind the wolf (the glowing-eye overlay was removed in Stage 5).
 

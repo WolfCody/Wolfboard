@@ -1,13 +1,13 @@
 # WolfBoard — Stage 5: BRAND & RELEASE (handoff)
 
-Status: **source changes merged; final CI and device acceptance pending.** GitHub Actions is the authoritative compile/test/signature check. The release-candidate workflow creates a draft pre-release only after unit tests, APK assembly, and signing verification pass. A physical-device installation, keyboard activation, typing, translation, and backup/restore check are still required before public stable release.
+Status: **source changes merged; CI and physical-device acceptance pending.** GitHub Actions is the authoritative compile/test/signature check. A successful main CI run automatically starts the signed stable-release workflow and creates a draft `v0.5.2-wolf1` release. The draft remains unpublished until physical-device installation, keyboard activation, typing, translation, and backup/restore checks pass.
 
 ## What the owner gets
 - **Red lasers removed.** The glowing-eye overlay in `WolfCompanionView` was drawn at guessed positions (about 0.42 / 0.58 of the sprite width) while Jack's real red pupils sit near 0.60 / 0.70, so the glow floated beside his face. The overlay code is deleted; his own red pupils and the soft red aura behind him stay.
 - **Name:** nothing visible is still called FlorisBoard. Launcher label `WolfBoard` (release), `WolfBoard Debug`, `WolfBoard Beta`; the About screen got a credit line.
 - **Version `0.5.2-wolf1`** (`gradle.properties`; versionCode stays 117). Debug builds show `0.5.2-wolf1-debug+<hash>` in the HUD BUILD line and in About.
 - **Persistent signing (opt-in).** The repo is public, so no key is committed. A helper script makes your own key, you paste three values into GitHub Secrets, and from then on every CI APK has the same signature and installs over the previous one with settings kept. Without the secrets nothing changes (temporary debug key). Steps: `wolfboard/SIGNING.md`.
-- **CI:** `android.yml` prepares the persistent key from secrets, tests and builds the debug APK, verifies signatures, and builds the signed release APK on trusted main/manual runs. The manual release workflow runs unit tests and creates a draft pre-release with the signed APK attached after signature verification.
+- **CI/release:** `android.yml` prepares the persistent key from secrets, tests and builds the debug APK, verifies signatures, and builds the signed release APK on trusted main runs. `release.yml` runs after a successful main CI (or manual dispatch), re-tests and re-builds the signed APK, verifies the certificate and creates a draft stable release `v0.5.2-wolf1`.
 - **Credits:** About shows "A DZW keyboard · fork of FlorisBoard"; Settings ▸ About ▸ **License and credits** shows a credits/notice block before the Apache 2.0 text; README and `NOTICE-WOLFBOARD.md` carry the same attribution; ROADMAP and the repo overview were brought up to date.
 
 ## Android application identity — migrated
@@ -35,7 +35,7 @@ Changed: `.github/workflows/android.yml`, `.gitignore` (more key file names), `a
 2. Wolf card on the settings home: no red dots beside his face, aura still pulses, tap still makes him jump.
 3. About: credit line under the name; "License and credits" opens the notice, then the Apache text.
 4. Confirm the signing certificate subject is `CN=WolfBoard` and its SHA-256 fingerprint remains identical across trusted builds. Back up the previous installation, install the new application ID, enable the keyboard again, and import the backup.
-5. Run **WolfBoard Release Candidate** only after CI is green. Review the resulting draft pre-release; do not publish it until device acceptance is complete.
+5. After green main CI, review the automatically prepared draft stable release `v0.5.2-wolf1`; do not publish it until device acceptance is complete.
 
 ## Known limits
 - The release build is minified (R8) and has never been run on a device; the debug APK stays the safe daily driver until it is tested.
