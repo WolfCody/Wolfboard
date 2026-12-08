@@ -986,6 +986,7 @@ private class TextKeyboardLayoutController(
             }
         }
     }
+    }
 
     override fun onGlideAddPoint(point: GlideTypingGesture.Detector.Position) {
         if (isGlideEnabled) {
