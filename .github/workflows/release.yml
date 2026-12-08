@@ -1,23 +1,30 @@
-name: WolfBoard Release Candidate
+name: WolfBoard Release
 
-# Manual only. This workflow creates a DRAFT GitHub pre-release after the build
-# and signing checks pass. Review and test the draft before publishing it.
+# Run after a successful WolfBoard CI run on main, or manually from Actions.
+# Always create a DRAFT stable release. Publish it only after device acceptance.
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["WolfBoard CI"]
+    types: [completed]
+    branches:
+      - main
 
 permissions:
   contents: write
 
 concurrency:
-  group: wolfboard-release-candidate
+  group: wolfboard-release
   cancel-in-progress: false
 
 jobs:
   release:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           submodules: recursive
 
       - uses: gradle/actions/wrapper-validation@v6
@@ -89,28 +96,28 @@ jobs:
             exit 1
           fi
           {
-            echo "### WolfBoard release candidate"
+            echo "### WolfBoard stable release draft"
             echo "Application ID: com.dzekiwolf.wolfboard"
             stat -c 'APK size: %s bytes' "$APK"
             sha256sum "$APK"
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Create draft GitHub pre-release
+      - name: Create draft stable GitHub release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v0.5.2-wolf1-rc1
-          target_commitish: ${{ github.sha }}
-          name: WolfBoard 0.5.2-wolf1 — Release Candidate 1
-          body_path: docs/releases/v0.5.2-wolf1-rc1.md
+          tag_name: v0.5.2-wolf1
+          target_commitish: ${{ github.event.workflow_run.head_sha || github.sha }}
+          name: WolfBoard 0.5.2-wolf1
+          body_path: docs/releases/v0.5.2-wolf1.md
           draft: true
-          prerelease: true
+          prerelease: false
           make_latest: false
           files: app/build/outputs/apk/release/app-release.apk
           fail_on_unmatched_files: true
 
       - uses: actions/upload-artifact@v7
         with:
-          name: wolfboard-release-candidate-apk
+          name: wolfboard-release-apk
           path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
