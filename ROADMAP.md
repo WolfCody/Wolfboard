@@ -39,12 +39,13 @@ WolfBoard is developed in small, reviewable stages. Stability, typing responsive
 
 ## Stage 5 — IDENTITY & RELEASE
 
-**Implemented, awaiting CI and on-device acceptance** (see `wolfboard/WOLFBOARD_STAGE_5_RELEASE.md`)
+**Source migration merged; final CI and physical-device validation pending** (see `wolfboard/WOLFBOARD_STAGE_5_RELEASE.md`)
 
-- Name WolfBoard, version `0.5.2-wolf1`, icon from Stage 4.
-- Optional persistent signing key through GitHub Secrets (nothing secret in the public repo), manual signed release workflow, obsolete workflow removed.
-- Credits and upstream attribution in the app (Settings > About > License and credits), README and `wolfboard/NOTICE-WOLFBOARD.md`.
-- Package-ID migration is decided separately because it changes installation, upgrades, and existing preferences.
+- WolfBoard name, version `0.5.2-wolf1`, red-blue icon, and in-app attribution are in place.
+- Release application ID: `com.dzekiwolf.wolfboard` (debug and beta use `.debug` and `.beta` suffixes).
+- CI builds and verifies signed APKs; the manual release workflow prepares a draft pre-release after unit tests and signing checks pass.
+- The first candidate is `v0.5.2-wolf1-rc1`. It must pass CI and be exercised on a physical device before being published as a public release.
+- Old-package backup archives remain importable. See the install/backup migration notes in the README.
 
 ## Continuous engineering work
 
