@@ -16,6 +16,9 @@
 
 package dev.patrickgold.florisboard.app.settings.keyboard
 
+import dev.patrickgold.florisboard.ime.onehanded.ONE_HANDED_ZOOM_MAX_PERCENT
+import dev.patrickgold.florisboard.ime.onehanded.ONE_HANDED_ZOOM_MIN_PERCENT
+
 import androidx.compose.runtime.Composable
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.LocalNavController
@@ -116,8 +119,8 @@ fun KeyboardScreen() = FlorisScreen {
                 prefs.keyboard.oneHandedModeScaleFactor,
                 title = stringRes(R.string.pref__keyboard__one_handed_mode_scale_factor__label),
                 valueLabel = { stringRes(R.string.unit__percent__symbol, "v" to it) },
-                min = 70,
-                max = 94, // WolfBoard: allow slimmer panel
+                min = ONE_HANDED_ZOOM_MIN_PERCENT,
+                max = ONE_HANDED_ZOOM_MAX_PERCENT, // WolfBoard: allow slimmer panel
                 stepIncrement = 1,
                 enabledIf = { prefs.keyboard.oneHandedModeEnabled.isTrue() },
             )

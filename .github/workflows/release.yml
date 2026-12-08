@@ -49,31 +49,45 @@ jobs:
           WOLFBOARD_KEY_PASSWORD: ${{ secrets.WOLFBOARD_KEY_PASSWORD }}
         run: ./gradlew clean :app:assembleRelease
 
-      - name: Check the APK and record its certificate
+      - name: Verify release APK signature and record build metadata
         shell: bash
         run: |
+          set -euo pipefail
           APK="app/build/outputs/apk/release/app-release.apk"
-          if [ ! -f "$APK" ]; then
-            echo "::error::$APK was not produced (an unsigned APK means the signing values were not picked up)."
+          if [ ! -s "$APK" ]; then
+            echo "::error::$APK was not produced (the release build must be signed)."
             ls -la app/build/outputs/apk/release || true
             exit 1
           fi
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-          APKSIGNER=""
-          if [ -n "$SDK" ] && [ -d "$SDK/build-tools" ]; then
-            LATEST="$(ls -1 "$SDK/build-tools" | sort -V | tail -1)"
-            [ -x "$SDK/build-tools/$LATEST/apksigner" ] && APKSIGNER="$SDK/build-tools/$LATEST/apksigner"
+          if [ -z "$SDK" ] || [ ! -d "$SDK/build-tools" ]; then
+            echo "::error::Android SDK build-tools were not found; the release signature cannot be verified."
+            exit 1
+          fi
+          LATEST="$(find "$SDK/build-tools" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -V | tail -n 1)"
+          APKSIGNER="$SDK/build-tools/$LATEST/apksigner"
+          if [ ! -x "$APKSIGNER" ]; then
+            echo "::error::apksigner was not found at $APKSIGNER"
+            exit 1
+          fi
+          set +e
+          VERIFY_OUTPUT="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
+          VERIFY_STATUS=$?
+          set -e
+          printf '%s\n' "$VERIFY_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$VERIFY_STATUS" -ne 0 ]; then
+            echo "::error::apksigner rejected the release APK (exit $VERIFY_STATUS)."
+            exit "$VERIFY_STATUS"
+          fi
+          if ! printf '%s\n' "$VERIFY_OUTPUT" | grep -q 'CN=WolfBoard'; then
+            echo "::error::The release APK is not signed by the persistent WolfBoard certificate."
+            exit 1
           fi
           {
             echo "### WolfBoard release APK"
             stat -c '%n: %s bytes' "$APK"
             sha256sum "$APK"
           } | tee -a "$GITHUB_STEP_SUMMARY"
-          if [ -n "$APKSIGNER" ]; then
-            "$APKSIGNER" verify --print-certs "$APK" | grep -E "Signer #1 certificate (DN|SHA-256)" | tee -a "$GITHUB_STEP_SUMMARY"
-          else
-            echo "::warning::apksigner not found, signature was not verified."
-          fi
 
       - uses: actions/upload-artifact@v4
         with:

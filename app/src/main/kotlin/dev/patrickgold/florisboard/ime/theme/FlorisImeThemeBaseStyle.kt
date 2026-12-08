@@ -360,8 +360,8 @@ val FlorisImeThemeBaseStyle = SnyggStylesheet.v2 {
     }
 
     FlorisImeUi.OneHandedPanel.elementName {
-        background = rgbaColor(27, 94, 32)
-        foreground = rgbaColor(238, 238, 238)
+        background = rgbaColor(24, 8, 12)
+        foreground = rgbaColor(245, 236, 238)
     }
 
     FlorisImeUi.SubtypePanel.elementName {

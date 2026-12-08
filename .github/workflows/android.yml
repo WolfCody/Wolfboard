@@ -32,43 +32,127 @@ jobs:
           java-version: 17
           distribution: temurin
 
-      # Optional persistent signing key, see wolfboard/SIGNING.md. Without the secrets the APK is
-      # signed with a temporary debug key (every build then needs the old one uninstalled first).
-      - name: Prepare signing key (optional)
+      # Secrets are withheld from fork pull requests. Main builds require the persistent key.
+      - name: Prepare signing key
         env:
           WOLFBOARD_KEYSTORE_BASE64: ${{ secrets.WOLFBOARD_KEYSTORE_BASE64 }}
           WOLFBOARD_KEYSTORE_PASSWORD: ${{ secrets.WOLFBOARD_KEYSTORE_PASSWORD }}
           WOLFBOARD_KEY_ALIAS: ${{ secrets.WOLFBOARD_KEY_ALIAS }}
+        shell: bash
         run: |
+          set -euo pipefail
           if [ -n "$WOLFBOARD_KEYSTORE_BASE64" ]; then
             if [ -z "$WOLFBOARD_KEYSTORE_PASSWORD" ] || [ -z "$WOLFBOARD_KEY_ALIAS" ]; then
-              echo "::error::WOLFBOARD_KEYSTORE_BASE64 is set, but WOLFBOARD_KEYSTORE_PASSWORD or WOLFBOARD_KEY_ALIAS is missing. See wolfboard/SIGNING.md"
+              echo "::error::The keystore secret is set, but its password or alias is missing. See wolfboard/SIGNING.md"
               exit 1
             fi
-            printf '%s' "$WOLFBOARD_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/wolfboard.jks" \
-              || { echo "::error::Secret WOLFBOARD_KEYSTORE_BASE64 is not valid base64. See wolfboard/SIGNING.md"; exit 1; }
+            if ! printf '%s' "$WOLFBOARD_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/wolfboard.jks"; then
+              echo "::error::WOLFBOARD_KEYSTORE_BASE64 is not valid base64."
+              exit 1
+            fi
+            if [ ! -s "$RUNNER_TEMP/wolfboard.jks" ]; then
+              echo "::error::The decoded WolfBoard keystore is empty."
+              exit 1
+            fi
             echo "WOLFBOARD_KEYSTORE_FILE=$RUNNER_TEMP/wolfboard.jks" >> "$GITHUB_ENV"
             echo "Persistent WolfBoard signing key found."
+          elif [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
+            echo "::error::Release builds require WOLFBOARD_KEYSTORE_BASE64, WOLFBOARD_KEYSTORE_PASSWORD and WOLFBOARD_KEY_ALIAS. See wolfboard/SIGNING.md"
+            exit 1
           else
-            echo "::warning::No WolfBoard signing secrets: this APK gets a temporary debug key, so uninstall the previous build first. See wolfboard/SIGNING.md"
+            echo "No release secrets are exposed to this pull request; debug-only validation will run."
           fi
 
-      - name: Build WolfBoard
+      - name: Test and build debug APK
         env:
           WOLFBOARD_KEYSTORE_PASSWORD: ${{ secrets.WOLFBOARD_KEYSTORE_PASSWORD }}
           WOLFBOARD_KEY_ALIAS: ${{ secrets.WOLFBOARD_KEY_ALIAS }}
           WOLFBOARD_KEY_PASSWORD: ${{ secrets.WOLFBOARD_KEY_PASSWORD }}
         run: ./gradlew clean :app:testDebugUnitTest :app:assembleDebug
-      - name: Show signing certificate
-        continue-on-error: true
+
+      - name: Verify debug APK signature
         shell: bash
         run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/debug/app-debug.apk"
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-          LATEST="$(ls -1 "$SDK/build-tools" | sort -V | tail -1)"
-          # Same SHA-256 on every run = the new APK installs over the old one.
-          "$SDK/build-tools/$LATEST/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk \
-            | grep -E "Signer #1 certificate (DN|SHA-256)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ ! -f "$APK" ] || [ -z "$SDK" ] || [ ! -d "$SDK/build-tools" ]; then
+            echo "::error::Debug APK or Android SDK build-tools were not found."
+            exit 1
+          fi
+          LATEST="$(find "$SDK/build-tools" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -V | tail -n 1)"
+          APKSIGNER="$SDK/build-tools/$LATEST/apksigner"
+          if [ ! -x "$APKSIGNER" ]; then
+            echo "::error::apksigner was not found at $APKSIGNER"
+            exit 1
+          fi
+          set +e
+          VERIFY_OUTPUT="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
+          VERIFY_STATUS=$?
+          set -e
+          printf '%s\n' "$VERIFY_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$VERIFY_STATUS" -ne 0 ]; then
+            echo "::error::apksigner rejected the debug APK (exit $VERIFY_STATUS)."
+            exit "$VERIFY_STATUS"
+          fi
+          if [ "$GITHUB_EVENT_NAME" != "pull_request" ] && ! printf '%s\n' "$VERIFY_OUTPUT" | grep -q 'CN=WolfBoard'; then
+            echo "::error::The debug APK is not signed by the persistent WolfBoard certificate."
+            exit 1
+          fi
+
       - uses: actions/upload-artifact@v4
         with:
           name: wolfboard-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      # Release APK is built and signed on main/manual runs, never from fork PRs.
+      - name: Build signed release APK
+        if: github.event_name != 'pull_request'
+        env:
+          WOLFBOARD_KEYSTORE_PASSWORD: ${{ secrets.WOLFBOARD_KEYSTORE_PASSWORD }}
+          WOLFBOARD_KEY_ALIAS: ${{ secrets.WOLFBOARD_KEY_ALIAS }}
+          WOLFBOARD_KEY_PASSWORD: ${{ secrets.WOLFBOARD_KEY_PASSWORD }}
+        run: ./gradlew :app:assembleRelease
+
+      - name: Verify release APK signature
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/release/app-release.apk"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [ ! -s "$APK" ] || [ -z "$SDK" ] || [ ! -d "$SDK/build-tools" ]; then
+            echo "::error::Release APK or Android SDK build-tools were not found."
+            exit 1
+          fi
+          LATEST="$(find "$SDK/build-tools" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -V | tail -n 1)"
+          APKSIGNER="$SDK/build-tools/$LATEST/apksigner"
+          if [ ! -x "$APKSIGNER" ]; then
+            echo "::error::apksigner was not found at $APKSIGNER"
+            exit 1
+          fi
+          set +e
+          VERIFY_OUTPUT="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
+          VERIFY_STATUS=$?
+          set -e
+          printf '%s\n' "$VERIFY_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$VERIFY_STATUS" -ne 0 ]; then
+            echo "::error::apksigner rejected the release APK (exit $VERIFY_STATUS)."
+            exit "$VERIFY_STATUS"
+          fi
+          if ! printf '%s\n' "$VERIFY_OUTPUT" | grep -q 'CN=WolfBoard'; then
+            echo "::error::The release APK is not signed by the persistent WolfBoard certificate."
+            exit 1
+          fi
+          {
+            sha256sum "$APK"
+            stat -c 'Release APK size: %s bytes' "$APK"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: wolfboard-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
