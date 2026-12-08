@@ -19,7 +19,6 @@ package dev.patrickgold.florisboard.ime.onehanded
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -176,19 +175,6 @@ private fun OneHandedZoomControl(
                 .weight(1f)
                 .fillMaxWidth()
                 .padding(horizontal = 10.dp, vertical = 5.dp)
-                .pointerInput(value) {
-                    detectTapGestures { position ->
-                        val trackInset = 7.dp.toPx()
-                        val trackBottom = (size.height - trackInset).coerceAtLeast(trackInset + 1f)
-                        val selected = oneHandedZoomPercentFromPosition(
-                            positionY = position.y,
-                            trackTop = trackInset,
-                            trackBottom = trackBottom,
-                        )
-                        previewValue = selected.toFloat()
-                        if (selected != value) onValueChange(selected)
-                    }
-                }
                 .pointerInput(value) {
                     val trackInset = 7.dp.toPx()
                     val trackTop = trackInset
