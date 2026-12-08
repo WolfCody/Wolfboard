@@ -39,12 +39,12 @@ WolfBoard is developed in small, reviewable stages. Stability, typing responsive
 
 ## Stage 5 — IDENTITY & RELEASE
 
-**Source migration merged; final CI and physical-device validation pending** (see `wolfboard/WOLFBOARD_STAGE_5_RELEASE.md`)
+**Identity and release workflow implemented; current CI and physical-device acceptance pending** (see `wolfboard/WOLFBOARD_STAGE_5_RELEASE.md`)
 
 - WolfBoard name, version `0.5.2-wolf1`, red-blue icon, and in-app attribution are in place.
 - Release application ID: `com.dzekiwolf.wolfboard` (debug and beta use `.debug` and `.beta` suffixes).
-- CI builds and verifies signed APKs; the manual release workflow prepares a draft pre-release after unit tests and signing checks pass.
-- The first candidate is `v0.5.2-wolf1-rc1`. It must pass CI and be exercised on a physical device before being published as a public release.
+- Successful main CI automatically starts the signed release workflow and prepares a **draft stable release** tagged `v0.5.2-wolf1`.
+- The draft remains unpublished until physical-device checks pass: install, keyboard activation, normal typing, translator privacy, and backup/restore.
 - Old-package backup archives remain importable. See the install/backup migration notes in the README.
 
 ## Continuous engineering work
