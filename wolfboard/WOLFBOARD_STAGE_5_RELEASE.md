@@ -10,15 +10,20 @@ Status: **implemented, not compiled.** Checked here: both workflows parse as YAM
 - **CI:** `android.yml` prepares the key from secrets (clear error if only some secrets exist), builds as before, prints the certificate SHA-256 in the job summary, and no longer triggers on the `wolfboard-cleanup` branch. New manual `release.yml` builds the minified, signed release APK. `release-size-audit.yml` is deleted.
 - **Credits:** About shows "A DZW keyboard · fork of FlorisBoard"; Settings ▸ About ▸ **License and credits** shows a credits/notice block before the Apache 2.0 text; README and `NOTICE-WOLFBOARD.md` carry the same attribution; ROADMAP and the repo overview were brought up to date.
 
-## applicationId — NOT changed (asked, waiting for the owner)
-Current ids: release `dev.patrickgold.florisboard`, debug `dev.patrickgold.florisboard.debug`, beta `….beta`. The Android namespace (`dev.patrickgold.florisboard`, all class names and `R`) stays in any case.
+## Android application identity — migrated
 
-If the owner chooses a new id (suggested: `com.dzekiwolf.wolfboard`, matching his other apps):
-1. Change `applicationId` in `app/build.gradle.kts` (debug/beta keep their suffixes). Provider authorities and the IME check already use `BuildConfig.APPLICATION_ID` / `${applicationId}`.
-2. `app/…/settings/advanced/RestoreScreen.kt`: `Restore.PACKAGE_NAME` is compared with `startsWith` on the backup's package name. Backups made by the new id would be rejected, so accept both prefixes.
-3. `fastlane/obtainium/stable.json` and `preview.json` hold the old ids; update them.
-4. Consequences for the owner: the keyboard must be enabled again in system settings and settings start fresh; export a backup first (Settings ▸ Advanced ▸ Backup). It also stops release builds from clashing with a real FlorisBoard install.
-5. Build once with the new id, uninstall the old app, install.
+The owner selected `com.dzekiwolf.wolfboard` as the WolfBoard-owned Android application ID.
+
+- Release: `com.dzekiwolf.wolfboard`
+- Debug: `com.dzekiwolf.wolfboard.debug`
+- Beta: `com.dzekiwolf.wolfboard.beta`
+- Gradle `namespace`, app source package names, manifest component classes, and shared-library packages remain unchanged for now. They are internal source/resource identities, not the public Android install ID.
+- Provider authorities already use `${applicationId}`; IME registration checks `BuildConfig.APPLICATION_ID`, so they follow the new ID automatically.
+- Restore accepts both `com.dzekiwolf.wolfboard` and the previous `dev.patrickgold.florisboard` package families.
+- Obtainium stable and preview metadata now point to the matching new release and beta IDs.
+
+**Install consequence:** this is a new Android app identity, not an in-place update over an installation using `dev.patrickgold.florisboard`. Export a backup first (Settings ▸ Advanced ▸ Backup), install the new WolfBoard APK, enable WolfBoard again in Android keyboard settings, and import the backup. The previous installation can remain installed until the new one is verified.
+
 
 ## Files
 New: `.github/workflows/release.yml`, `wolfboard/SIGNING.md`, `wolfboard/signing/make-keystore.sh`, this file.
