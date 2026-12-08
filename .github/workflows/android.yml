@@ -100,7 +100,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wolfboard-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
@@ -150,7 +150,7 @@ jobs:
             stat -c 'Release APK size: %s bytes' "$APK"
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.event_name != 'pull_request'
         with:
           name: wolfboard-release-apk
