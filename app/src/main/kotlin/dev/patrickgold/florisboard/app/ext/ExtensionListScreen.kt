@@ -148,7 +148,7 @@ fun ExtensionListScreen(type: ExtensionListScreenType, showUpdate: Boolean) = Fl
                             },
                             icon = Icons.Default.Edit,
                             text = stringRes(R.string.action__edit),
-                            enabled = extensionManager.canDelete(ext),
+                            enabled = ext is ThemeExtension && extensionManager.canDelete(ext),
                         )
                     }
                 }
