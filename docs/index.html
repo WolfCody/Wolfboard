@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111014">
+  <meta name="description" content="WolfBoard is a wolf-inspired Android keyboard with a bold red identity, familiar typing tools, and a focus on comfortable typing.">
+  <title>WolfBoard — Your keyboard, your pack</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111014;
+      --surface: #1a171c;
+      --surface-2: #211b21;
+      --line: #38272e;
+      --text: #f7f0f2;
+      --muted: #c1b2b8;
+      --red: #e50914;
+      --red-soft: #ff6b76;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 78% 8%, rgba(229,9,20,.16), transparent 34rem),
+        linear-gradient(180deg, #151116 0%, var(--bg) 42rem);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--red-soft); text-decoration-thickness: .08em; text-underline-offset: .2em; }
+    a:hover { color: white; }
+    a:focus-visible { outline: 3px solid var(--red-soft); outline-offset: 4px; border-radius: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { color:var(--text); text-decoration:none; font-weight:800; letter-spacing:.08em; }
+    .navlinks { display:flex; flex-wrap:wrap; gap:18px; }
+    .navlinks a { color:var(--muted); text-decoration:none; font-size:.94rem; }
+    .hero { display:grid; grid-template-columns: 1.05fr .95fr; align-items:center; gap:40px; padding:74px 0 66px; }
+    .eyebrow { color:var(--red-soft); font-size:.78rem; font-weight:800; letter-spacing:.19em; text-transform:uppercase; }
+    h1 { margin:.35rem 0 .6rem; font-size:clamp(3rem, 8vw, 5.6rem); line-height:.98; letter-spacing:-.065em; }
+    .lead { color:var(--muted); font-size:clamp(1.05rem, 2vw, 1.25rem); max-width:38rem; }
+    .hero-art { width:100%; max-width:510px; justify-self:end; filter:drop-shadow(0 24px 50px rgba(229,9,20,.12)); }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; padding:12px 19px; border-radius:10px; border:1px solid var(--line); font-weight:750; text-decoration:none; }
+    .button.primary { color:#fff; background:var(--red); border-color:var(--red); }
+    .button.secondary { color:var(--text); background:rgba(255,255,255,.03); }
+    .status { display:inline-flex; gap:9px; align-items:center; margin-top:28px; padding:8px 12px; border:1px solid #5c343a; border-radius:999px; background:rgba(229,9,20,.08); color:#ffd7db; font-size:.9rem; }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--red-soft); box-shadow:0 0 12px var(--red); }
+    section { padding:54px 0; border-top:1px solid rgba(255,255,255,.07); }
+    h2 { margin:0 0 10px; font-size:clamp(1.8rem, 4vw, 2.6rem); letter-spacing:-.04em; }
+    .section-lead { color:var(--muted); max-width:48rem; margin:0 0 28px; }
+    .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+    .card { min-height:168px; padding:22px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(145deg, var(--surface-2), var(--surface)); }
+    .card h3 { margin:0 0 8px; font-size:1.08rem; }
+    .card p { margin:0; color:var(--muted); }
+    .specs { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:22px; }
+    .spec { padding:16px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.025); }
+    .spec strong { display:block; color:var(--red-soft); font-size:.78rem; text-transform:uppercase; letter-spacing:.09em; }
+    .spec span { display:block; margin-top:4px; font-weight:700; overflow-wrap:anywhere; }
+    .notice { padding:20px 22px; border-left:3px solid var(--red); border-radius:0 12px 12px 0; background:rgba(229,9,20,.07); color:var(--muted); }
+    .notice strong { color:var(--text); }
+    footer { padding:30px 0 44px; border-top:1px solid rgba(255,255,255,.07); color:var(--muted); font-size:.92rem; }
+    @media (max-width:800px) {
+      .hero { grid-template-columns:1fr; padding-top:54px; }
+      .hero-art { justify-self:center; max-width:440px; grid-row:1; }
+      .grid { grid-template-columns:1fr 1fr; }
+      .specs { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:520px) {
+      .wrap { width:min(calc(100% - 28px), var(--max)); }
+      .nav { align-items:flex-start; flex-direction:column; }
+      .navlinks { gap:13px; }
+      .grid { grid-template-columns:1fr; }
+      .specs { grid-template-columns:1fr 1fr; }
+      section { padding:42px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">WOLFBOARD</a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#release">Release</a>
+        <a href="#privacy">Privacy</a>
+        <a href="https://github.com/WolfCody/Wolfboard">Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">A keyboard with its own character</div>
+        <h1>WolfBoard</h1>
+        <p class="lead">A wolf-inspired Android keyboard with a bold red identity, thoughtful typing tools, and a little more personality in every key press.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/WolfCody/Wolfboard/actions">View build status</a>
+          <a class="button secondary" href="https://github.com/WolfCody/Wolfboard/releases">GitHub Releases</a>
+        </div>
+        <div class="status"><span class="dot" aria-hidden="true"></span>Release candidate in validation · no stable APK published yet</div>
+      </div>
+      <img class="hero-art" src="./media/wolfboard-hero.webp" alt="WolfBoard dark wolf mascot artwork" width="510">
+    </div>
+
+    <section id="features">
+      <div class="eyebrow">Made for everyday typing</div>
+      <h2>Tools with a little wolf spirit.</h2>
+      <p class="section-lead">WolfBoard keeps the familiar keyboard foundation and adds its own look, sound, companion, and focused quality-of-life improvements.</p>
+      <div class="grid">
+        <article class="card"><h3>Wolf Red identity</h3><p>A dark red visual style, tuned key appearance, key hints, and a custom launcher identity.</p></article>
+        <article class="card"><h3>Paw key feedback</h3><p>Dedicated typing sounds and no keyboard vibration, with long-press hints kept clear.</p></article>
+        <article class="card"><h3>Smartbar</h3><p>Word candidates while composing and quick actions when the input field is empty.</p></article>
+        <article class="card"><h3>Optional translator</h3><p>A translation bar with language controls and an in-field preview. Network use is opt-in.</p></article>
+        <article class="card"><h3>One-handed tools</h3><p>Adjust keyboard width and use the Space-bar cursor magnifier while moving through text.</p></article>
+        <article class="card"><h3>Jack companion</h3><p>A small animated wolf companion brings a little personality to the settings experience.</p></article>
+      </div>
+    </section>
+
+    <section id="release">
+      <div class="eyebrow">First release candidate</div>
+      <h2>0.5.2-wolf1</h2>
+      <p class="section-lead">The first WolfBoard-owned Android package is being prepared. The draft release workflow runs unit tests, builds the minified APK, and verifies its persistent signing certificate before attaching the APK to a draft pre-release.</p>
+      <div class="specs">
+        <div class="spec"><strong>Version code</strong><span>117</span></div>
+        <div class="spec"><strong>Minimum Android</strong><span>8.0 · API 26</span></div>
+        <div class="spec"><strong>Release channel</strong><span>Candidate</span></div>
+        <div class="spec"><strong>Application ID</strong><span>com.dzekiwolf.wolfboard</span></div>
+      </div>
+      <div class="notice" style="margin-top:20px"><strong>Installation note:</strong> this package ID is different from the previous FlorisBoard-based installation. Export a backup first, install WolfBoard, enable it again in Android keyboard settings, and restore your backup. Keep the old app until the new one has been checked.</div>
+    </section>
+
+    <section id="privacy">
+      <div class="eyebrow">Your typing stays yours</div>
+      <h2>Privacy, clearly explained.</h2>
+      <p class="section-lead">Ordinary keyboard typing stays on the device. The translator is optional and sends only the text entered into its translation field (including selected text brought into that field) and language choices to the configured provider. Translation services have their own privacy policies and may log requests.</p>
+      <a class="button secondary" href="https://github.com/WolfCody/Wolfboard/blob/main/PRIVACY.md">Read the privacy notice</a>
+    </section>
+
+    <section>
+      <div class="eyebrow">Open source</div>
+      <h2>Built in the open.</h2>
+      <p class="section-lead">WolfBoard is based on FlorisBoard v0.5.2 and is distributed under Apache License 2.0, with upstream copyright and attribution notices retained.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/WolfCody/Wolfboard">Explore the source</a>
+        <a class="button secondary" href="https://github.com/WolfCody/Wolfboard/issues">Report an issue</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>WolfBoard</strong> · Created by WolfCody · Apache License 2.0<br>
+      Based on FlorisBoard v0.5.2. This page describes a release candidate, not a stable release.
+    </div>
+  </footer>
+</body>
+</html>
