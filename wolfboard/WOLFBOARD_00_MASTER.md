@@ -16,9 +16,9 @@ WolfBoard is an Android keyboard project based on FlorisBoard v0.5.2. The goal i
 
 - **Stage 1 — LOOK:** WolfBoard visual theme, key presentation, hints, and one-handed panel.
 - **Stage 2 — FEEL:** PawSoundBank, key feedback sounds, no keyboard vibration, popup hints, and spacing adjustments.
-- **Stage 3 — SMARTBAR:** implementation in review; active-word chip, context-aware candidates/actions switching, manual override, and sensitive-field guards are in `WOLFBOARD_STAGE_3_SMARTBAR.md`. CI and on-device acceptance are still pending.
-- **Stage 4 — TRANSLATOR:** implemented (translate bar, Google/MyMemory, settings, new red-blue icon), awaiting CI and on-device acceptance; see `WOLFBOARD_STAGE_4_TRANSLATOR.md`.
-- **Stage 5 — IDENTITY & RELEASE:** app branding, package identity decision, CI, signing, and release process.
+- **Stage 3 — SMARTBAR:** done and accepted on a device; active-word chip, context-aware candidates/actions switching, manual override, and sensitive-field guards are in `WOLFBOARD_STAGE_3_SMARTBAR.md`.
+- **Stage 4 — TRANSLATOR:** done, builds in CI and works on a device (translate bar, Google/MyMemory, settings, new red-blue icon); see `WOLFBOARD_STAGE_4_TRANSLATOR.md`.
+- **Stage 5 — IDENTITY & RELEASE:** implemented, awaiting CI and on-device acceptance; name, version `0.5.2-wolf1`, optional persistent signing key, manual release workflow, credits. The package ID decision is still open. See `WOLFBOARD_STAGE_5_RELEASE.md` and `SIGNING.md`.
 
 See the root [ROADMAP.md](../ROADMAP.md) for the current status and acceptance expectations.
 
@@ -26,7 +26,6 @@ See the root [ROADMAP.md](../ROADMAP.md) for the current status and acceptance e
 
 - `app/` — Android application and keyboard implementation.
 - `lib/` — shared Android, Compose, Kotlin, color, and theme infrastructure.
-- `libnative/` — native integration.
 - `gradle/` — Gradle wrapper and version catalogs.
 - `wolfboard/` — WolfBoard-specific project documentation.
 

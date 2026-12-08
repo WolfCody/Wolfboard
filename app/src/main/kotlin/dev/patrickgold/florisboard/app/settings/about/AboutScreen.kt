@@ -77,6 +77,12 @@ fun AboutScreen() = FlorisScreen {
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(top = 16.dp),
             )
+            // WolfBoard Stage 5: short credit line; the full notice is under "License and credits".
+            Text(
+                text = stringRes(R.string.about__credits_line),
+                fontSize = 13.sp,
+                modifier = Modifier.padding(top = 4.dp),
+            )
         }
         Preference(
             icon = Icons.Outlined.Info,

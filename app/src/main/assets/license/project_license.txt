@@ -1,3 +1,30 @@
+WOLFBOARD
+by DZW. A personal keyboard built on FlorisBoard.
+
+BASED ON FLORISBOARD v0.5.2
+Copyright (C) The FlorisBoard Contributors
+https://github.com/florisboard/florisboard
+
+WolfBoard is a separate fork. It is not affiliated
+with or endorsed by the FlorisBoard project. Both
+are licensed under the Apache License 2.0; the full
+text follows below.
+
+WOLFBOARD ADDITIONS
+Red theme, capsule keys, paw sounds without
+vibration, smart candidate bar, translator bar,
+new settings home and app icon.
+
+TRANSLATOR
+Text typed in the translate bar is sent over HTTPS
+to Google Translate or MyMemory, nothing else.
+Details: PRIVACY.md in the repository.
+
+LIBRARIES
+See "Third-party licenses" in About.
+
+==================================================
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/

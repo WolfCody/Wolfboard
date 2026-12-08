@@ -36,9 +36,12 @@ import dev.patrickgold.florisboard.R
 import kotlin.math.sin
 
 /**
- * WOLF // COMPANION card: Black Wolf Jack on a HUD panel, with the same red aura and glowing eyes
- * as in the wolfmeji app. He breathes, looks around, hops from side to side, and jumps when tapped.
+ * WOLF // COMPANION card: Black Wolf Jack on a HUD panel, with the same soft red aura as in the
+ * wolfmeji app. He breathes, looks around, hops from side to side, and jumps when tapped.
  * Driven by the home screen's frame loop through [tick]; nothing runs while the screen is hidden.
+ *
+ * WolfBoard Stage 5: the glowing-eye overlay ("red lasers") was removed. It was drawn at guessed
+ * positions that did not match the artwork; the red pupils are already part of the sprite itself.
  *
  * The existing paired artwork is cropped to its dark wolf half, avoiding a duplicate binary asset.
  */
@@ -72,13 +75,6 @@ internal class WolfCompanionView(context: Context) : View(context) {
     private val auraPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         shader = RadialGradient(
             0f, 0f, 1f, intArrayOf(0xFFFF1A1A.toInt(), 0x00FF1A1A), floatArrayOf(0f, 1f), Shader.TileMode.CLAMP,
-        )
-    }
-    private val eyePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        shader = RadialGradient(
-            0f, 0f, 1f,
-            intArrayOf(0xFFFFE0D0.toInt(), 0xFFFF2020.toInt(), 0x00FF2020),
-            floatArrayOf(0f, 0.35f, 1f), Shader.TileMode.CLAMP,
         )
     }
     private val floorPaint = Paint().apply {
@@ -156,18 +152,6 @@ internal class WolfCompanionView(context: Context) : View(context) {
         canvas.scale(sx * motion.facing, sy)
         dst.set(-spriteW / 2f, -spriteH, spriteW / 2f, 0f)
         canvas.drawBitmap(bmp, null, dst, spritePaint)
-        // Eye glow approximates the original artwork's eye positions in the cropped left sprite.
-        val eyeAlpha = (150f + 105f * pulse + 100f * motion.flash).toInt().coerceIn(0, 255)
-        eyePaint.alpha = eyeAlpha
-        val eyeR = spriteH * (0.050f + 0.014f * pulse + 0.030f * motion.flash)
-        for (i in 0 until 2) {
-            val fx = if (i == 0) EYE_L_X else EYE_R_X
-            canvas.save()
-            canvas.translate((fx - 0.5f) * spriteW, -spriteH + EYE_Y * spriteH)
-            canvas.scale(eyeR, eyeR)
-            canvas.drawCircle(0f, 0f, 1f, eyePaint)
-            canvas.restore()
-        }
         canvas.restore()
 
         hit.set(cx - spriteW / 2f, floorY - lift - spriteH, cx + spriteW / 2f, floorY - lift)
@@ -199,11 +183,5 @@ internal class WolfCompanionView(context: Context) : View(context) {
     override fun performClick(): Boolean {
         super.performClick()
         return true
-    }
-
-    private companion object {
-        const val EYE_L_X = 0.42f
-        const val EYE_R_X = 0.58f
-        const val EYE_Y = 0.34f
     }
 }

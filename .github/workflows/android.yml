@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - wolfboard-cleanup
   workflow_dispatch:
   pull_request:
     branches:
@@ -32,8 +31,43 @@ jobs:
         with:
           java-version: 17
           distribution: temurin
+
+      # Optional persistent signing key, see wolfboard/SIGNING.md. Without the secrets the APK is
+      # signed with a temporary debug key (every build then needs the old one uninstalled first).
+      - name: Prepare signing key (optional)
+        env:
+          WOLFBOARD_KEYSTORE_BASE64: ${{ secrets.WOLFBOARD_KEYSTORE_BASE64 }}
+          WOLFBOARD_KEYSTORE_PASSWORD: ${{ secrets.WOLFBOARD_KEYSTORE_PASSWORD }}
+          WOLFBOARD_KEY_ALIAS: ${{ secrets.WOLFBOARD_KEY_ALIAS }}
+        run: |
+          if [ -n "$WOLFBOARD_KEYSTORE_BASE64" ]; then
+            if [ -z "$WOLFBOARD_KEYSTORE_PASSWORD" ] || [ -z "$WOLFBOARD_KEY_ALIAS" ]; then
+              echo "::error::WOLFBOARD_KEYSTORE_BASE64 is set, but WOLFBOARD_KEYSTORE_PASSWORD or WOLFBOARD_KEY_ALIAS is missing. See wolfboard/SIGNING.md"
+              exit 1
+            fi
+            printf '%s' "$WOLFBOARD_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/wolfboard.jks" \
+              || { echo "::error::Secret WOLFBOARD_KEYSTORE_BASE64 is not valid base64. See wolfboard/SIGNING.md"; exit 1; }
+            echo "WOLFBOARD_KEYSTORE_FILE=$RUNNER_TEMP/wolfboard.jks" >> "$GITHUB_ENV"
+            echo "Persistent WolfBoard signing key found."
+          else
+            echo "::warning::No WolfBoard signing secrets: this APK gets a temporary debug key, so uninstall the previous build first. See wolfboard/SIGNING.md"
+          fi
+
       - name: Build WolfBoard
+        env:
+          WOLFBOARD_KEYSTORE_PASSWORD: ${{ secrets.WOLFBOARD_KEYSTORE_PASSWORD }}
+          WOLFBOARD_KEY_ALIAS: ${{ secrets.WOLFBOARD_KEY_ALIAS }}
+          WOLFBOARD_KEY_PASSWORD: ${{ secrets.WOLFBOARD_KEY_PASSWORD }}
         run: ./gradlew clean :app:testDebugUnitTest :app:assembleDebug
+      - name: Show signing certificate
+        continue-on-error: true
+        shell: bash
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          LATEST="$(ls -1 "$SDK/build-tools" | sort -V | tail -1)"
+          # Same SHA-256 on every run = the new APK installs over the old one.
+          "$SDK/build-tools/$LATEST/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk \
+            | grep -E "Signer #1 certificate (DN|SHA-256)" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: wolfboard-debug-apk

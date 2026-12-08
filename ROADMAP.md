@@ -21,7 +21,7 @@ WolfBoard is developed in small, reviewable stages. Stability, typing responsive
 
 ## Stage 3 — SMARTBAR
 
-**Planned**
+**Done — accepted on a device**
 
 - Show word candidates while the user is composing text.
 - Return to useful keyboard actions when there is no active composing text.
@@ -30,7 +30,7 @@ WolfBoard is developed in small, reviewable stages. Stability, typing responsive
 
 ## Stage 4 — TRANSLATOR
 
-**Implemented, awaiting CI and on-device acceptance** (see `wolfboard/WOLFBOARD_STAGE_4_TRANSLATOR.md`)
+**Done — builds in CI and works on a device** (see `wolfboard/WOLFBOARD_STAGE_4_TRANSLATOR.md`)
 
 - The translate button (globe) in the Smartbar opens a two-row translate bar inside the keyboard: language pair with swap, and the typed text. The translation appears underlined in the real field; Enter inserts it.
 - Text is sent only after the user opens the bar and types in it. "Translate while typing" can be switched off, then text is sent only on the translate button or Enter.
@@ -39,12 +39,12 @@ WolfBoard is developed in small, reviewable stages. Stability, typing responsive
 
 ## Stage 5 — IDENTITY & RELEASE
 
-**Planned**
+**Implemented, awaiting CI and on-device acceptance** (see `wolfboard/WOLFBOARD_STAGE_5_RELEASE.md`)
 
-- Finalize WolfBoard name, icons, application identity, and versioning.
-- Decide package-ID migration separately because changing it affects installation, upgrades, and existing preferences.
-- Set up reproducible CI builds and a secure signing process.
-- Publish release notes, privacy information, and required license notices.
+- Name WolfBoard, version `0.5.2-wolf1`, icon from Stage 4.
+- Optional persistent signing key through GitHub Secrets (nothing secret in the public repo), manual signed release workflow, obsolete workflow removed.
+- Credits and upstream attribution in the app (Settings > About > License and credits), README and `wolfboard/NOTICE-WOLFBOARD.md`.
+- Package-ID migration is decided separately because it changes installation, upgrades, and existing preferences.
 
 ## Continuous engineering work
 

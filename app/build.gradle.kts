@@ -38,6 +38,20 @@ val projectVersionNameSuffix = projectVersionName.substringAfter("-", "").let { 
     }
 }
 
+// WolfBoard Stage 5: optional persistent signing key (see wolfboard/SIGNING.md).
+// CI passes it in through GitHub Secrets as environment variables; a local build may put the
+// same names into ~/.gradle/gradle.properties. The key itself never lives in the repository.
+// If any required value is missing, Gradle keeps its defaults: a temporary debug key for the
+// debug build and an unsigned release APK, exactly as before.
+fun wolfSigningValue(name: String): String? =
+    (System.getenv(name) ?: providers.gradleProperty(name).orNull)?.trim()?.takeIf { it.isNotEmpty() }
+
+val wolfKeystoreFile: File? = wolfSigningValue("WOLFBOARD_KEYSTORE_FILE")?.let { file(it) }?.takeIf { it.isFile }
+val wolfKeystorePassword: String? = wolfSigningValue("WOLFBOARD_KEYSTORE_PASSWORD")
+val wolfKeyAlias: String? = wolfSigningValue("WOLFBOARD_KEY_ALIAS")
+val wolfKeyPassword: String? = wolfSigningValue("WOLFBOARD_KEY_PASSWORD") ?: wolfKeystorePassword
+val wolfSigningReady: Boolean = wolfKeystoreFile != null && wolfKeystorePassword != null && wolfKeyAlias != null
+
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_11)
@@ -101,10 +115,22 @@ android {
         compose = true
     }
 
+    signingConfigs {
+        if (wolfSigningReady) {
+            create("wolfboard") {
+                storeFile = wolfKeystoreFile
+                storePassword = wolfKeystorePassword
+                keyAlias = wolfKeyAlias
+                keyPassword = wolfKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         named("debug") {
             applicationIdSuffix = ".debug"
-            versionNameSuffix = "-debug+${getGitCommitHash(short = true).get()}"
+            versionNameSuffix = "${projectVersionNameSuffix}-debug+${getGitCommitHash(short = true).get()}"
+            if (wolfSigningReady) signingConfig = signingConfigs.getByName("wolfboard")
 
             isDebuggable = true
             isJniDebuggable = false
@@ -118,6 +144,7 @@ android {
         create("beta") {
             applicationIdSuffix = ".beta"
             versionNameSuffix = projectVersionNameSuffix
+            if (wolfSigningReady) signingConfig = signingConfigs.getByName("wolfboard")
 
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             isMinifyEnabled = true
@@ -131,6 +158,7 @@ android {
 
         named("release") {
             versionNameSuffix = projectVersionNameSuffix
+            if (wolfSigningReady) signingConfig = signingConfigs.getByName("wolfboard")
 
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             isMinifyEnabled = true

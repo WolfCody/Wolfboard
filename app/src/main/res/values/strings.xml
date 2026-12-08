@@ -557,6 +557,7 @@
 
     <!-- About UI strings -->
     <string name="about__title" comment="Title of About activity">About</string>
+    <string name="about__credits_line" comment="Short credit line under the app name in About">A DZW keyboard · fork of FlorisBoard</string>
     <string name="about__app_icon_content_description" comment="Content description of app icon in About">App icon of WolfBoard</string>
     <string name="about__view_licenses" comment="Label of View licenses button in About">Open source licenses</string>
     <string name="about__view_privacy_policy" comment="Label of View privacy policy button in About">Privacy policy</string>
@@ -573,8 +574,8 @@
     <string name="about__repository__summary" comment="Preference summary">Source code, discussions, issues and info</string>
     <string name="about__privacy_policy__title" comment="Preference title">Privacy policy</string>
     <string name="about__privacy_policy__summary" comment="Preference summary">The privacy policy for this project</string>
-    <string name="about__project_license__title" comment="Preference title">Project license</string>
-    <string name="about__project_license__summary" comment="Preference summary">WolfBoard is licensed under {license_name}</string>
+    <string name="about__project_license__title" comment="Preference title">License and credits</string>
+    <string name="about__project_license__summary" comment="Preference summary">Based on FlorisBoard v0.5.2, licensed under {license_name}</string>
     <string name="about__project_license__error_license_text_failed" comment="Error text for license text loading failure">Error: Failed to load license text.\n-&gt; Reason: {error_message}</string>
     <string name="about__project_license__error_reason_asset_manager_null" comment="Error text if asset manager is null">Asset manager reference is null</string>
     <string name="about__third_party_licenses__title" comment="Preference title">Third-party licenses</string>

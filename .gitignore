@@ -42,8 +42,14 @@ captures/
 .idea/
 !/.idea/copyright/
 
-# Keystore files
+# Keystore files (WolfBoard signing keys must never be committed, see wolfboard/SIGNING.md)
 *.jks
+*.keystore
+*.p12
+*.pfx
+wolfboard-signing/
+WOLFBOARD_KEYSTORE_*.txt
+WOLFBOARD_KEY_ALIAS.txt
 crowdin.properties
 
 # C++
