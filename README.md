@@ -10,10 +10,11 @@
     <img alt="Version 0.5.2-wolf1" src="https://img.shields.io/badge/version-0.5.2--wolf1-8B1D2C" />
   </p>
   <p>
+    <a href="docs/index.html">Project page</a> ·
+    <a href="https://github.com/WolfCody/Wolfboard/releases">Releases</a> ·
+    <a href="https://github.com/WolfCody/Wolfboard/actions">Builds</a> ·
     <a href="#features">Features</a> ·
-    <a href="#build-from-source">Build</a> ·
-    <a href="#privacy">Privacy</a> ·
-    <a href="#project-documents">Project docs</a>
+    <a href="#privacy">Privacy</a>
   </p>
 </div>
 
@@ -21,19 +22,43 @@
 
 ## About
 
-**WolfBoard** is an Android keyboard project based on FlorisBoard v0.5.2, with a distinct visual identity and a focused set of WolfBoard-specific improvements.
+**WolfBoard** is an independent Android keyboard project based on FlorisBoard v0.5.2, with its own Wolf Red identity and a focused set of WolfBoard-specific improvements.
 
-The project is in active development. **A stable public APK release has not been announced.** The inherited keyboard engine and its existing capabilities are being retained and reviewed while the WolfBoard experience is refined.
+### Current release status
+
+| Item | Value |
+| --- | --- |
+| App version | <code>0.5.2-wolf1</code> |
+| Android version code | <code>117</code> |
+| Release application ID | <code>com.dzekiwolf.wolfboard</code> |
+| Minimum Android version | Android 8.0 (API 26) |
+| Release state | **Release candidate preparation** |
+
+The first WolfBoard release candidate is being prepared. **There is no public stable APK yet.** A candidate will be attached to a draft GitHub Release only after the release workflow builds it, the signature is verified, and it is ready for final device testing. Do not treat a draft or CI artifact as a stable release.
 
 ## Features
 
 | Area | What is included |
 | --- | --- |
-| **LOOK** | A red visual theme, refined key appearance, key hints, and a one-handed panel |
-| **FEEL** | Low-latency paw key sounds, dedicated Space/Delete/Enter sounds, no keyboard vibration, and clearer long-press hints |
+| **LOOK** | Wolf Red visual identity, refined key appearance, key hints, and a one-handed panel with adjustable keyboard width |
+| **FEEL** | Paw key sounds, dedicated Space/Delete/Enter sounds, no keyboard vibration, and clearer long-press hints |
 | **SMARTBAR** | Word candidates while typing and quick actions when the input field is empty |
 | **TRANSLATOR** | An opt-in translation bar with a live preview in the actual text field |
+| **JACK COMPANION** | Animated wolf companion card in the keyboard settings |
 | **KEYBOARD ENGINE** | Multiple layouts, language switching, emoji input, clipboard tools, themes, gestures, and extension import |
+
+## First install and backup
+
+The WolfBoard release ID is <code>com.dzekiwolf.wolfboard</code>. It is intentionally different from the previous <code>dev.patrickgold.florisboard</code> ID, so Android treats it as a separate app.
+
+When moving from the previous package:
+
+1. Export a backup in the old app (Settings → Advanced → Backup).
+2. Install the WolfBoard APK.
+3. Enable **WolfBoard** again in Android's keyboard settings and select it as the active keyboard.
+4. Import the backup in WolfBoard.
+
+Keep the previous installation until the new one has been checked. The restore flow accepts backups from the old and new package families.
 
 ## Build from source
 
@@ -41,52 +66,47 @@ The project is in active development. **A stable public APK release has not been
 
 - JDK 17
 - Android SDK with the project's compile SDK
-- Android NDK and CMake versions declared in `gradle/tools.versions.toml`
+- Android NDK and CMake versions declared in <code>gradle/tools.versions.toml</code>
 - Git
 
 ### Build a debug APK
 
 Clone the repository with its submodules, then build from the repository root:
 
-```bash
-git clone --recurse-submodules https://github.com/WolfCody/Wolfboard.git
-cd Wolfboard
-./gradlew :app:assembleDebug
-```
+    git clone --recurse-submodules https://github.com/WolfCody/Wolfboard.git
+    cd Wolfboard
+    ./gradlew clean :app:testDebugUnitTest :app:assembleDebug
 
 The debug APK is normally created at:
 
-```text
-app/build/outputs/apk/debug/app-debug.apk
-```
+    app/build/outputs/apk/debug/app-debug.apk
 
 ## GitHub Actions and APK signing
 
 ### Continuous integration
 
-**WolfBoard CI** runs for pushes to `main`, pull requests targeting `main`, and manual dispatch. It validates the Gradle wrapper, runs the debug unit tests, builds the debug APK, and uploads the `wolfboard-debug-apk` artifact.
+**WolfBoard CI** runs for pushes to <code>main</code>, pull requests targeting <code>main</code>, and manual dispatch. It validates the Gradle wrapper, runs debug unit tests, builds the debug APK, verifies its signature where applicable, and uploads the artifact.
 
-### Release build
+### Release candidate
 
-**WolfBoard Release** is a separate manual workflow. It builds the minified release APK and uploads the `wolfboard-release-apk` artifact. It requires the persistent signing secrets described in [the signing guide](wolfboard/SIGNING.md).
+**WolfBoard Release Candidate** is a manual workflow. It runs the unit tests, builds the minified release APK, verifies the persistent WolfBoard signing certificate, and creates a **draft pre-release** tagged <code>v0.5.2-wolf1-rc1</code> with the APK attached. The draft must be reviewed and tested on a physical device before it is published.
 
-The release build has **not yet been validated on a physical device**. Treat it as a test build until that check is completed.
+The workflow requires the signing secrets described in [the signing guide](wolfboard/SIGNING.md). The private keystore and passwords must never be committed to this repository.
 
-### Keeping the same signing key
+### Project page
 
-A stable signing key lets Android install future APKs as updates instead of treating each build as a different app. The private keystore and passwords must stay outside the repository; configure them as GitHub Actions secrets by following [wolfboard/SIGNING.md](wolfboard/SIGNING.md).
-
-Never commit `.jks` files, signing-password files, or secret values.
+The responsive project page is in [docs/index.html](docs/index.html). GitHub Pages deployment is configured in [publish-page.yml](.github/workflows/publish-page.yml). Follow [the one-time Pages setup](docs/PUBLISHING.md) if the repository has not enabled GitHub Pages yet.
 
 ## Privacy
 
-The translator is opt-in. When it is used, the text entered into its translation field is sent to the configured translation service. Read [PRIVACY.md](PRIVACY.md) for the development privacy notice and its exact scope.
+Ordinary keyboard typing stays on the device. The translator is opt-in: when it is opened, text typed into the translation field (and any selected text brought into it) is sent to the configured translation provider. Translation services have their own privacy policies and may log requests and IP addresses. Read [PRIVACY.md](PRIVACY.md) before enabling the translator.
 
 ## Project documents
 
 | Document | Description |
 | --- | --- |
 | [ROADMAP.md](ROADMAP.md) | Project direction and planned work |
+| [docs/releases/v0.5.2-wolf1-rc1.md](docs/releases/v0.5.2-wolf1-rc1.md) | Draft release notes |
 | [wolfboard/THEMES.md](wolfboard/THEMES.md) | Theme notes and customization details |
 | [LANGUAGEPACKS.md](LANGUAGEPACKS.md) | Language-pack information |
 | [wolfboard/SIGNING.md](wolfboard/SIGNING.md) | Persistent APK signing setup |
