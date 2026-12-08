@@ -2,7 +2,7 @@
 
 **Audit baseline:** `main` at `7ec824e881927ed8629a3697d809272fdd037945`  
 **Scope:** repository identity, source namespaces, legacy protocol identifiers, generated resources, and upstream attribution.  
-**This document is an audit only:** it does not rename packages, rewrite stored identifiers, or change runtime behavior.
+**Status:** this audit records the current repository identity and compatibility boundaries. It is not a substitute for namespace, database, extension, or backup migration tests.
 
 ## Findings
 
@@ -12,7 +12,7 @@ The recursive Git tree contains 1,047 entries. A broad path scan found 669 match
 |---|---|
 | App source package | `app/src/main/kotlin/dev/patrickgold/florisboard`; 291 matching paths including 228 files |
 | Shared library source packages | `lib/*/src/.../org/florisboard`; the screenshot's `lib/android/src/main/kotlin/org/florisboard` is a real Kotlin package tree, not an accidental empty folder |
-| App identity | `namespace` and `applicationId` are both `dev.patrickgold.florisboard` |
+| App identity | `applicationId` is `com.dzekiwolf.wolfboard` (debug `.debug`, beta `.beta`); Gradle `namespace` remains `dev.patrickgold.florisboard` |
 | Library namespaces | Android, color, compose, Kotlin, native, and Snygg modules still use the `org.florisboard` namespace family |
 | Android manifest | Fully qualified component classes, `FlorisAppTheme`, `floris_app_name`, `floris_app_icon`, the `ui://florisboard` deep-link host, and the legacy extension MIME type remain |
 | Bundled extension assets | IDs under `org.florisboard.*` remain in keyboard, language-pack, and theme asset paths |
@@ -24,7 +24,7 @@ The `patrickgold.jetpref.*` Gradle aliases refer to an external JetPref dependen
 
 ## Compatibility boundaries — do not mass-replace
 
-1. **Keep the current Android `applicationId` for now.** Changing it creates a different Android app identity and prevents an in-place update over installations signed and published under the current ID. A package-identity change needs its own release and user-data transition plan.
+1. **Treat the previous and current application IDs as separate Android apps.** New WolfBoard builds use `com.dzekiwolf.wolfboard` (plus `.debug` / `.beta`). An installation under `dev.patrickgold.florisboard` will not update in place; users should export a backup before installing the new identity and enable the keyboard again. The restore flow accepts archives from both package families.
 2. **Keep legacy extension identifiers readable.** Existing user extensions and bundled assets may refer to `org.florisboard.*`; introduce WolfBoard-owned IDs only with aliases/migration and tests.
 3. **Keep accepting the legacy extension MIME type and deep link during transition.** New WolfBoard identifiers can be added alongside the old ones before any removal is considered.
 4. **Preserve Room data and schema history.** A class/package rename must not delete schemas or change the on-device database filename/schema unexpectedly.
@@ -41,7 +41,7 @@ The `patrickgold.jetpref.*` Gradle aliases refer to an external JetPref dependen
 ### Phase B — source namespace migration
 - Move the app and shared-library Kotlin packages in a coordinated change.
 - Update imports, manifest component names, Gradle namespaces, generated Room schema configuration, tests, and benchmark configuration.
-- Keep `applicationId` unchanged; verify installed-app update identity and all build variants.
+- Verify the WolfBoard-owned application IDs and debug/beta suffixes; verify updates between releases that use the same WolfBoard ID and signing key.
 
 ### Phase C — WolfBoard-owned internal naming
 - Rename internal resource aliases, app theme symbols, app-owned class names, and project artifact identifiers in bounded batches.
@@ -57,13 +57,14 @@ The `patrickgold.jetpref.*` Gradle aliases refer to an external JetPref dependen
 - Debug, Beta, and Release assemble successfully.
 - Unit tests and available Android tests pass.
 - Manifest contains valid component classes and intent filters.
-- Existing installation can update in place under the unchanged `applicationId`.
+- The old FlorisBoard ID and new WolfBoard ID install as separate apps; same-ID WolfBoard upgrades remain supported by the persistent signing key.
+- Backup archives from both the legacy and WolfBoard package IDs are accepted.
 - Existing Room databases, user preferences, themes, and user-installed extensions remain readable.
 - A final repository scan reports only documented compatibility identifiers, dependency coordinates, and required attribution.
 
 ## Explicitly out of scope for this audit
 
-No application ID change, database migration, extension format change, user preference rewrite, or deletion of upstream license notices is proposed here.
+The application ID change is completed. A Kotlin/Gradle namespace migration, Room schema migration, extension format change, user-preference rewrite, and deletion of upstream license notices remain out of scope until each has a tested compatibility plan.
 
 
 ## Follow-up — first WolfBoard-owned namespace boundary (2026-12-06)
@@ -74,4 +75,4 @@ The incremental namespace migration begins with the code authored specifically f
 
 Their call sites and tests are updated. The FlorisBoard-derived application core and shared libraries are intentionally not mass-renamed in this step.
 
-The Gradle resource namespace and Android `applicationId` remain unchanged for now. This keeps generated resources and the installed-app identity stable while the broader source migration is prepared. The audit's compatibility rules above still apply.
+The Gradle resource namespace and legacy source package remain unchanged. The Android `applicationId` is now `com.dzekiwolf.wolfboard` (debug `.debug`, beta `.beta`), separating WolfBoard from a separately installed FlorisBoard. Existing legacy-package backups remain supported by the restore check.
