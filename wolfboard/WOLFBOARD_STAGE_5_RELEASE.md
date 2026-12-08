@@ -35,7 +35,7 @@ Changed: `.github/workflows/android.yml`, `.gitignore` (more key file names), `a
 2. Wolf card on the settings home: no red dots beside his face, aura still pulses, tap still makes him jump.
 3. About: credit line under the name; "License and credits" opens the notice, then the Apache text.
 4. Confirm the signing certificate subject is `CN=WolfBoard` and its SHA-256 fingerprint remains identical across trusted builds. Back up the previous installation, install the new application ID, enable the keyboard again, and import the backup.
-5. After green main CI, review the draft release `v0.5.2-wolf1`; do not publish it until device acceptance is complete.
+5. After green main CI, review the automatically prepared draft stable release `v0.5.2-wolf1`; do not publish it until device acceptance is complete.
 
 ## Known limits
 - The release build is minified (R8) and has never been run on a device; the debug APK stays the safe daily driver until it is tested.
