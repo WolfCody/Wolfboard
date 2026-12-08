@@ -40,7 +40,7 @@ A previous development build encountered a runtime `NoSuchMethodError` in JetPre
 
 ## Namespaces and extension identifiers
 
-The remaining `dev.patrickgold.florisboard` namespace, `dev.patrickgold.florisboard` application ID, `org.florisboard.*` library packages, extension IDs, MIME type, and deep-link scheme are compatibility-sensitive. They are intentionally not globally renamed in this cleanup pass. A separate identity migration must account for Android upgrades, IME registration, providers, stored preferences, backup archives, extension references, and existing installations.
+The Android `applicationId` is now WolfBoard-owned: release `com.dzekiwolf.wolfboard`, debug `com.dzekiwolf.wolfboard.debug`, and beta `com.dzekiwolf.wolfboard.beta`. The Gradle `namespace` and app source packages still use `dev.patrickgold.florisboard`; shared-library packages still use `org.florisboard.*`. Legacy extension IDs, MIME type, deep-link scheme, and Room schema class names also remain compatibility-sensitive. This is deliberate: an application ID change establishes a separate Android installation identity, while a source-namespace migration must be handled separately with manifest, database, extension, and backup compatibility tests.
 
 ## Acceptance criteria
 

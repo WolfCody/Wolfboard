@@ -29,7 +29,7 @@
 
 Actions > **WolfBoard Release** > Run workflow. It builds the minified, signed APK (artifact `wolfboard-release-apk`, SHA-256 in the run summary) and stops with a clear message if a secret is missing.
 
-- The release APK uses the application id `dev.patrickgold.florisboard` (the debug build adds `.debug`), so debug and release can be installed side by side.
+- The release APK uses `com.dzekiwolf.wolfboard`; debug and beta use `com.dzekiwolf.wolfboard.debug` and `com.dzekiwolf.wolfboard.beta`. The separate suffixes let all three WolfBoard build variants be installed side by side.
 - It is minified with R8 and has **not been run on a device yet**: try it before you rely on it. If something misbehaves only there, send me the symptom.
 
 ## Local builds
