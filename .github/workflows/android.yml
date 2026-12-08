@@ -106,6 +106,12 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
+      # Pull requests also compile the minified variant. It is intentionally unsigned
+      # because signing secrets are not available to fork PRs.
+      - name: Build unsigned release variant for pull request validation
+        if: github.event_name == 'pull_request'
+        run: ./gradlew :app:assembleRelease
+
       # Release APK is built and signed on main/manual runs, never from fork PRs.
       - name: Build signed release APK
         if: github.event_name != 'pull_request'
