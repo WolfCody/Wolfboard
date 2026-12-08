@@ -257,6 +257,33 @@ val FlorisImeThemeBaseStyle = SnyggStylesheet.v2 {
         foreground = rgbaColor(255, 255, 255, 0.25f)
     }
 
+    // WolfBoard: translate bar
+    FlorisImeUi.SmartbarTranslateChip.elementName {
+        background = `var`("--surface")
+        foreground = `var`("--on-surface")
+        fontSize = fontSize(14.sp)
+        fontWeight = fontWeight(FontWeight.Bold)
+        margin = padding(4.dp, 5.dp)
+        padding = padding(12.dp, 0.dp)
+        shape = roundedCornerShape(50)
+        textMaxLines = textMaxLines(1)
+        textOverflow = textOverflow(TextOverflow.Ellipsis)
+    }
+    FlorisImeUi.SmartbarTranslateChip.elementName(selector = SnyggSelector.PRESSED) {
+        background = `var`("--surface-variant")
+        foreground = `var`("--on-surface")
+    }
+    FlorisImeUi.SmartbarTranslateField.elementName {
+        background = `var`("--surface")
+        foreground = `var`("--on-surface")
+        fontSize = fontSize(16.sp)
+        margin = padding(8.dp, 4.dp)
+        padding = padding(12.dp, 0.dp)
+        shape = roundedCornerShape(50)
+        textMaxLines = textMaxLines(1)
+        textOverflow = textOverflow(TextOverflow.Ellipsis)
+    }
+
     FlorisImeUi.ClipboardHeader.elementName {
         foreground = `var`("--on-background")
         fontSize = fontSize(16.sp)

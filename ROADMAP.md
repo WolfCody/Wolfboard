@@ -30,13 +30,12 @@ WolfBoard is developed in small, reviewable stages. Stability, typing responsive
 
 ## Stage 4 — TRANSLATOR
 
-**Planned**
+**Implemented, awaiting CI and on-device acceptance** (see `wolfboard/WOLFBOARD_STAGE_4_TRANSLATOR.md`)
 
-- Open a translator inside the keyboard rather than launching a separate app.
-- Provide source/target language selection, swap, preview, and an explicit insert/replace action.
-- Do not translate automatically or transmit text without a user action.
-- Never send text from password, visible-password, or incognito fields.
-- Explain when text leaves the device and document the selected translation provider before release.
+- The translate button (globe) in the Smartbar opens a two-row translate bar inside the keyboard: language pair with swap, and the typed text. The translation appears underlined in the real field; Enter inserts it.
+- Text is sent only after the user opens the bar and types in it. "Translate while typing" can be switched off, then text is sent only on the translate button or Enter.
+- Never sends text from password, visible-password or incognito fields, or from non-text fields.
+- A notice explains on first use that text leaves the device; the provider and behaviour are documented in `PRIVACY.md`.
 
 ## Stage 5 — IDENTITY & RELEASE
 

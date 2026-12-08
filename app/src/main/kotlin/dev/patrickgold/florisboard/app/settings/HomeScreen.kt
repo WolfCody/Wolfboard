@@ -54,6 +54,7 @@ fun HomeScreen() = FlorisScreen {
                     HellWolfHomeDestination.THEMES -> navController.navigate(Routes.Settings.Theme)
                     HellWolfHomeDestination.KEYBOARD -> navController.navigate(Routes.Settings.Keyboard)
                     HellWolfHomeDestination.SMARTBAR -> navController.navigate(Routes.Settings.Smartbar)
+                    HellWolfHomeDestination.TRANSLATOR -> navController.navigate(Routes.Settings.Translator)
                     HellWolfHomeDestination.TYPING -> navController.navigate(Routes.Settings.Typing)
                     HellWolfHomeDestination.GESTURES -> navController.navigate(Routes.Settings.Gestures)
                     HellWolfHomeDestination.CLIPBOARD -> navController.navigate(Routes.Settings.Clipboard)

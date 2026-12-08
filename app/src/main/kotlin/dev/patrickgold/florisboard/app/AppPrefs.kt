@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import dev.patrickgold.dzekiwolf.ime.translate.TranslationLanguages
 import dev.patrickgold.florisboard.app.settings.theme.ColorPreferenceSerializer
 import dev.patrickgold.florisboard.app.settings.theme.DisplayKbdAfterDialogs
 import dev.patrickgold.florisboard.app.settings.theme.SnyggLevel
@@ -660,6 +661,39 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         val extendedActionsPlacement = enum(
             key = "smartbar__extended_actions_placement",
             default = ExtendedActionsPlacement.ABOVE_CANDIDATES,
+        )
+    }
+
+    // WolfBoard: translator bar (Stage 4)
+    val translator = Translator()
+    inner class Translator {
+        val enabled = boolean(
+            key = "translator__enabled",
+            default = true,
+        )
+        val live = boolean(
+            key = "translator__live",
+            default = true,
+        )
+        val languages = string(
+            key = "translator__languages",
+            default = TranslationLanguages.DEFAULT_FAVORITES,
+        )
+        val source = string(
+            key = "translator__source",
+            default = TranslationLanguages.DEFAULT_SOURCE,
+        )
+        val target = string(
+            key = "translator__target",
+            default = TranslationLanguages.DEFAULT_TARGET,
+        )
+        val provider = string(
+            key = "translator__provider",
+            default = "auto",
+        )
+        val noticeShown = boolean(
+            key = "translator__notice_shown",
+            default = false,
         )
     }
 

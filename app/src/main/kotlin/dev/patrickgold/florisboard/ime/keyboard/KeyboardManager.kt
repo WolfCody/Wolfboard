@@ -24,6 +24,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.MutableLiveData
+import dev.patrickgold.dzekiwolf.ime.translate.KeyboardTranslatorHost
+import dev.patrickgold.dzekiwolf.ime.translate.PrefsTranslatorSettings
+import dev.patrickgold.dzekiwolf.ime.translate.TranslatorSession
 import dev.patrickgold.florisboard.FlorisImeService
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
@@ -53,6 +56,7 @@ import dev.patrickgold.florisboard.ime.text.composing.Composer
 import dev.patrickgold.florisboard.ime.text.gestures.SwipeAction
 import dev.patrickgold.florisboard.ime.text.key.KeyCode
 import dev.patrickgold.florisboard.ime.text.key.KeyType
+import dev.patrickgold.florisboard.ime.text.key.KeyVariation
 import dev.patrickgold.florisboard.ime.text.key.UtilityKeyAction
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyboardCache
@@ -94,6 +98,19 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
     private val subtypeManager by context.subtypeManager()
 
     private val scope = CoroutineScope(Dispatchers.Default + SupervisorJob())
+
+    /** WolfBoard: the translate bar. While it is open, typing goes into its buffer (see [handleTranslatorKey]). */
+    val translator = TranslatorSession(
+        scope = scope,
+        host = KeyboardTranslatorHost(
+            context = context,
+            editor = { editorInstance },
+            activeSubtype = { subtypeManager.activeSubtype },
+            isPasswordKeyVariation = { activeState.keyVariation == KeyVariation.PASSWORD },
+            isIncognito = { activeState.isIncognitoMode },
+        ),
+        settings = PrefsTranslatorSettings(prefs, scope),
+    )
     val layoutManager = LayoutManager(context)
     private val keyboardCache = TextKeyboardCache()
 
@@ -297,6 +314,10 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
     }
 
     fun commitGesture(word: String) {
+        if (translator.isActive) {
+            translator.type(fixCase(word) + " ")
+            return
+        }
         editorInstance.commitGesture(fixCase(word))
     }
 
@@ -607,13 +628,36 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
     }
 
     /**
-     * Handles a [KeyCode.TOGGLE_AUTOCORRECT] event.
+     * Handles a [KeyCode.TOGGLE_AUTOCORRECT] event. WolfBoard: autocorrect never worked, so this quick
+     * action now opens / closes the translate bar.
      */
     private fun handleToggleAutocorrect() {
         lastToastReference.get()?.cancel()
-        lastToastReference = WeakReference(
-            appContext.showLongToastSync("Autocorrect toggle is a placeholder and not yet implemented")
-        )
+        translator.toggle()
+    }
+
+    /**
+     * WolfBoard: while the translate bar is open, letters, digits, symbols, space, delete and enter edit its
+     * buffer instead of the text field. Returns true when the key was consumed.
+     */
+    private fun handleTranslatorKey(data: KeyData): Boolean {
+        if (!translator.isActive) return false
+        return when (data.code) {
+            KeyCode.SPACE -> { translator.type(" "); true }
+            KeyCode.DELETE -> translator.backspace()
+            KeyCode.DELETE_WORD -> translator.deleteWord()
+            KeyCode.ENTER -> translator.enter()
+            else -> when (data.type) {
+                KeyType.CHARACTER, KeyType.NUMERIC -> {
+                    translator.type(data.asString(isForDisplay = false))
+                    if (activeState.inputShiftState != InputShiftState.CAPS_LOCK && !inputEventDispatcher.isPressed(KeyCode.SHIFT)) {
+                        activeState.inputShiftState = InputShiftState.UNSHIFTED
+                    }
+                    true
+                }
+                else -> false
+            }
+        }
     }
 
     /**
@@ -694,6 +738,7 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
     }
 
     override fun onInputKeyUp(data: KeyData) = activeState.batchEdit {
+        if (handleTranslatorKey(data)) return@batchEdit
         when (data.code) {
             KeyCode.ARROW_DOWN,
             KeyCode.ARROW_LEFT,

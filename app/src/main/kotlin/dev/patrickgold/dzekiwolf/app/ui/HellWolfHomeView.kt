@@ -30,6 +30,7 @@ internal enum class HellWolfHomeDestination {
     THEMES,
     KEYBOARD,
     SMARTBAR,
+    TRANSLATOR,
     TYPING,
     GESTURES,
     CLIPBOARD,
