@@ -69,7 +69,7 @@ jobs:
             echo "::error::Android SDK build-tools were not found; the release signature cannot be verified."
             exit 1
           fi
-          LATEST="$(find "$SDK/build-tools" -mindepth 1 -maxdepth 1 -type d -printf '%f\\n' | sort -V | tail -n 1)"
+          LATEST="$(find "$SDK/build-tools" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -V | tail -n 1)"
           APKSIGNER="$SDK/build-tools/$LATEST/apksigner"
           if [ ! -x "$APKSIGNER" ]; then
             echo "::error::apksigner was not found at $APKSIGNER"
@@ -79,12 +79,12 @@ jobs:
           VERIFY_OUTPUT="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)"
           VERIFY_STATUS=$?
           set -e
-          printf '%s\\n' "$VERIFY_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "$VERIFY_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "$VERIFY_STATUS" -ne 0 ]; then
             echo "::error::apksigner rejected the release APK (exit $VERIFY_STATUS)."
             exit "$VERIFY_STATUS"
           fi
-          if ! printf '%s\\n' "$VERIFY_OUTPUT" | grep -q 'CN=WolfBoard'; then
+          if ! printf '%s\n' "$VERIFY_OUTPUT" | grep -q 'CN=WolfBoard'; then
             echo "::error::The release APK is not signed by the persistent WolfBoard certificate."
             exit 1
           fi
