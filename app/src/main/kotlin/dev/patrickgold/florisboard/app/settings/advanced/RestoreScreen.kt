@@ -81,8 +81,16 @@ import org.florisboard.lib.kotlin.io.subFile
 
 object Restore {
     const val MIN_VERSION_CODE = 64
-    const val PACKAGE_NAME = "dev.patrickgold.florisboard"
+    const val PACKAGE_NAME = "com.dzekiwolf.wolfboard"
+    const val LEGACY_PACKAGE_NAME = "dev.patrickgold.florisboard"
     const val BACKUP_ARCHIVE_FILE_NAME = "backup.zip"
+
+    fun acceptsPackageName(packageName: String): Boolean =
+        listOf(PACKAGE_NAME, LEGACY_PACKAGE_NAME).any { basePackage ->
+            packageName == basePackage ||
+                packageName == "$basePackage.debug" ||
+                packageName == "$basePackage.beta"
+        }
 }
 
 @Composable
