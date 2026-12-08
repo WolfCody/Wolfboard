@@ -203,11 +203,18 @@ abstract class AbstractEditorInstance(context: Context) {
             activeCursorCapsMode = content.cursorCapsMode()
             activeContent = content
             keyboardManager.reevaluateInputShiftState()
-            if (content.composing != composing) {
+            // WolfBoard: the translate bar keeps its own underlined preview, do not drop it.
+            if (content.composing != composing && !keepsExternalComposing()) {
                 ic.setComposingRegion(content.composing)
             }
         }
     }
+
+    /**
+     * WolfBoard: true while another component (the translator preview) owns the composing region of the
+     * target editor, so the editor sync must not reset it.
+     */
+    protected open fun keepsExternalComposing(): Boolean = false
 
     open fun handleFinishInputView() {
         reset()
@@ -509,7 +516,7 @@ abstract class AbstractEditorInstance(context: Context) {
     fun refreshComposing() {
         val content = activeContent
         val ic = currentInputConnection()
-        if (activeInfo.isRawInputEditor || ic == null) return
+        if (activeInfo.isRawInputEditor || ic == null || keepsExternalComposing()) return
         runBlocking {
             val newContent = content.generateCopy()
             if (newContent.composing != content.composing) {

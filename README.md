@@ -16,7 +16,7 @@ The current development line includes:
 - **FEEL:** low-latency paw key sounds, dedicated sounds for Space/Delete/Enter, no keyboard vibration, and clearer long-press hints.
 - Existing keyboard foundations are being retained while WolfBoard-specific code replaces legacy project integrations.
 
-The next milestones are the Smartbar redesign, an in-keyboard translator with explicit privacy safeguards, and release identity work. See [ROADMAP.md](ROADMAP.md).
+The next milestone is release identity work (name, package ID, signing). See [ROADMAP.md](ROADMAP.md).
 
 ## Core keyboard capabilities
 
@@ -43,7 +43,7 @@ Do not commit signing keys, local SDK configuration, generated build output, or 
 
 ## Privacy
 
-The current development snapshot does not include the planned translator. Read [PRIVACY.md](PRIVACY.md) for the current development privacy notice and its scope.
+The current development snapshot includes an opt-in translator bar that sends the text typed in it to a translation service. Read [PRIVACY.md](PRIVACY.md) for the current development privacy notice and its scope.
 
 ## Feedback and bug reports
 

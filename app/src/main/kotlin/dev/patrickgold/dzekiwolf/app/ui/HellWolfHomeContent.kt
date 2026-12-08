@@ -29,6 +29,7 @@ private val homeModules = listOf(
     HellWolfModule("Темы", HellWolfHomeDestination.THEMES),
     HellWolfModule("Клавиатура", HellWolfHomeDestination.KEYBOARD),
     HellWolfModule("Умная панель", HellWolfHomeDestination.SMARTBAR),
+    HellWolfModule("Переводчик", HellWolfHomeDestination.TRANSLATOR),
     HellWolfModule("Набор текста", HellWolfHomeDestination.TYPING),
     HellWolfModule("Жесты и непрерывный ввод", HellWolfHomeDestination.GESTURES),
     HellWolfModule("Буфер обмена", HellWolfHomeDestination.CLIPBOARD),

@@ -338,6 +338,16 @@ enum class FlorisImeUi(val elementName: String, val resId: Int?) {
         resId = R.string.snygg__rule_element__smartbar_candidate_spacer,
     ),
 
+    // WolfBoard: translate bar (no translated rule titles, the theme editor shows the element name)
+    SmartbarTranslateChip(
+        elementName = "smartbar-translate-chip",
+        resId = null,
+    ),
+    SmartbarTranslateField(
+        elementName = "smartbar-translate-field",
+        resId = null,
+    ),
+
     SubtypePanel(
         elementName = "subtype-panel",
         resId = R.string.snygg__rule_element__subtype_panel,

@@ -547,6 +547,42 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
         autoSpace.setInactive()
         phantomSpace.setInactive()
         massSelection.reset()
+        // WolfBoard: a new or closed editor ends the translate bar without touching the field.
+        keyboardManager.translator.onEditorGone()
+    }
+
+    override fun keepsExternalComposing(): Boolean = keyboardManager.translator.isActive
+
+    /**
+     * WolfBoard: shows [text] as underlined (composing) text at the cursor, or over the selection.
+     * Calling it again replaces the previous preview. Used only by the translate bar.
+     */
+    fun setTranslationPreview(text: String): Boolean {
+        val ic = currentInputConnection() ?: return false
+        if (activeInfo.isRawInputEditor) return false
+        ic.beginBatchEdit()
+        ic.setComposingText(text, 1)
+        ic.endBatchEdit()
+        autoSpace.setInactive()
+        phantomSpace.setInactive()
+        return true
+    }
+
+    /** WolfBoard: keeps the previewed text and ends the underline. */
+    fun finishTranslationPreview(): Boolean {
+        val ic = currentInputConnection() ?: return false
+        ic.finishComposingText()
+        return true
+    }
+
+    /** WolfBoard: removes the preview; [restore] (the selection it replaced) is written back as plain text. */
+    fun clearTranslationPreview(restore: String?): Boolean {
+        val ic = currentInputConnection() ?: return false
+        ic.beginBatchEdit()
+        ic.setComposingText(restore.orEmpty(), 1)
+        ic.finishComposingText()
+        ic.endBatchEdit()
+        return true
     }
 
     private fun PhantomSpaceState.determine(text: String, forceActive: Boolean = false): Boolean {

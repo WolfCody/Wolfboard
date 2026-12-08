@@ -5,6 +5,10 @@
     <!-- WolfBoard: the keyboard never vibrates. Strip VIBRATE even if a library adds it. -->
     <uses-permission android:name="android.permission.VIBRATE" tools:node="remove"/>
 
+    <!-- WolfBoard Stage 4: the translate bar sends the text typed in it to a translation service
+         (Google Translate, MyMemory as fallback). Nothing else in the keyboard uses the network. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <!-- Permission needed to create notifications on devices running Android 13+ -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
