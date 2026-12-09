@@ -66,6 +66,9 @@ typealias FlorisScreenNavigationIcon = @Composable () -> Unit
 interface FlorisScreenScope {
     var title: String
 
+    /** Override the Scaffold background for branded screens that draw their own surface. */
+    var containerColor: Color?
+
     var navigationIconVisible: Boolean
 
     var previewFieldVisible: Boolean
@@ -93,6 +96,7 @@ interface FlorisScreenScope {
 
 private class FlorisScreenScopeImpl : FlorisScreenScope {
     override var title: String by mutableStateOf("")
+    override var containerColor: Color? by mutableStateOf(null)
     override var navigationIconVisible: Boolean by mutableStateOf(true)
     override var previewFieldVisible: Boolean by mutableStateOf(false)
     override var previewFieldHellWolfUi: Boolean by mutableStateOf(false)
@@ -160,6 +164,7 @@ private class FlorisScreenScopeImpl : FlorisScreenScope {
 
         Scaffold(
             modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+            containerColor = containerColor ?: colorScheme.background,
             topBar = {
                 if (topBarVisible) {
                     FlorisAppBar(title, navigationIcon.takeIf { navigationIconVisible }, actions, scrollBehavior)
