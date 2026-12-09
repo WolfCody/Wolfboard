@@ -34,7 +34,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import dev.patrickgold.florisboard.app.FlorisPreferenceModel
@@ -143,11 +145,14 @@ private class FlorisScreenScopeImpl : FlorisScreenScope {
             previewFieldController?.isVisible = previewFieldVisible
             previewFieldController?.useHellWolfUi = previewFieldHellWolfUi
             window.statusBarColor = Color.Transparent.toArgb()
+
+            // Keep the system navigation area in sync with the active WolfBoard surface.
+            window.navigationBarColor = colorScheme.background.toArgb()
+            WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars =
+                colorScheme.background.luminance() > 0.5f
             if (AndroidVersion.ATLEAST_API29_Q) {
-                window.navigationBarColor = Color.Transparent.toArgb()
-                window.isNavigationBarContrastEnforced = true
-            } else {
-                window.navigationBarColor = colorScheme.scrim.toArgb()
+                // A transparent navigation bar with enforced contrast adds a bright system scrim.
+                window.isNavigationBarContrastEnforced = false
             }
         }
 

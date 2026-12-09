@@ -105,10 +105,10 @@ jobs:
       - name: Create draft stable GitHub release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v0.5.2-wolf1
+          tag_name: v0.5.3-wolf1
           target_commitish: ${{ github.event.workflow_run.head_sha || github.sha }}
-          name: WolfBoard 0.5.2-wolf1
-          body_path: docs/releases/v0.5.2-wolf1.md
+          name: WolfBoard 0.5.3-wolf1
+          body_path: docs/releases/v0.5.3-wolf1.md
           draft: true
           prerelease: false
           make_latest: false
