@@ -18,7 +18,7 @@ WolfBoard is an Android keyboard project based on FlorisBoard v0.5.2. The goal i
 - **Stage 2 — FEEL:** PawSoundBank, key feedback sounds, no keyboard vibration, popup hints, and spacing adjustments.
 - **Stage 3 — SMARTBAR:** done and accepted on a device; active-word chip, context-aware candidates/actions switching, manual override, and sensitive-field guards are in `WOLFBOARD_STAGE_3_SMARTBAR.md`.
 - **Stage 4 — TRANSLATOR:** done, builds in CI and works on a device (translate bar, Google/MyMemory, settings, new red-blue icon); see `WOLFBOARD_STAGE_4_TRANSLATOR.md`.
-- **Stage 5 — IDENTITY & RELEASE:** WolfBoard name, version `0.5.2-wolf1`, in-app credits, and persistent signing are implemented. Release ID is `com.dzekiwolf.wolfboard`; a successful main CI run prepares a draft stable release that stays unpublished until device acceptance. See `WOLFBOARD_STAGE_5_RELEASE.md` and `SIGNING.md`.
+- **Stage 5 — IDENTITY & RELEASE:** WolfBoard name, version `0.5.3-wolf1`, in-app credits, and persistent signing are implemented. Release ID is `com.dzekiwolf.wolfboard`; a successful main CI run prepares a draft stable release `v0.5.3-wolf1` that stays unpublished until device acceptance. See `WOLFBOARD_STAGE_5_RELEASE.md` and `SIGNING.md`.
 
 See the root [ROADMAP.md](../ROADMAP.md) for the current status and acceptance expectations.
 
