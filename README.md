@@ -7,7 +7,7 @@
     <a href="https://github.com/WolfCody/Wolfboard/actions/workflows/android.yml"><img alt="WolfBoard CI" src="https://github.com/WolfCody/Wolfboard/actions/workflows/android.yml/badge.svg?branch=main" /></a>
     <a href="LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" /></a>
     <img alt="Android" src="https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white" />
-    <img alt="Version 0.5.2-wolf1" src="https://img.shields.io/badge/version-0.5.2--wolf1-8B1D2C" />
+    <img alt="Version 0.5.3-wolf1" src="https://img.shields.io/badge/version-0.5.3--wolf1-8B1D2C" />
   </p>
   <p>
     <a href="docs/index.html">Project page</a> ·
@@ -28,13 +28,13 @@
 
 | Item | Value |
 | --- | --- |
-| App version | <code>0.5.2-wolf1</code> |
-| Android version code | <code>117</code> |
+| App version | <code>0.5.3-wolf1</code> |
+| Android version code | <code>118</code> |
 | Release application ID | <code>com.dzekiwolf.wolfboard</code> |
 | Minimum Android version | Android 8.0 (API 26) |
-| Release state | **Draft stable release is prepared after green main CI; not publicly published until device checks pass** |
+| Release state | **Draft stable candidate `v0.5.3-wolf1`; `v0.5.2-wolf1` remains the latest published stable until device checks pass** |
 
-The signed stable release draft is prepared automatically after a successful Android CI run on `main`. **There is no public stable APK until the draft is reviewed and published.** The workflow runs unit tests, builds the minified APK, verifies the persistent WolfBoard signing certificate, and attaches the APK to the draft GitHub Release. A physical-device install and backup/restore check are required before publishing it.
+A signed stable release candidate (`v0.5.3-wolf1`) is prepared automatically after a successful Android CI run on `main`. The previously published `v0.5.2-wolf1` remains the latest public stable release until the new candidate passes physical-device acceptance and is published. The workflow runs unit tests, builds the minified APK, verifies the persistent WolfBoard signing certificate, and attaches the APK to a draft GitHub Release.
 
 ## Features
 
@@ -89,7 +89,7 @@ The debug APK is normally created at:
 
 ### Stable release draft
 
-**WolfBoard Release** runs automatically after a successful **WolfBoard CI** run on `main`, and can also be started manually. It runs unit tests, builds the minified signed APK, verifies the persistent WolfBoard certificate, and creates a **draft stable release** tagged <code>v0.5.2-wolf1</code> with the APK attached. The draft is not public. Install it on a physical device, verify normal typing and the translator, and test backup/restore before publishing it.
+**WolfBoard Release** runs automatically after a successful **WolfBoard CI** run on `main`, and can also be started manually. It runs unit tests, builds the minified signed APK, verifies the persistent WolfBoard certificate, and creates a **draft stable release** tagged <code>v0.5.3-wolf1</code> with the APK attached. The draft is not public. Install it on a physical device, verify normal typing, the translator, and the dark system navigation area, and test backup/restore before publishing it.
 
 The workflow requires the signing secrets described in [the signing guide](wolfboard/SIGNING.md). The private keystore and passwords must never be committed to this repository.
 
@@ -106,7 +106,7 @@ Ordinary keyboard typing stays on the device. The translator is opt-in: when it 
 | Document | Description |
 | --- | --- |
 | [ROADMAP.md](ROADMAP.md) | Project direction and planned work |
-| [docs/releases/v0.5.2-wolf1.md](docs/releases/v0.5.2-wolf1.md) | Draft release notes |
+| [docs/releases/v0.5.3-wolf1.md](docs/releases/v0.5.3-wolf1.md) | Draft release notes |
 | [wolfboard/THEMES.md](wolfboard/THEMES.md) | Theme notes and customization details |
 | [LANGUAGEPACKS.md](LANGUAGEPACKS.md) | Language-pack information |
 | [wolfboard/SIGNING.md](wolfboard/SIGNING.md) | Persistent APK signing setup |
