@@ -18,6 +18,7 @@ package dev.patrickgold.florisboard.app.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.LocalNavController
@@ -31,6 +32,7 @@ import dev.patrickgold.dzekiwolf.app.ui.HellWolfHomeDestination
 fun HomeScreen() = FlorisScreen {
     // HellWolfUi draws its own DZW terminal header instead of the default Material app bar.
     title = ""
+    containerColor = Color(0xFF050505)
     topBarVisible = false
     navigationIconVisible = false
     previewFieldVisible = true
