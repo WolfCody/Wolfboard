@@ -497,9 +497,9 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
      */
     private fun handleLanguageSwitch() {
         when (prefs.keyboard.utilityKeyAction.get()) {
-            UtilityKeyAction.DYNAMIC_SWITCH_LANGUAGE_EMOJIS,
-            UtilityKeyAction.SWITCH_LANGUAGE -> subtypeManager.switchToNextSubtype()
-            else -> FlorisImeService.switchToNextInputMethod()
+            UtilityKeyAction.SWITCH_KEYBOARD_APP -> FlorisImeService.switchToNextInputMethod()
+            // The Smartbar globe must switch languages even when the bottom utility key is Emoji.
+            else -> subtypeManager.switchToNextSubtype()
         }
     }
 

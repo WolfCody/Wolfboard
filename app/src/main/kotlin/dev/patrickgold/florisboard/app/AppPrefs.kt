@@ -436,6 +436,11 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "keyboard__number_row",
             default = false,
         )
+        // Visual labels are independent of long-press alternatives.
+        val showLetterHintLabels = boolean(
+            key = "keyboard__show_letter_hint_labels",
+            default = false,
+        )
         val hintedNumberRowEnabled = boolean(
             key = "keyboard__hinted_number_row_enabled",
             default = true,
@@ -458,7 +463,7 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val utilityKeyAction = enum(
             key = "keyboard__utility_key_action",
-            default = UtilityKeyAction.DYNAMIC_SWITCH_LANGUAGE_EMOJIS,
+            default = UtilityKeyAction.SWITCH_TO_EMOJIS,
         )
         val spaceBarMode = enum(
             key = "keyboard__space_bar_display_mode",
@@ -494,7 +499,7 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val heightFactorPortrait = int(
             key = "keyboard__height_factor_portrait",
-            default = 100,
+            default = 90,
         )
         val heightFactorLandscape = int(
             key = "keyboard__height_factor_landscape",
@@ -502,11 +507,11 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val keySpacingVertical = float(
             key = "keyboard__key_spacing_vertical",
-            default = 3.0f, // WolfBoard: gap between rows = 2 x this value (6dp, like the Gboard-style reference)
+            default = 2.5f, // 5dp visible gap between rows
         )
         val keySpacingHorizontal = float(
             key = "keyboard__key_spacing_horizontal",
-            default = 2.0f,
+            default = 1.5f,
         )
         val bottomOffsetPortrait = int(
             key = "keyboard__bottom_offset_portrait",
@@ -630,7 +635,7 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val layout = enum(
             key = "smartbar__layout",
-            default = SmartbarLayout.SUGGESTIONS_ACTIONS_SHARED,
+            default = SmartbarLayout.SUGGESTIONS_ACTIONS_EXTENDED,
         )
         val actionArrangement = custom(
             key = "smartbar__action_arrangement",
@@ -656,7 +661,7 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val extendedActionsExpanded = boolean(
             key = "smartbar__extended_actions_expanded",
-            default = false,
+            default = true,
         )
         val extendedActionsPlacement = enum(
             key = "smartbar__extended_actions_placement",
@@ -725,7 +730,7 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val displayMode = enum(
             key = "suggestion__display_mode",
-            default = CandidatesDisplayMode.DYNAMIC_SCROLLABLE,
+            default = CandidatesDisplayMode.CLASSIC,
         )
         val blockPossiblyOffensive = boolean(
             key = "suggestion__block_possibly_offensive",

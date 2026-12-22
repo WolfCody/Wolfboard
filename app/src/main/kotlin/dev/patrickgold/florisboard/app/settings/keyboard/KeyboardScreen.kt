@@ -70,6 +70,11 @@ fun KeyboardScreen() = FlorisScreen {
             entries = enumDisplayEntriesOf(KeyHintMode::class),
         )
         SwitchPreference(
+            prefs.keyboard.showLetterHintLabels,
+            title = stringRes(R.string.pref__keyboard__show_letter_hint_labels__label),
+            summary = stringRes(R.string.pref__keyboard__show_letter_hint_labels__summary),
+        )
+        SwitchPreference(
             prefs.keyboard.utilityKeyEnabled,
             title = stringRes(R.string.pref__keyboard__utility_key_enabled__label),
             summary = stringRes(R.string.pref__keyboard__utility_key_enabled__summary),

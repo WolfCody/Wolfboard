@@ -10,7 +10,8 @@
     { "$": "auto_text_key", "code":  1096, "label": "ш" },
     { "$": "auto_text_key", "code":  1097, "label": "щ" },
     { "$": "auto_text_key", "code":  1079, "label": "з" },
-    { "$": "auto_text_key", "code":  1093, "label": "х" }
+    { "$": "auto_text_key", "code":  1093, "label": "х" },
+    { "$": "auto_text_key", "code":  1098, "label": "ъ" }
   ],
   [
     { "$": "auto_text_key", "code": 1092 , "label": "ф" },
