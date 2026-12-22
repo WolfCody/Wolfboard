@@ -125,6 +125,7 @@ fun TextKeyboardLayout(
     val glideTypingManager by context.glideTypingManager()
 
     val keyboard = evaluator.keyboard as TextKeyboard
+    val showLetterHintLabels by prefs.keyboard.showLetterHintLabels.observeAsState()
     val glideEnabledInternal by prefs.glide.enabled.observeAsState()
     val glideEnabled = glideEnabledInternal && evaluator.editorInfo.isRichInputEditor &&
         evaluator.state.keyVariation != KeyVariation.PASSWORD
@@ -235,7 +236,15 @@ fun TextKeyboardLayout(
         ) {
             TextKey(data = TextKeyData.UNSPECIFIED).also { desiredKey ->
                 desiredKey.touchBounds.apply {
-                    width = keyboardWidth / 10f
+                    // Fit full letter rows (e.g. 12 Russian keys) without stretching shorter rows.
+                    val columns = if (keyboard.mode == KeyboardMode.CHARACTERS) {
+                        ComfortKeyLayout.columnCount(keyboard.arrangement.map { row ->
+                            row.map { it.computedData.code }
+                        })
+                    } else {
+                        10
+                    }
+                    width = keyboardWidth / columns.toFloat()
                     height = when (keyboard.mode) {
                         KeyboardMode.CHARACTERS,
                         KeyboardMode.NUMERIC_ADVANCED,
@@ -304,7 +313,7 @@ fun TextKeyboardLayout(
         for (textKey in keyboard.keys()) {
             TextKeyButton(
                 textKey, evaluator, desiredKey,
-                debugShowTouchBoundaries,
+                debugShowTouchBoundaries, showLetterHintLabels,
             )
         }
 
@@ -337,6 +346,7 @@ private fun TextKeyButton(
     evaluator: ComputingEvaluator,
     desiredKey: TextKey,
     debugShowTouchBoundaries: Boolean,
+    showLetterHintLabels: Boolean,
 ) = with(LocalDensity.current) {
     val attributes = mapOf(
         FlorisImeUi.Attr.Code to key.computedData.code,
@@ -360,6 +370,7 @@ private fun TextKeyButton(
             .absoluteOffset { key.visibleBounds.topLeft.toIntOffset() },
     ) {
         val isTelPadKey = key.computedData.type == KeyType.NUMERIC && evaluator.keyboard.mode == KeyboardMode.PHONE
+        val showHintLabel = ComfortKeyLayout.showHintLabel(key.computedData.code, showLetterHintLabels)
         key.label?.let { label ->
             var customLabel = label
             if (key.computedData.code == KeyCode.SPACE) {
@@ -378,21 +389,21 @@ private fun TextKeyButton(
                         when {
                             isTelPadKey -> BiasAlignment(-0.5f, 0f)
                             // WolfBoard: leave room for the hint centered above the letter
-                            key.hintedLabel != null -> BiasAlignment(0f, 0.4f)
+                            key.hintedLabel != null && showHintLabel -> BiasAlignment(0f, 0.25f)
                             else -> Alignment.Center
                         }
                     ),
                 text = customLabel,
             )
         }
-        key.hintedLabel?.let { hintedLabel ->
+        key.hintedLabel?.takeIf { showHintLabel }?.let { hintedLabel ->
             SnyggText(
                 elementName = FlorisImeUi.KeyHint.elementName,
                 attributes = attributes,
                 selector = selector,
                 modifier = Modifier
                     .wrapContentSize()
-                    .align(if (isTelPadKey) BiasAlignment(0.5f, 0f) else Alignment.TopCenter),
+                    .align(if (isTelPadKey) BiasAlignment(0.5f, 0f) else Alignment.TopEnd),
                 text = hintedLabel,
             )
         }

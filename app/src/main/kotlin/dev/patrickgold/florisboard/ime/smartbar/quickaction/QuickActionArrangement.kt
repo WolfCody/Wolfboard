@@ -66,17 +66,19 @@ data class QuickActionArrangement(
 
     companion object {
         val Default = QuickActionArrangement(
-            // WolfBoard: the translate action (TOGGLE_AUTOCORRECT) is the sticky button, always one tap away.
-            stickyAction = QuickAction.InsertKey(TextKeyData.TOGGLE_AUTOCORRECT),
+            // A dedicated toolbar keeps common actions within one tap without replacing suggestions.
+            stickyAction = null,
             dynamicActions = listOf(
+                QuickAction.InsertKey(TextKeyData.IME_UI_MODE_CLIPBOARD),
+                QuickAction.InsertKey(TextKeyData.TOGGLE_AUTOCORRECT),
+                QuickAction.InsertKey(TextKeyData.LANGUAGE_SWITCH),
+                QuickAction.InsertKey(TextKeyData.SETTINGS),
+                QuickAction.InsertKey(TextKeyData.TOGGLE_COMPACT_LAYOUT),
+                QuickAction.InsertKey(TextKeyData.IME_UI_MODE_MEDIA),
                 QuickAction.InsertKey(TextKeyData.VOICE_INPUT),
                 QuickAction.InsertKey(TextKeyData.UNDO),
                 QuickAction.InsertKey(TextKeyData.REDO),
-                QuickAction.InsertKey(TextKeyData.SETTINGS),
                 QuickAction.InsertKey(TextKeyData.TOGGLE_INCOGNITO_MODE),
-                QuickAction.InsertKey(TextKeyData.IME_UI_MODE_CLIPBOARD),
-                QuickAction.InsertKey(TextKeyData.IME_UI_MODE_MEDIA),
-                QuickAction.InsertKey(TextKeyData.TOGGLE_COMPACT_LAYOUT),
                 QuickAction.InsertKey(TextKeyData.ARROW_UP),
                 QuickAction.InsertKey(TextKeyData.ARROW_DOWN),
                 QuickAction.InsertKey(TextKeyData.ARROW_LEFT),
@@ -86,7 +88,6 @@ data class QuickActionArrangement(
                 QuickAction.InsertKey(TextKeyData.CLIPBOARD_CUT),
                 QuickAction.InsertKey(TextKeyData.CLIPBOARD_PASTE),
                 QuickAction.InsertKey(TextKeyData.CLIPBOARD_SELECT_ALL),
-                QuickAction.InsertKey(TextKeyData.LANGUAGE_SWITCH),
                 QuickAction.InsertKey(TextKeyData.FORWARD_DELETE),
                 QuickAction.InsertKey(TextKeyData.IME_HIDE_UI),
             ),

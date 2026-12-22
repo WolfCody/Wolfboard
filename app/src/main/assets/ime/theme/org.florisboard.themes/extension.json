@@ -11,16 +11,22 @@
   "themes": [
     {
       "id": "wolf_red",
-      "label": "Wolf Red (capsules)",
+      "label": "Wolf Red (Comfort)",
       "authors": [ "WolfBoard" ],
       "isNight": true
     },
     {
       "id": "wolf_red_day",
-      "label": "Wolf Red (capsules, day slot)",
+      "label": "Wolf Red (Comfort, day slot)",
       "authors": [ "WolfBoard" ],
       "isNight": false,
       "stylesheet": "stylesheets/wolf_red.json"
+    },
+    {
+      "id": "wolf_red_capsule",
+      "label": "Wolf Red (capsules, previous)",
+      "authors": [ "WolfBoard" ],
+      "isNight": true
     },
     {
       "id": "wolf_red_classic",

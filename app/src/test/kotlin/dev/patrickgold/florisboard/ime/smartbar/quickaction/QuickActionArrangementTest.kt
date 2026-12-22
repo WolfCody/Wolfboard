@@ -23,6 +23,20 @@ import kotlin.test.assertEquals
 
 class QuickActionArrangementTest {
     @Test
+    fun `comfort toolbar keeps common actions first without duplicates`() {
+        val arrangement = QuickActionArrangement.Default
+        assertEquals(listOf(
+            TextKeyData.IME_UI_MODE_CLIPBOARD,
+            TextKeyData.TOGGLE_AUTOCORRECT,
+            TextKeyData.LANGUAGE_SWITCH,
+            TextKeyData.SETTINGS,
+            TextKeyData.TOGGLE_COMPACT_LAYOUT,
+            TextKeyData.IME_UI_MODE_MEDIA,
+        ).map { QuickAction.InsertKey(it) }, arrangement.dynamicActions.take(6))
+        assertEquals(arrangement, arrangement.distinct())
+    }
+
+    @Test
     fun `contains behavior`() {
         val arrangementToAction = listOf(
             Triple(

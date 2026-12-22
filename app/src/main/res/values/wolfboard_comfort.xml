@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref__keyboard__show_letter_hint_labels__label">Show hints on letters</string>
+    <string name="pref__keyboard__show_letter_hint_labels__summary">Display small numbers and symbols above letters. Long-press alternatives still work when labels are hidden.</string>
+</resources>
